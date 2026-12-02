@@ -39,6 +39,8 @@ to its TypeScript twins. The Python suite never runs on a pull request.
 
 - The five longest UI-only tests get three times the usual time limit, for
   GitHub's slower machines.
+- The repository's About box (`terraform-github/main.tf`) says 718 Playwright
+  tests and names the Python suite.
 
 **Fixed**
 
@@ -50,7 +52,7 @@ not this list._
 
 ### 2026-12-02
 
-_2 changes_
+_3 changes_
 
 #### Added
 
@@ -58,6 +60,7 @@ _2 changes_
 
 #### Internal
 
+- **github:** the About box counts the 718 Playwright tests and names the Python suite
 - **deps:** weekly infra updates ([#123](https://github.com/asaf-1/Agents-Playground/pull/123))
 
 ## v1.38.5 — 2026-11-26 — the runner keeps your place
