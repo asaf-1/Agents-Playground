@@ -6,7 +6,7 @@ Every test in the Playwright suite (`npm test`), in plain words: what it
 checks, and the result it expects. Then the bugs planted on purpose: where
 each one is, what goes wrong, and which tests catch it.
 
-**673 tests in 115 files · 44 planted bugs.**
+**718 tests in 132 files · 44 planted bugs.**
 
 Written by `npm run docs:tests` from the tests themselves: the note above
 each test, and its `expected(...)` line, which is what its [RESULT] block
@@ -15,14 +15,14 @@ a test.
 
 ## If someone asks
 
-- **"What do your tests cover?"** 673 tests over Playground Bank at `/app` and its APIs (accounts, money, cards, loans, trading, the shop, the back office, GraphQL), plus the API contracts, the AI agents' demos on the bank's pages, the infrastructure and the test framework itself. The areas are listed below with their counts.
+- **"What do your tests cover?"** 718 tests over Playground Bank at `/app` and its APIs (accounts, money, cards, loans, trading, the shop, the back office, GraphQL), plus the API contracts, the AI agents' demos on the bank's pages, the infrastructure and the test framework itself. The areas are listed below with their counts.
 - **"How do you know a test checks the right thing?"** Each test says in one line what it expects, and after it runs it prints a [RESULT] block with that line, every API call and its status, and the ids and amounts it used. The expected results on this page are those lines.
 - **"What is a planted bug?"** A bug put in on purpose, 44 of them, switched on for one session at a time (practice mode, or a test's own run key) and off for everyone else. Every one is named by at least one test; the list at the end shows which.
 - **"Why plant bugs?"** To prove the tests and the tools can find real problems: a test that never fails proves nothing.
 
 ## Contents
 
-- [app](#app): 547 tests
+- [app](#app): 584 tests
   - [`tests/e2e/app/api-bank-backoffice.spec.ts`](#file-testse2eappapi-bank-backofficespects): 7 tests
   - [`tests/e2e/app/api-bank-bills-loans.spec.ts`](#file-testse2eappapi-bank-bills-loansspects): 13 tests
   - [`tests/e2e/app/api-bank-cards.spec.ts`](#file-testse2eappapi-bank-cardsspects): 7 tests
@@ -62,28 +62,43 @@ a test.
   - [`tests/e2e/app/react-a11y.spec.ts`](#file-testse2eappreact-a11yspects): 7 tests
   - [`tests/e2e/app/react-account.spec.ts`](#file-testse2eappreact-accountspects): 2 tests
   - [`tests/e2e/app/react-backoffice-signin.spec.ts`](#file-testse2eappreact-backoffice-signinspects): 2 tests
+  - [`tests/e2e/app/react-bank-account-page.spec.ts`](#file-testse2eappreact-bank-account-pagespects): 3 tests
   - [`tests/e2e/app/react-bank-accounts.spec.ts`](#file-testse2eappreact-bank-accountsspects): 13 tests
   - [`tests/e2e/app/react-bank-backoffice.spec.ts`](#file-testse2eappreact-bank-backofficespects): 5 tests
   - [`tests/e2e/app/react-bank-bills-loans.spec.ts`](#file-testse2eappreact-bank-bills-loansspects): 10 tests
+  - [`tests/e2e/app/react-bank-cards-flow.spec.ts`](#file-testse2eappreact-bank-cards-flowspects): 2 tests
   - [`tests/e2e/app/react-bank-cards.spec.ts`](#file-testse2eappreact-bank-cardsspects): 3 tests
   - [`tests/e2e/app/react-bank-connected.spec.ts`](#file-testse2eappreact-bank-connectedspects): 8 tests
+  - [`tests/e2e/app/react-bank-developer-flow.spec.ts`](#file-testse2eappreact-bank-developer-flowspects): 2 tests
   - [`tests/e2e/app/react-bank-devices.spec.ts`](#file-testse2eappreact-bank-devicesspects): 4 tests
   - [`tests/e2e/app/react-bank-graphql.spec.ts`](#file-testse2eappreact-bank-graphqlspects): 8 tests
   - [`tests/e2e/app/react-bank-keys.spec.ts`](#file-testse2eappreact-bank-keysspects): 2 tests
+  - [`tests/e2e/app/react-bank-loans-flow.spec.ts`](#file-testse2eappreact-bank-loans-flowspects): 2 tests
   - [`tests/e2e/app/react-bank-locale.spec.ts`](#file-testse2eappreact-bank-localespects): 3 tests
   - [`tests/e2e/app/react-bank-lost-answer.spec.ts`](#file-testse2eappreact-bank-lost-answerspects): 5 tests
   - [`tests/e2e/app/react-bank-market.spec.ts`](#file-testse2eappreact-bank-marketspects): 8 tests
+  - [`tests/e2e/app/react-bank-markets-wallet-flow.spec.ts`](#file-testse2eappreact-bank-markets-wallet-flowspects): 2 tests
   - [`tests/e2e/app/react-bank-mobile.spec.ts`](#file-testse2eappreact-bank-mobilespects): 8 tests
   - [`tests/e2e/app/react-bank-money.spec.ts`](#file-testse2eappreact-bank-moneyspects): 16 tests
   - [`tests/e2e/app/react-bank-notifications.spec.ts`](#file-testse2eappreact-bank-notificationsspects): 2 tests
   - [`tests/e2e/app/react-bank-orders.spec.ts`](#file-testse2eappreact-bank-ordersspects): 3 tests
+  - [`tests/e2e/app/react-bank-payee-form.spec.ts`](#file-testse2eappreact-bank-payee-formspects): 2 tests
+  - [`tests/e2e/app/react-bank-profile-form.spec.ts`](#file-testse2eappreact-bank-profile-formspects): 2 tests
+  - [`tests/e2e/app/react-bank-requests-form.spec.ts`](#file-testse2eappreact-bank-requests-formspects): 5 tests
   - [`tests/e2e/app/react-bank-rules.spec.ts`](#file-testse2eappreact-bank-rulesspects): 3 tests
   - [`tests/e2e/app/react-bank-scheduled.spec.ts`](#file-testse2eappreact-bank-scheduledspects): 4 tests
+  - [`tests/e2e/app/react-bank-settings-devices.spec.ts`](#file-testse2eappreact-bank-settings-devicesspects): 2 tests
   - [`tests/e2e/app/react-bank-shell.spec.ts`](#file-testse2eappreact-bank-shellspects): 10 tests
+  - [`tests/e2e/app/react-bank-shop-order-page.spec.ts`](#file-testse2eappreact-bank-shop-order-pagespects): 2 tests
+  - [`tests/e2e/app/react-bank-shop-staff-flow.spec.ts`](#file-testse2eappreact-bank-shop-staff-flowspects): 1 test
   - [`tests/e2e/app/react-bank-shop.spec.ts`](#file-testse2eappreact-bank-shopspects): 5 tests
+  - [`tests/e2e/app/react-bank-sign-in-form.spec.ts`](#file-testse2eappreact-bank-sign-in-formspects): 3 tests
   - [`tests/e2e/app/react-bank-signup-limit.spec.ts`](#file-testse2eappreact-bank-signup-limitspects): 3 tests
+  - [`tests/e2e/app/react-bank-staff-flow.spec.ts`](#file-testse2eappreact-bank-staff-flowspects): 1 test
+  - [`tests/e2e/app/react-bank-support-form.spec.ts`](#file-testse2eappreact-bank-support-formspects): 6 tests
   - [`tests/e2e/app/react-bank-switch-account.spec.ts`](#file-testse2eappreact-bank-switch-accountspects): 1 test
   - [`tests/e2e/app/react-bank-trading.spec.ts`](#file-testse2eappreact-bank-tradingspects): 8 tests
+  - [`tests/e2e/app/react-bank-transfer-flow.spec.ts`](#file-testse2eappreact-bank-transfer-flowspects): 2 tests
   - [`tests/e2e/app/react-bank-wallet.spec.ts`](#file-testse2eappreact-bank-walletspects): 10 tests
   - [`tests/e2e/app/react-flows.spec.ts`](#file-testse2eappreact-flowsspects): 2 tests
   - [`tests/e2e/app/react-home-hero.spec.ts`](#file-testse2eappreact-home-herospects): 3 tests
@@ -110,7 +125,7 @@ a test.
   - [`tests/e2e/functional/positive/functional-positive.spec.ts`](#file-testse2efunctionalpositivefunctional-positivespects): 1 test
 - [generated](#generated): 1 test
   - [`tests/e2e/generated/orders-refresh-after-relabel.spec.ts`](#file-testse2egeneratedorders-refresh-after-relabelspects): 1 test
-- [infra](#infra): 60 tests
+- [infra](#infra): 68 tests
   - [`tests/e2e/infra/clear-leftovers.spec.ts`](#file-testse2einfraclear-leftoversspects): 3 tests
   - [`tests/e2e/infra/dependabot-auto-merge.spec.ts`](#file-testse2einfradependabot-auto-mergespects): 7 tests
   - [`tests/e2e/infra/free-local-port.spec.ts`](#file-testse2einfrafree-local-portspects): 3 tests
@@ -118,8 +133,10 @@ a test.
   - [`tests/e2e/infra/infra-versions.spec.ts`](#file-testse2einfrainfra-versionsspects): 15 tests
   - [`tests/e2e/infra/k6-run.spec.ts`](#file-testse2einfrak6-runspects): 11 tests
   - [`tests/e2e/infra/local-sync.spec.ts`](#file-testse2einfralocal-syncspects): 7 tests
+  - [`tests/e2e/infra/python-suite.spec.ts`](#file-testse2einfrapython-suitespects): 4 tests
   - [`tests/e2e/infra/result-block.spec.ts`](#file-testse2einfraresult-blockspects): 5 tests
-  - [`tests/e2e/infra/runner-suites.spec.ts`](#file-testse2einfrarunner-suitesspects): 5 tests
+  - [`tests/e2e/infra/runner-suites.spec.ts`](#file-testse2einfrarunner-suitesspects): 7 tests
+  - [`tests/e2e/infra/ui-only-specs.spec.ts`](#file-testse2einfraui-only-specsspects): 2 tests
 - [non-functional](#non-functional): 2 tests
   - [`tests/e2e/non-functional/non-functional-quality.spec.ts`](#file-testse2enon-functionalnon-functional-qualityspects): 2 tests
 - [sanity](#sanity): 4 tests
@@ -151,7 +168,7 @@ a test.
 
 ## app
 
-547 tests in 78 files.
+584 tests in 93 files.
 
 ### File: `tests/e2e/app/api-bank-backoffice.spec.ts`
 
@@ -1554,6 +1571,25 @@ What the file is about: The back-office sign-in on /app/account (moved there fro
   - Checks: A wrong password, and Carol's inactive account, are refused with the server's own words under the form.
   - Expected: 'Invalid email or password.' for a wrong password; 'This account is inactive.' for carol@demo.local; still a guest
 
+### File: `tests/e2e/app/react-bank-account-page.spec.ts`
+
+3 tests in this file.
+
+What the file is about: Node's file reader, for the downloaded statement.
+
+- **money added on the Bank page shows on the account page and in its CSV statement**
+  - File: `tests/e2e/app/react-bank-account-page.spec.ts`
+  - Checks: Add funds on the Bank page, then the account page and its statement.
+  - Expected: the $1,000 button raises Checking by 100000; its page shows the new balance and an 'Added funds' line of $1,000.00; the CSV has that line with the new balance and the same closing Total
+- **a new account opened on the Bank page starts with its amount on its own page**
+  - File: `tests/e2e/app/react-bank-account-page.spec.ts`
+  - Checks: A third account, opened from the Bank page, has its own page.
+  - Expected: a third card 'Holiday fund' with $500.00; the total up by 50000; its page shows $500.00 and an 'Opening deposit' line
+- **another customer's account address says there's no such account**
+  - File: `tests/e2e/app/react-bank-account-page.spec.ts`
+  - Checks: An account is only its owner's: someone else gets "no such account".
+  - Expected: the owner's Checking page shows its balance; the same address for another customer: 'There's no such account.' and no balance
+
 ### File: `tests/e2e/app/react-bank-accounts.spec.ts`
 
 13 tests in this file.
@@ -1677,6 +1713,21 @@ What the file is about: axe-core's Playwright runner, which checks a page for ac
   - File: `tests/e2e/app/react-bank-bills-loans.spec.ts`
   - Checks: Bill pay, Loans and the staff Loan requests page pass axe.
 
+### File: `tests/e2e/app/react-bank-cards-flow.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **get a card, set a limit, pay, be declined over the limit and frozen, unfreeze, and see it in the history**
+  - File: `tests/e2e/app/react-bank-cards-flow.spec.ts`
+  - Checks: The customer's own card, from first use to freeze and back.
+  - Expected: an Active masked card; limit $200.00; $45.00 approved at Cloud Coffee; $300 declined over the limit; frozen declines; Active again; Checking -4500 with a 'Card purchase' line
+- **the Admin freezes a card from Bank users, the customer can't undo it, and the Admin lets it go**
+  - File: `tests/e2e/app/react-bank-cards-flow.spec.ts`
+  - Checks: The bank freezes the card from Bank users; the customer can't undo it.
+  - Expected: the Admin's dialog shows the card Active, then 'Frozen by the bank'; the customer sees 'Frozen by the bank', a disabled button and the note; after the Admin unfreezes, the customer sees Active
+
 ### File: `tests/e2e/app/react-bank-cards.spec.ts`
 
 3 tests in this file.
@@ -1734,6 +1785,21 @@ What the file is about: axe-core's Playwright runner, which checks a page for ac
   - File: `tests/e2e/app/react-bank-connected.spec.ts`
   - Checks: Requests, Notifications, Support and a ticket page pass axe.
   - Expected: no axe violations in the main area of requests, notifications, support and the ticket page
+
+### File: `tests/e2e/app/react-bank-developer-flow.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **the GraphQL explorer runs a query for the signed-in customer and shows their accounts**
+  - File: `tests/e2e/app/react-bank-developer-flow.spec.ts`
+  - Checks: The explorer answers with the customer's own accounts.
+  - Expected: the explorer opens on an accounts query; Run shows 'No errors' and both account numbers from the Bank page
+- **an API key is made on the Developer page, shown once, listed by its prefix, and revoked**
+  - File: `tests/e2e/app/react-bank-developer-flow.spec.ts`
+  - Checks: A key is shown once, listed by its prefix, and can be revoked.
+  - Expected: no keys at first; a pbk_ token with a Bearer example; the row has the name, the prefix and Read only, never the token; Done hides the token; Revoke marks it Revoked with no button
 
 ### File: `tests/e2e/app/react-bank-devices.spec.ts`
 
@@ -1811,6 +1877,21 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - File: `tests/e2e/app/react-bank-keys.spec.ts`
   - Checks: The demo customer sees a note instead of the form; a signed-out visitor reaches the page from the sidebar and is asked to sign in.
   - Expected: demo: the note, no key form; signed out: the sidebar link opens /app/developer with the sign-in prompt
+
+### File: `tests/e2e/app/react-bank-loans-flow.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **the customer asks with a quote, the Admin approves on Loan requests, and the money arrives**
+  - File: `tests/e2e/app/react-bank-loans-flow.spec.ts`
+  - Checks: Approved: the customer gets the money and is told.
+  - Expected: Pending on Loans; the Admin's dialog 'Approve $10,000.00 for Car Buyer?'; the row leaves Waiting, Approved under All; the customer's loan Approved, the bell 'Your loan was approved', Checking +1000000
+- **the Admin rejects with a reason, and the customer reads it with no money paid**
+  - File: `tests/e2e/app/react-bank-loans-flow.spec.ts`
+  - Checks: Rejected: a reason is required, and the customer reads it; no money.
+  - Expected: no reason: 'Say why the loan is rejected.'; with one the dialog closes; the customer's loan Rejected with 'Income too low.', the bell 'Your loan was rejected', Checking as before
 
 ### File: `tests/e2e/app/react-bank-locale.spec.ts`
 
@@ -1896,6 +1977,21 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - File: `tests/e2e/app/react-bank-market.spec.ts`
   - Checks: The exchange is linked from the home hub and from the sidebar.
   - Expected: the crypto card is not 'Soon'; its link opens /app/markets; the sidebar link shows Markets
+
+### File: `tests/e2e/app/react-bank-markets-wallet-flow.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **buy Bitcoin on its market page, see it in the portfolio and the bank, and swap some into Ether**
+  - File: `tests/e2e/app/react-bank-markets-wallet-flow.spec.ts`
+  - Checks: Buy, hold, swap: the money leaves the bank, the portfolio shows each coin.
+  - Expected: the quote totals $500.00; Bought; Checking down by that total with 'Bought BTC' in the activity; the portfolio holds BTC with the trade; a 0.001 BTC swap says Swapped and the portfolio holds ETH too
+- **send Bitcoin from the wallet to another customer, who is told and holds it**
+  - File: `tests/e2e/app/react-bank-markets-wallet-flow.spec.ts`
+  - Checks: Send: the sender checks and sends; the receiver is told and holds it.
+  - Expected: the receiver's BTC address read off their Wallet; the preview shows 0.001 BTC with a fee and a total; 'Sent 0.001 BTC' and a Sent row; the receiver's bell 'Received 0.001 BTC' and a BTC position
 
 ### File: `tests/e2e/app/react-bank-mobile.spec.ts`
 
@@ -2041,6 +2137,63 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - Checks: The demo customer sees the orders panel with a note, but no form.
   - Expected: the orders panel and the demo note; no order form
 
+### File: `tests/e2e/app/react-bank-payee-form.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **the payee form names a missing name and a missing reference**
+  - File: `tests/e2e/app/react-bank-payee-form.spec.ts`
+  - Checks: Saving the form empty: the bank names both fields, and no payee is saved.
+  - Expected: an empty Save payee: the name rule and the reference rule under their fields; still no payees
+- **Cancel in the Delete dialog keeps the payee**
+  - File: `tests/e2e/app/react-bank-payee-form.spec.ts`
+  - Checks: Delete asks first; Cancel keeps the payee, also after a reload.
+  - Expected: Water Works saved; Delete opens 'Delete Water Works?'; Cancel closes it; the payee is still listed, also after a reload
+
+### File: `tests/e2e/app/react-bank-profile-form.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **Cancel on Edit profile leaves the profile as it was**
+  - File: `tests/e2e/app/react-bank-profile-form.spec.ts`
+  - Checks: Changes typed and then cancelled are never saved.
+  - Expected: name, phone and city typed, then Cancel: the profile keeps the sign-up name, Phone and City 'Not set', no 'saved' note, the same after a reload
+- **a country the bank refuses is named under its field**
+  - File: `tests/e2e/app/react-bank-profile-form.spec.ts`
+  - Checks: The country list only offers real countries, but the bank checks again: a tester who edits the list in the browser (anyone can, with the browser's own tools) and picks something else is refused, and the page names it under the Country field.
+  - Expected: a country 'Planet 9' added to the list and picked: 'Pick a country from the list.' under Country; still on Edit profile; the profile's Country 'Not set'
+
+### File: `tests/e2e/app/react-bank-requests-form.spec.ts`
+
+5 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **the request form names a missing account number and a missing amount**
+  - File: `tests/e2e/app/react-bank-requests-form.spec.ts`
+  - Checks: Sending the form empty: the page names both fields before anything is sent.
+  - Expected: an empty Send request: the number rule and the amount rule under their fields; nothing asked
+- **the payer cancels the Pay dialog and no money moves**
+  - File: `tests/e2e/app/react-bank-requests-form.spec.ts`
+  - Checks: The payer opens Pay, changes their mind, and cancels: the request still waits and no balance moves on either side.
+  - Expected: the payer's row Waiting; the Pay dialog names the asker and $12.34; Cancel closes it; still Waiting; both customers' balances as before
+- **the asker cancels their request and both tables show it Cancelled**
+  - File: `tests/e2e/app/react-bank-requests-form.spec.ts`
+  - Checks: The asker takes the request back: both sides see it Cancelled, and neither can act on it any more.
+  - Expected: the asker's row Waiting with Cancel; after Cancel it is Cancelled with no button; the payer's row Cancelled with no Pay
+- **the payer pays: Paid on both sides, the money moved, and the asker is told**
+  - File: `tests/e2e/app/react-bank-requests-form.spec.ts`
+  - Checks: The payer is told, pays from the dialog, and the money moves: Paid on both sides, and the asker is told too.
+  - Expected: the payer's bell 1 'asked you for money'; Pay now closes the dialog, Paid; the payer's Checking -2550, the asker's Checking +2550; the asker's row Paid and their bell 'Your request was paid'
+- **the payer declines: Declined on both sides, the asker is told, no money moves**
+  - File: `tests/e2e/app/react-bank-requests-form.spec.ts`
+  - Checks: The payer says no: Declined on both sides, the asker is told, and no money moves.
+  - Expected: Decline makes the payer's row Declined with no Pay; the asker's row Declined and their bell 'Your request was declined'; both Checking balances as before
+
 ### File: `tests/e2e/app/react-bank-rules.spec.ts`
 
 3 tests in this file.
@@ -2082,6 +2235,21 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - File: `tests/e2e/app/react-bank-scheduled.spec.ts`
   - Checks: A signed-out visitor has no date of their own: none in the top bar, and the guide says to log in for one.
   - Expected: signed out: no Your date in the top bar; the guide's Your date card says 'Log in'
+
+### File: `tests/e2e/app/react-bank-settings-devices.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **euros and German format saved in Settings show on the Bank page and in the Requests form**
+  - File: `tests/e2e/app/react-bank-settings-devices.spec.ts`
+  - Checks: Euros and German number format, saved, then seen on other screens.
+  - Expected: the preview shows €; saved; after a reload EUR and de-DE; the Bank page's total in €; the Requests form's amount hint 'like 25,00'
+- **a second browser shows on Devices, and Log out everywhere else signs it out**
+  - File: `tests/e2e/app/react-bank-settings-devices.spec.ts`
+  - Checks: Another browser signed in as the same customer, then signed out from here.
+  - Expected: '2 signed-in devices', 2 rows, 1 marked current; after ending the others 'Signed out 1 other device.', 1 row, the button disabled; the other browser is asked to log in
 
 ### File: `tests/e2e/app/react-bank-shell.spec.ts`
 
@@ -2130,6 +2298,31 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - Checks: The About page gives a way to reach the author, and its highlights count the planted faults from the server.
   - Expected: email as mailto:, phone as tel:, 'More projects and work' opening the main GitHub in a new tab; no link to this repository; the practice highlight names the server's fault count
 
+### File: `tests/e2e/app/react-bank-shop-order-page.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Node's random UUID, for an order address nobody has.
+
+- **an order bought in the shop opens on its own page and My orders leads back to it**
+  - File: `tests/e2e/app/react-bank-shop-order-page.spec.ts`
+  - Checks: Bought through the shop, the order opens on its own page; My orders leads back to it.
+  - Expected: sku-007 stocked to 10; Pay opens the order page, Placed, total = the product page's price; My orders lists it; its link opens the same order
+- **an order address that doesn't exist shows the bank's error**
+  - File: `tests/e2e/app/react-bank-shop-order-page.spec.ts`
+  - Checks: An order address nobody has: the bank's own message, and a way back.
+  - Expected: a made-up order id: 'There's no such order.'; My orders from the breadcrumb, with no orders
+
+### File: `tests/e2e/app/react-bank-shop-staff-flow.spec.ts`
+
+1 test in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **the customer buys, the Admin packs and refunds on Shop orders, and the customer sees each step and the money back**
+  - File: `tests/e2e/app/react-bank-shop-staff-flow.spec.ts`
+  - Expected: sku-008 stocked; the order Placed; the Admin finds it under Placed with the customer's name, Mark packed -> Packed, Refund -> Refunded; the customer sees Packed, then Refunded, Notifications 'packed' and 'refunded', and Checking back where it started
+
 ### File: `tests/e2e/app/react-bank-shop.spec.ts`
 
 5 tests in this file.
@@ -2157,6 +2350,25 @@ What the file is about: axe-core's Playwright runner, which checks a page for ac
   - Checks: Demo accounts look but don't buy.
   - Expected: maya@ on sku-019: the read-only note, no Add to cart
 
+### File: `tests/e2e/app/react-bank-sign-in-form.spec.ts`
+
+3 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **the Sign up form names every missing field before sending**
+  - File: `tests/e2e/app/react-bank-sign-in-form.spec.ts`
+  - Checks: Create account with nothing filled in: every field says what it needs.
+  - Expected: an empty Create account: the name, email, password and terms rules under their fields; still on Sign up
+- **after Log out, a wrong password is refused on the Log in form and the right one signs in**
+  - File: `tests/e2e/app/react-bank-sign-in-form.spec.ts`
+  - Checks: Log out, a wrong password, then the right one.
+  - Expected: Log out from the menu; a wrong password: 'Wrong email or password.' and still on Log in; the right one lands on the profile with the email
+- **a signed-out visitor who opens Transfer is asked to log in and lands back on Transfer**
+  - File: `tests/e2e/app/react-bank-sign-in-form.spec.ts`
+  - Checks: Asked to log in on the way to a page, then taken to that page.
+  - Expected: signed out, Transfer shows the log-in card; its Log in opens the form with next=/bank/transfer; signing in lands on the transfer form
+
 ### File: `tests/e2e/app/react-bank-signup-limit.spec.ts`
 
 3 tests in this file.
@@ -2172,6 +2384,47 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
 - **past the address limit, the Sign up form says how long to wait**
   - File: `tests/e2e/app/react-bank-signup-limit.spec.ts`
   - Expected: register answers 429 TOO_MANY_SIGNUPS: the form shows the bank's message with the wait
+
+### File: `tests/e2e/app/react-bank-staff-flow.spec.ts`
+
+1 test in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **the Admin locks a customer and the Log in form refuses them, unlocks them and they get in, and the Audit log and Books show it**
+  - File: `tests/e2e/app/react-bank-staff-flow.spec.ts`
+  - Expected: Locked on Bank users; the customer's Log in says 'This account is locked.'; Active again and the customer signs in; the Audit log has 2 staff.user_update lines for them; Books lists none of their accounts as out of balance
+
+### File: `tests/e2e/app/react-bank-support-form.spec.ts`
+
+6 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **a ticket opened from the Support form shows in the customer's list**
+  - File: `tests/e2e/app/react-bank-support-form.spec.ts`
+  - Checks: A ticket written on the Support page opens on its own page and is listed under "Your tickets".
+  - Expected: no tickets at first; Send opens the ticket, Open, with the message; back on Support the list names it, Open
+- **the Support form names a missing subject and a missing message**
+  - File: `tests/e2e/app/react-bank-support-form.spec.ts`
+  - Checks: Sending the form empty: the bank names both fields, and no ticket opens.
+  - Expected: an empty Send: the subject and message rules under their fields; still on Support with no tickets
+- **staff answer from the inbox, and the customer reads the answer on the ticket page**
+  - File: `tests/e2e/app/react-bank-support-form.spec.ts`
+  - Checks: The customer writes, Support answers from the inbox, and the customer reads the answer. Each person has their own browser.
+  - Expected: the ticket Open in the inbox's Open filter; after the reply it is Answered, under Answered and not under Open; the customer reads the reply, Answered
+- **the customer replies after staff answer, it is Open again for staff, and Mark solved shows Solved to the customer**
+  - File: `tests/e2e/app/react-bank-support-form.spec.ts`
+  - Checks: Back the other way: the customer answers staff, the ticket goes back to the queue, and staff close it.
+  - Expected: staff reply: Answered; the customer replies: Open again, listed under Open; Mark solved: Solved for staff and for the customer, with no Mark solved button left
+- **Report a problem on a history line opens Support about that transaction**
+  - File: `tests/e2e/app/react-bank-support-form.spec.ts`
+  - Checks: From an account's history to Support: the ticket is about that line.
+  - Expected: the first Checking line's menu, Report a problem: Support says it is about 'Opening deposit'; Send opens a ticket about the transaction 'Opening deposit'
+- **another customer's ticket address says there's no such ticket**
+  - File: `tests/e2e/app/react-bank-support-form.spec.ts`
+  - Checks: A ticket is only its customer's (and staff's): anyone else gets "no such ticket".
+  - Expected: the owner's ticket opens for them; the same address for another customer: 'There's no such ticket.', no conversation and no reply box
 
 ### File: `tests/e2e/app/react-bank-switch-account.spec.ts`
 
@@ -2221,6 +2474,21 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - File: `tests/e2e/app/react-bank-trading.spec.ts`
   - Checks: The sidebar's Portfolio link works from the market.
   - Expected: the Portfolio link opens a page headed Portfolio
+
+### File: `tests/e2e/app/react-bank-transfer-flow.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Playwright's test tools, with the [RESULT] block printed after every test.
+
+- **Checking to Savings goes form, review, Back, receipt, and both account pages show it**
+  - File: `tests/e2e/app/react-bank-transfer-flow.spec.ts`
+  - Checks: Own accounts: the form, the review, Back to change the amount, the receipt, then the Bank page and both account pages.
+  - Expected: review $1,250.50; Back keeps the form, $300.25 reviewed and confirmed; receipt and Bank page: Checking -30025, Savings +30025; each account page lists 'Rainy day' with -$300.25 / $300.25
+- **money sent to another customer reaches them: balance, bell, Notifications and history**
+  - File: `tests/e2e/app/react-bank-transfer-flow.spec.ts`
+  - Checks: To another customer: the sender's receipt names their number, and the receiver sees the money, the bell and the Notifications page.
+  - Expected: the receipt names the receiver's number; the receiver's Checking +7500; the bell 1; Notifications '1 unread.' with 'Money received' $75.00; clicking it opens Checking's history with 'Concert'; the bell clears
 
 ### File: `tests/e2e/app/react-bank-wallet.spec.ts`
 
@@ -2889,7 +3157,7 @@ What the file is about: seed: tests/e2e/seed.spec.ts
 
 ## infra
 
-60 tests in 9 files.
+68 tests in 11 files.
 
 ### File: `tests/e2e/infra/clear-leftovers.spec.ts`
 
@@ -3134,6 +3402,29 @@ What the file is about: Reads the script from disk.
   - Checks: It reads git and pulls; it never writes to it.
   - Expected: the script's code has no git add, commit, push, stash, reset, checkout, switch, merge or rebase; its one pull is --ff-only
 
+### File: `tests/e2e/infra/python-suite.spec.ts`
+
+4 tests in this file.
+
+What the file is about: Node's file and path tools.
+
+- **every Python package is pinned to one version with a SHA256, and installed with --require-hashes**
+  - File: `tests/e2e/infra/python-suite.spec.ts`
+  - Checks: Every package is one exact version, with the SHA256 of each file pip may install, and the setup refuses anything else.
+  - Expected: each requirement is name==version with at least one sha256 hash; playwright and greenlet carry a Windows and a Linux hash; setup.js passes --require-hashes and --only-binary=:all:
+- **the Python Tests workflow runs by hand or from the daily run, only reads, and nothing on the PR path runs the suite**
+  - File: `tests/e2e/infra/python-suite.spec.ts`
+  - Checks: By hand or from the daily run, read-only, no secret, and nothing on the every-PR path (Asaf, 2026-12-01: the Python tests repeat what the Playwright suite checks, so never on a pull request).
+  - Expected: triggers: workflow_dispatch and workflow_call only; permissions: contents read only; checkout keeps no credentials; no secrets; only python-tests.yml, the daily regression and the test runner run the suite, none on a PR or a push; pre-push never does
+- **tests/python holds only test\_\*.py files, and no Python file sits in the root**
+  - File: `tests/e2e/infra/python-suite.spec.ts`
+  - Checks: tests/ holds only tests: in Python, only test_\*.py files.
+  - Expected: every file under tests/python is a test_\*.py (no conftest.py, helper or .ts); no conftest.py anywhere under tests/; no .py file in the repository root
+- **the virtual environment and bytecode stay out of git and the Docker image**
+  - File: `tests/e2e/infra/python-suite.spec.ts`
+  - Checks: The virtual environment and bytecode stay on the PC, and pytest writes under .artifacts.
+  - Expected: .gitignore has .venv/ and **pycache**/; .dockerignore has .venv and \*\*/**pycache**; pytest.ini reads tests/python, loads playground_fixtures, caches under .artifacts; test.js turns bytecode off
+
 ### File: `tests/e2e/infra/result-block.spec.ts`
 
 5 tests in this file.
@@ -3163,7 +3454,7 @@ What the file is about: Every spec must take `test` from the [RESULT] block, or 
 
 ### File: `tests/e2e/infra/runner-suites.spec.ts`
 
-5 tests in this file.
+7 tests in this file.
 
 What the file is about: Reads the bank's test files and the runner's suites.
 
@@ -3179,6 +3470,14 @@ What the file is about: Reads the bank's test files and the runner's suites.
   - File: `tests/e2e/infra/runner-suites.spec.ts`
   - Checks: The counts the runner shows are the tests the suite runs: the three bank suites' counts add up to every bank test, the contract tests included, so a filter that picks nothing (an E2E suite of 0 tests, 2026-11-20) can't pass unseen.
   - Expected: each of the three counts above 0; together they equal the tests in tests/e2e/app and tests/e2e/contracts
+- **each Python test file belongs to exactly one Python suite, by its name, and the counts add up**
+  - File: `tests/e2e/infra/runner-suites.spec.ts`
+  - Checks: The Python tests sit in the same categories, each file in its own type's suite by its name (Asaf, 2026-12-01: "each test type goes to his category", and a new file must land there by itself).
+  - Expected: every tests/python/test_\*.py is in exactly one of group-python-api (names ending _api.py) and group-python-e2e (the rest); both under Functional; their counts > 0 and together every Python test
+- **a Python suite runs the same script as npm run test:py, with its own files**
+  - File: `tests/e2e/infra/runner-suites.spec.ts`
+  - Checks: A Python suite runs exactly what npm run test:py runs, on its own files.
+  - Expected: group-python-e2e: scripts/python/test.js with its files, started with Node and no shell; no browser setting or address
 - **the runner app's copy of the filter rule matches the catalog's**
   - File: `tests/e2e/infra/runner-suites.spec.ts`
   - Checks: The runner app ships on its own, so its stub keeps a copy of the rule: the two must stay the same.
@@ -3187,6 +3486,21 @@ What the file is about: Reads the bank's test files and the runner's suites.
   - File: `tests/e2e/infra/runner-suites.spec.ts`
   - Checks: A run on GitHub prints each test's [RESULT] block in its log, which the runner app's console shows: "blob" alone prints nothing per test (Asaf, 2026-11-20: "can u make the result blocks there too?").
   - Expected: group-smoke's command ends --reporter=blob,list (the merged report's file, and each test's line and block in the log); a run asked for 'list' keeps list
+
+### File: `tests/e2e/infra/ui-only-specs.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Node's file and path tools.
+
+- **the check finds each way a spec could reach the API**
+  - File: `tests/e2e/infra/ui-only-specs.spec.ts`
+  - Checks: The rule itself catches each way of reaching the API, so the real check below can't pass by finding nothing.
+  - Expected: a made-up spec with each break is caught once per break; a clean one has none
+- **every spec tagged UI-only, and the UI helpers, stay off the API**
+  - File: `tests/e2e/infra/ui-only-specs.spec.ts`
+  - Checks: Every spec tagged @ui-only, and the helpers they share, never reach the API.
+  - Expected: at least the 15 Part A and A+ files are tagged @ui-only; each takes test from the result block and never reaches the API; bankUi.ts never does either
 
 ## non-functional
 

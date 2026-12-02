@@ -1443,8 +1443,14 @@ function artifactRecords(record, now) {
   const p = phases(record, now);
   const artifacts = [];
 
-  // No Playwright report for a unit-test or k6 load-test run.
-  if (record.runner === "vitest" || record.runner === "k6") return artifacts;
+  // No Playwright report for a unit-test, k6 load-test or Python run.
+  if (
+    record.runner === "vitest" ||
+    record.runner === "k6" ||
+    record.runner === "pytest"
+  ) {
+    return artifacts;
+  }
 
   // A blob report per shard once the shards are done (or cancelled after
   // starting).

@@ -1,0 +1,69 @@
+name: Python Tests
+
+# The Python suite: pytest with Playwright for Python, against Playground Bank
+# started on the runner (tests/python, its helpers in framework/python). UI
+# tests, API tests, and one test that uses both in a single flow.
+#
+# By hand, or once a day from the Daily Regression (workflow_call; Asaf's yes,
+# 2026-12-01). Never on a pull request: the Python tests repeat checks the
+# Playwright suite already makes, so they are not part of PR Validation and
+# no required check. The test runner's Python suites run the same set-up
+# (.github/actions/python-suite).
+#
+# The bank runs on PGlite in memory on a port the system hands out; no secret
+# is used and nothing outside the runner is touched.
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A second run on the same branch, started the same way, replaces the first:
+# it holds no state. A run by hand and the daily one never cancel each other.
+concurrency:
+  group: python-tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      # The code, with no token kept on disk.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Node runs the bank (server.js) and builds its pages.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Python 3.12, .venv with the pinned packages, and the browser: the
+      # same steps the test runner's Python suites use.
+      - name: Set up the Python suite
+        timeout-minutes: 12
+        uses: ./.github/actions/python-suite
+
+      # Builds the pages, starts the bank, runs every test in tests/python.
+      - name: Run the Python suite
+        run: npm run test:py
+
+      # The JUnit report and the bank's log, kept for a week.
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-tests-${{ github.run_id }}
+          path: .artifacts/
+          retention-days: 7
+          if-no-files-found: ignore

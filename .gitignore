@@ -1,5 +1,9 @@
 node_modules/
 .artifacts/
+# The Python suite's virtual environment (npm run py:setup) and any bytecode
+# Python writes; the run script turns bytecode off, this is the backstop.
+.venv/
+__pycache__/
 test-results/
 .vscode/
 .codex/

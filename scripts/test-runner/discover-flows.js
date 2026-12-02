@@ -29,15 +29,18 @@ const {
   REPO_ROOT,
   SCHEMA_VERSION,
   escapeRegExp,
+  pythonTypeOf,
   slugify,
   specFilterPicks,
   suggestMaxShards,
 } = require("./catalog.js");
 
-// Where the browser specs, the visual specs and the unit tests live.
+// Where the browser specs, the visual specs, the unit tests and the Python
+// tests live.
 const E2E_ROOT = "tests/e2e";
 const VISUAL_ROOT = "tests/visual";
 const UNIT_GLOB_ROOT = path.join("web", "src");
+const PYTHON_ROOT = "tests/python";
 
 // Setup projects are dependencies, not flows a person picks and runs.
 const EXCLUDED_FILES = new Set(["auth.setup.ts"]);
@@ -753,6 +756,34 @@ function countUnitTestFiles() {
   return count;
 }
 
+// The Python test files (tests/python/test_*.py), each with its test count
+// and its type by name (catalog.js pythonTypeOf: _api.py is API, the rest
+// End-to-End). Read from the files, so the catalog builds with no Python
+// installed (flow-catalog.yml runs on Node only). A test is a top-level
+// `def test_...` or one inside a test class.
+function discoverPythonFiles() {
+  // The folder.
+  const absoluteRoot = path.join(REPO_ROOT, PYTHON_ROOT);
+
+  // Missing: none.
+  if (!fs.existsSync(absoluteRoot)) return [];
+
+  // Each test_*.py file, in name order.
+  return fs
+    .readdirSync(absoluteRoot)
+    .filter((name) => /^test_[A-Za-z0-9_]+\.py$/.test(name))
+    .sort()
+    .map((name) => {
+      const specPath = `${PYTHON_ROOT}/${name}`;
+      const source = fs.readFileSync(path.join(absoluteRoot, name), "utf8");
+      return {
+        specPath,
+        type: pythonTypeOf(name),
+        testCount: (source.match(/^\s*def test_\w+\s*\(/gm) || []).length,
+      };
+    });
+}
+
 // The hand-written groups from flow-groups.json.
 function readGroups() {
   const raw = JSON.parse(fs.readFileSync(GROUPS_PATH, "utf8"));
@@ -794,7 +825,7 @@ function countGroupTests(group, files) {
 
 // Every flow: the curated groups, then one per spec file, then one per describe
 // block.
-function buildFlows(files, unitFileCount) {
+function buildFlows(files, unitFileCount, pythonFiles = []) {
   // Unique ids, the groups, every row's name, and the list.
   const makeId = makeIdFactory();
   const groups = readGroups();
@@ -809,8 +840,17 @@ function buildFlows(files, unitFileCount) {
 
   // 1. Curated groups first: stable ids, the entries a pipeline should call.
   for (const group of groups) {
+    // A Python suite: the files of its type, found by name, so a new
+    // tests/python/test_*.py file joins its suite with no edit here.
+    const python =
+      group.runner === "pytest"
+        ? pythonFiles.filter((file) => file.type === group.pythonType)
+        : null;
+
     // The group's test count.
-    const testCount = countGroupTests(group, files);
+    const testCount = python
+      ? python.reduce((total, file) => total + file.testCount, 0)
+      : countGroupTests(group, files);
 
     // The group's flow.
     flows.push({
@@ -826,16 +866,22 @@ function buildFlows(files, unitFileCount) {
       category: group.category || null,
       area: "groups",
       runner: group.runner,
-      specs: group.specs || [],
+      specs: python ? python.map((file) => file.specPath) : group.specs || [],
       grep: null,
       path: null,
       testCount,
-      specFileCount: group.runner === "vitest" ? unitFileCount : undefined,
+      specFileCount:
+        group.runner === "vitest"
+          ? unitFileCount
+          : python
+            ? python.length
+            : undefined,
       maxShards: Math.min(group.maxShards || 1, MAX_SHARDS),
       needsApp:
         group.needsApp !== false &&
         group.runner !== "vitest" &&
-        group.runner !== "k6",
+        group.runner !== "k6" &&
+        group.runner !== "pytest",
       // A k6 group's stage (tests/k6/<stage>.js) and how long it runs, for
       // the command and the runner's time estimate.
       stage: group.runner === "k6" ? group.stage : undefined,
@@ -930,7 +976,8 @@ function buildCatalog({ offline = false } = {}) {
   // All spec files, the unit file count, the flows, and how they were found.
   const files = [...e2eFiles, ...visualFiles];
   const unitFileCount = countUnitTestFiles();
-  const flows = buildFlows(files, unitFileCount);
+  const pythonFiles = discoverPythonFiles();
+  const flows = buildFlows(files, unitFileCount, pythonFiles);
   const discovery = e2eListing ? "playwright" : "file-scan";
 
   // The catalog.
@@ -946,6 +993,10 @@ function buildCatalog({ offline = false } = {}) {
         0,
       ),
       unitTestFiles: unitFileCount,
+      pythonTests: pythonFiles.reduce(
+        (total, file) => total + file.testCount,
+        0,
+      ),
     },
     flows,
   };

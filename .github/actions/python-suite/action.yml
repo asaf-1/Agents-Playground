@@ -1,0 +1,35 @@
+name: Set up the Python suite
+description: >-
+  Python 3.12, .venv with the pinned packages (config/python-requirements.txt,
+  exact versions and SHA256 hashes), and the Chromium Playwright for Python
+  runs. One copy of these steps for every workflow that runs tests/python: the
+  Python Tests workflow (by hand, and from the Daily Regression) and the test
+  runner's Python suites (remote-test-runner.yml). Needs the checkout and
+  `npm ci` done first.
+
+runs:
+  using: composite
+  steps:
+    # The Python the requirements were pinned for.
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    # .venv with config/python-requirements.txt: exact versions, and pip
+    # refuses any file whose SHA256 isn't listed there.
+    - name: Make .venv and install the pinned packages
+      shell: bash
+      run: npm run py:setup
+
+    # The system packages Chromium needs, with the shared time limit, retries
+    # and mirror switch (scripts/ci/install-playwright-browser.sh).
+    - name: Install the browser's system packages
+      shell: bash
+      run: bash scripts/ci/install-playwright-browser.sh chromium
+
+    # The Chromium build Playwright for Python is made for (already there when
+    # it is the same build as the Node package's).
+    - name: Install the Python suite's Chromium
+      shell: bash
+      run: .venv/bin/python -m playwright install chromium

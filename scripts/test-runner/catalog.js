@@ -41,11 +41,29 @@ const VITEST_CLI = path.join(REPO_ROOT, "node_modules", "vitest", "vitest.mjs");
 // The k6 load tests' run script: it refuses any address but 127.0.0.1,
 // starts its own fresh bank and runs one stage (scripts/k6/run.js).
 const K6_RUN = path.join(REPO_ROOT, "scripts", "k6", "run.js");
+// The Python suite's run script (npm run test:py): builds the pages, then
+// pytest, which starts its own fresh bank (scripts/python/test.js).
+const PY_TEST = path.join(REPO_ROOT, "scripts", "python", "test.js");
 
 // The catalog's format version.
 const SCHEMA_VERSION = 1;
-// The test runners a flow can use.
-const RUNNERS = new Set(["playwright", "playwright-visual", "vitest", "k6"]);
+// The test runners a flow can use. "pytest" is the Python suite
+// (tests/python), added 2026-12-01.
+const RUNNERS = new Set([
+  "playwright",
+  "playwright-visual",
+  "vitest",
+  "k6",
+  "pytest",
+]);
+
+// Which suite a Python test file belongs to, by its name (Asaf, 2026-12-01:
+// "each test type goes to his category", and a new file must land there by
+// itself): a name ending in _api.py is an API test, any other a browser
+// (End-to-End) test. Used by the catalog builder and the runner's guard.
+function pythonTypeOf(file) {
+  return /_api\.py$/.test(String(file)) ? "api" : "e2e";
+}
 // The browsers, and the default one.
 const BROWSERS = new Set(["chromium", "firefox", "webkit"]);
 const DEFAULT_BROWSER = "chromium";
@@ -568,7 +586,9 @@ function normalizeOptions(flow, options = {}) {
         ? `it runs under ${flow.runner} and never opens a browser`
         : flow.runner === "k6"
           ? "it load-tests a fresh bank on the runner's own machine, never a deployed host"
-          : "it never opens a browser";
+          : flow.runner === "pytest"
+            ? "the Python suite starts its own fresh bank on the runner's machine, never a deployed host"
+            : "it never opens a browser";
 
     // A base URL from ANY source, on a flow that opens no browser, fails the
     // plan. The old behaviour discarded it silently, which is the same
@@ -640,6 +660,12 @@ function buildArgv(flow, options, shardIndex = 1) {
     return ["k6-run", flow.stage];
   }
 
+  // A Python flow: the run script with the suite's test files (the catalog
+  // builder picks them by name), the same as npm run test:py.
+  if (flow.runner === "pytest") {
+    return ["py-test", ...(flow.specs || [])];
+  }
+
   // Playwright's test command.
   const argv = ["playwright", "test"];
 
@@ -685,8 +711,13 @@ function buildEnv(flow, options) {
   const resolved = normalizeOptions(flow, options);
   const env = {};
 
-  // Vitest and k6 need none: k6's run script starts its own bank.
-  if (flow.runner === "vitest" || flow.runner === "k6") {
+  // Vitest, k6 and Python need none: k6's and Python's run scripts start
+  // their own bank.
+  if (
+    flow.runner === "vitest" ||
+    flow.runner === "k6" ||
+    flow.runner === "pytest"
+  ) {
     return env;
   }
 
@@ -716,7 +747,9 @@ function describeCommand(flow, options, shardIndex = 1) {
   const command =
     argv[0] === "k6-run"
       ? `node scripts/k6/run.js ${argv[1]}`
-      : `npx ${argv.join(" ")}`;
+      : argv[0] === "py-test"
+        ? `node scripts/python/test.js ${argv.slice(1).join(" ")}`.trim()
+        : `npx ${argv.join(" ")}`;
 
   // As one line.
   return prefix ? `${prefix} ${command}` : command;
@@ -730,7 +763,9 @@ function toSpawn(argv) {
       ? VITEST_CLI
       : tool === "k6-run"
         ? K6_RUN
-        : PLAYWRIGHT_CLI;
+        : tool === "py-test"
+          ? PY_TEST
+          : PLAYWRIGHT_CLI;
 
   // Run with Node, so no shell is needed.
   return { command: process.execPath, args: [cli, ...rest] };
@@ -750,11 +785,14 @@ function specFilterPicks(filter, specPath) {
   return file.startsWith(wanted) && !file.slice(folder.length).includes("/");
 }
 
-// Whether a flow needs the app served: not for Vitest, not for k6 (its run
-// script starts its own bank), nor when the flow says so.
+// Whether a flow needs the app served: not for Vitest, not for k6 or Python
+// (their run scripts start their own bank), nor when the flow says so.
 function needsApp(flow) {
   return (
-    flow.needsApp !== false && flow.runner !== "vitest" && flow.runner !== "k6"
+    flow.needsApp !== false &&
+    flow.runner !== "vitest" &&
+    flow.runner !== "k6" &&
+    flow.runner !== "pytest"
   );
 }
 
@@ -792,6 +830,7 @@ module.exports = {
   normalizeReason,
   normalizeShards,
   normalizeTargetUrl,
+  pythonTypeOf,
   readCatalog,
   readEnvironments,
   requireCatalog,

@@ -11,8 +11,10 @@ import {
 import {
   buildArgv,
   findFlow,
+  pythonTypeOf,
   readCatalog,
   specFilterPicks,
+  toSpawn,
 } from "../../../scripts/test-runner/catalog.js";
 
 // The guard on the test runner's suites (scripts/test-runner/flow-groups.json):
@@ -140,6 +142,89 @@ test.describe("Test runner suites (guard)", () => {
     expect(api + e2e + seeded, "together they are every bank test").toBe(
       bankTests,
     );
+  });
+
+  // The Python tests sit in the same categories, each file in its own type's
+  // suite by its name (Asaf, 2026-12-01: "each test type goes to his
+  // category", and a new file must land there by itself).
+  test("each Python test file belongs to exactly one Python suite, by its name, and the counts add up", async () => {
+    expected(
+      "every tests/python/test_*.py is in exactly one of group-python-api (names ending _api.py) and group-python-e2e (the rest); both under Functional; their counts > 0 and together every Python test",
+    );
+    const flows = readCatalog().flows as {
+      id: string;
+      category: string;
+      specs: string[];
+      testCount: number;
+    }[];
+    const suites = ["group-python-api", "group-python-e2e"].map((id) =>
+      flows.find((flow) => flow.id === id)!,
+    );
+    const files = readdirSync("tests/python")
+      .filter((file) => /^test_\w+\.py$/.test(file))
+      .map((file) => `tests/python/${file}`);
+    fact("python test files", files);
+
+    await test.step("each file in exactly one suite, the one its name says", () => {
+      for (const file of files) {
+        const owners = suites.filter((suite) => suite.specs.includes(file));
+        expect(
+          owners.map((suite) => suite.id),
+          `${file} belongs to the ${pythonTypeOf(file)} suite only`,
+        ).toEqual([`group-python-${pythonTypeOf(file)}`]);
+      }
+    });
+
+    await test.step("both under the Functional heading, next to API and End-to-End", () => {
+      for (const suite of suites) {
+        expect(suite.category, `${suite.id} is under Functional`).toBe(
+          "functional",
+        );
+      }
+    });
+
+    await test.step("the counts add up to every Python test", () => {
+      const all = files.reduce(
+        (total, file) =>
+          total +
+          (readFileSync(file, "utf8").match(/^\s*def test_\w+\s*\(/gm) || [])
+            .length,
+        0,
+      );
+      fact(
+        "api / e2e / all",
+        `${suites[0].testCount} / ${suites[1].testCount} / ${all}`,
+      );
+      for (const suite of suites) {
+        expect(suite.testCount, `${suite.id} runs some tests`).toBeGreaterThan(
+          0,
+        );
+      }
+      expect(
+        suites[0].testCount + suites[1].testCount,
+        "together they are every Python test",
+      ).toBe(all);
+    });
+  });
+
+  // A Python suite runs exactly what npm run test:py runs, on its own files.
+  test("a Python suite runs the same script as npm run test:py, with its own files", () => {
+    expected(
+      "group-python-e2e: scripts/python/test.js with its files, started with Node and no shell; no browser setting or address",
+    );
+    const flow = findFlow(readCatalog(), "group-python-e2e");
+    const argv = buildArgv(flow, {});
+    const { args } = toSpawn(argv);
+    fact("command", argv.join(" "));
+    expect(argv, "the Python run script, then the suite's files").toEqual([
+      "py-test",
+      ...flow.specs,
+    ]);
+    expect(
+      args[0].replace(/\\/g, "/"),
+      "started as node scripts/python/test.js",
+    ).toMatch(/scripts\/python\/test\.js$/);
+    expect(flow.needsApp, "it starts its own bank").toBe(false);
   });
 
   // The runner app ships on its own, so its stub keeps a copy of the rule:

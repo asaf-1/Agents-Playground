@@ -172,7 +172,9 @@
     "group-regression": { icon: "refresh", tone: "info" },
     "group-functional": { icon: "check", tone: "ok" },
     "group-api": { icon: "server", tone: "cyan" },
+    "group-python-api": { icon: "python", tone: "cyan" },
     "group-e2e": { icon: "layout", tone: "" },
+    "group-python-e2e": { icon: "python", tone: "" },
     "group-seeded-defects": { icon: "bug", tone: "warn" },
     "group-visual": { icon: "image", tone: "infra" },
     "group-unit": { icon: "box", tone: "ok" },
@@ -3437,8 +3439,16 @@
     );
 
     // Browser: only for a flow that opens one; a k6 load test and the unit
-    // tests use none.
-    if (flow.runner !== "k6" && flow.runner !== "vitest") {
+    // tests use none, and the Python suite always runs its own Chromium.
+    if (flow.runner === "pytest") {
+      confirmFact(
+        list,
+        "Browser",
+        "Chromium (the Python suite's own)",
+        null,
+        "run-confirm-browser",
+      );
+    } else if (flow.runner !== "k6" && flow.runner !== "vitest") {
       confirmFact(
         list,
         "Browser",

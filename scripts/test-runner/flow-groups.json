@@ -61,6 +61,19 @@
       "tags": ["api", "contract"]
     },
     {
+      "id": "group-python-api",
+      "name": "python-api",
+      "label": "Python API Test",
+      "category": "functional",
+      "description": "the bank's API in Python (pytest), on a fresh bank on the runner; no browser",
+      "runner": "pytest",
+      "pythonType": "api",
+      "specs": [],
+      "maxShards": 1,
+      "needsApp": false,
+      "tags": ["python", "api"]
+    },
+    {
       "id": "group-e2e",
       "name": "e2e",
       "label": "End-to-End (E2E) Test",
@@ -70,6 +83,19 @@
       "specs": ["tests/e2e/app/react-"],
       "maxShards": 4,
       "tags": ["e2e", "ui"]
+    },
+    {
+      "id": "group-python-e2e",
+      "name": "python-e2e",
+      "label": "Python End-to-End (E2E) Test",
+      "category": "functional",
+      "description": "the bank's screens in Python (pytest and Playwright for Python), on a fresh bank on the runner",
+      "runner": "pytest",
+      "pythonType": "e2e",
+      "specs": [],
+      "maxShards": 1,
+      "needsApp": false,
+      "tags": ["python", "e2e", "ui"]
     },
     {
       "id": "group-seeded-defects",

@@ -1,0 +1,33 @@
+# The Python suite's packages (md/plans/ui-only-tests-plan.md, Part B), for
+# `npm run py:setup` and the Python Tests workflow. Each one is pinned to an
+# exact version with the SHA256 of every file pip may pick: the Windows wheel
+# (the PC) and the Linux wheel (GitHub). They are installed with
+# `pip install --require-hashes --only-binary=:all:`, so a version or a file
+# that isn't listed here is refused. Each version is the newest on PyPI that
+# was at least 7 days old on 2026-12-01 (the infra updater's wait). The
+# updater and Dependabot don't edit this file; a bump is done by hand.
+
+# pytest runs the tests (needs colorama on Windows, iniconfig, packaging,
+# pluggy and pygments).
+pytest==9.2.0 \
+    --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588
+colorama==0.4.6 ; sys_platform == "win32" \
+    --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
+iniconfig==2.3.1 \
+    --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
+packaging==26.4 \
+    --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+pluggy==1.7.0 \
+    --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec
+pygments==2.21.0 \
+    --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9
+
+# Playwright for Python (the same 1.65 line as the Node package), with its
+# driver inside; the Windows wheel, then the Linux one. It needs greenlet,
+# which is built per Python version: the 3.12 wheels for Windows and Linux.
+playwright==1.65.2 \
+    --hash=sha256:d0aec9e1c97b6f497f3d9f2ad6e1b7f299968e61239d71f100298b0690f3c776 \
+    --hash=sha256:58932d35f56767ab7ebcdd3d4a733bfb3e62a1a5bc43c08e28b9fa9b3e61cf33
+greenlet==3.5.6 \
+    --hash=sha256:7ac4abb3877c43af320392c664774eef6fa2cc063c79a55fc02d844a3cbe7395 \
+    --hash=sha256:975736b002ed080d124cf81a79cb7e05cb26d6b3f5c7a7b651c0fcce70353aa1

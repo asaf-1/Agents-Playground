@@ -2,11 +2,12 @@
   "schemaVersion": 1,
   "discovery": "playwright",
   "totals": {
-    "flows": 232,
-    "specFiles": 115,
-    "e2eTests": 672,
+    "flows": 268,
+    "specFiles": 132,
+    "e2eTests": 717,
     "visualTests": 1,
-    "unitTestFiles": 6
+    "unitTestFiles": 6,
+    "pythonTests": 12
   },
   "flows": [
     {
@@ -65,7 +66,7 @@
       "specs": [],
       "grep": null,
       "path": null,
-      "testCount": 672,
+      "testCount": 717,
       "maxShards": 8,
       "needsApp": true,
       "tags": [
@@ -119,6 +120,29 @@
       ]
     },
     {
+      "id": "group-python-api",
+      "kind": "group",
+      "name": "python-api",
+      "label": "Python API Test",
+      "description": "the bank's API in Python (pytest), on a fresh bank on the runner; no browser",
+      "category": "functional",
+      "area": "groups",
+      "runner": "pytest",
+      "specs": [
+        "tests/python/test_bank_api.py"
+      ],
+      "grep": null,
+      "path": null,
+      "testCount": 6,
+      "specFileCount": 1,
+      "maxShards": 1,
+      "needsApp": false,
+      "tags": [
+        "python",
+        "api"
+      ]
+    },
+    {
       "id": "group-e2e",
       "kind": "group",
       "name": "e2e",
@@ -132,10 +156,35 @@
       ],
       "grep": null,
       "path": null,
-      "testCount": 272,
+      "testCount": 309,
       "maxShards": 4,
       "needsApp": true,
       "tags": [
+        "e2e",
+        "ui"
+      ]
+    },
+    {
+      "id": "group-python-e2e",
+      "kind": "group",
+      "name": "python-e2e",
+      "label": "Python End-to-End (E2E) Test",
+      "description": "the bank's screens in Python (pytest and Playwright for Python), on a fresh bank on the runner",
+      "category": "functional",
+      "area": "groups",
+      "runner": "pytest",
+      "specs": [
+        "tests/python/test_bank_both.py",
+        "tests/python/test_bank_ui.py"
+      ],
+      "grep": null,
+      "path": null,
+      "testCount": 6,
+      "specFileCount": 2,
+      "maxShards": 1,
+      "needsApp": false,
+      "tags": [
+        "python",
         "e2e",
         "ui"
       ]
@@ -247,7 +296,7 @@
       ],
       "grep": null,
       "path": null,
-      "testCount": 60,
+      "testCount": 68,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -1185,6 +1234,26 @@
       ]
     },
     {
+      "id": "spec-app-react-bank-account-page",
+      "kind": "spec",
+      "name": "app:react-bank-account-page",
+      "description": "3 checks in tests/e2e/app/react-bank-account-page.spec.ts; seconds",
+      "summary": "Sign-up through the form, the accounts as the Bank page shows them, and money read back off the page.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-account-page.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-account-page.spec.ts",
+      "testCount": 3,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "spec-app-react-bank-accounts",
       "kind": "spec",
       "name": "app:react-bank-accounts",
@@ -1245,6 +1314,26 @@
       ]
     },
     {
+      "id": "spec-app-react-bank-cards-flow",
+      "kind": "spec",
+      "name": "app:react-bank-cards-flow",
+      "description": "2 checks in tests/e2e/app/react-bank-cards-flow.spec.ts; seconds",
+      "summary": "The demo Admin's email, and money the way the pages print it (plain values; neither calls anything).",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-cards-flow.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-cards-flow.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "spec-app-react-bank-cards",
       "kind": "spec",
       "name": "app:react-bank-cards",
@@ -1278,6 +1367,26 @@
       "grep": null,
       "path": "tests/e2e/app/react-bank-connected.spec.ts",
       "testCount": 8,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-developer-flow",
+      "kind": "spec",
+      "name": "app:react-bank-developer-flow",
+      "description": "2 checks in tests/e2e/app/react-bank-developer-flow.spec.ts; seconds",
+      "summary": "Sign-up through the form, the accounts as the Bank page shows them, and the id at the end of a test id.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-developer-flow.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-developer-flow.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -1345,6 +1454,26 @@
       ]
     },
     {
+      "id": "spec-app-react-bank-loans-flow",
+      "kind": "spec",
+      "name": "app:react-bank-loans-flow",
+      "description": "2 checks in tests/e2e/app/react-bank-loans-flow.spec.ts; seconds",
+      "summary": "The demo Admin's email, and money the way the pages print it (plain values; neither calls anything).",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-loans-flow.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-loans-flow.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "spec-app-react-bank-locale",
       "kind": "spec",
       "name": "app:react-bank-locale",
@@ -1398,6 +1527,26 @@
       "grep": null,
       "path": "tests/e2e/app/react-bank-market.spec.ts",
       "testCount": 8,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-markets-wallet-flow",
+      "kind": "spec",
+      "name": "app:react-bank-markets-wallet-flow",
+      "description": "2 checks in tests/e2e/app/react-bank-markets-wallet-flow.spec.ts; seconds",
+      "summary": "Sign-up through the form, the accounts as the Bank page shows them, and money read back off the page.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-markets-wallet-flow.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-markets-wallet-flow.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -1485,6 +1634,66 @@
       ]
     },
     {
+      "id": "spec-app-react-bank-payee-form",
+      "kind": "spec",
+      "name": "app:react-bank-payee-form",
+      "description": "2 checks in tests/e2e/app/react-bank-payee-form.spec.ts; seconds",
+      "summary": "The Bill pay page's payees used only through the page (md/plans/ui-only-tests-plan.md, Part A6): the Add payee form's errors, and Cancel in the Delete dialog.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-payee-form.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-payee-form.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-profile-form",
+      "kind": "spec",
+      "name": "app:react-bank-profile-form",
+      "description": "2 checks in tests/e2e/app/react-bank-profile-form.spec.ts; seconds",
+      "summary": "The Edit profile form used only through the page (md/plans/ui-only-tests-plan.md, Part A5): Cancel keeps what was saved, and a country the bank refuses is named under its field.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-profile-form.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-profile-form.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-requests-form",
+      "kind": "spec",
+      "name": "app:react-bank-requests-form",
+      "description": "5 checks in tests/e2e/app/react-bank-requests-form.spec.ts; under a minute",
+      "summary": "Sign-up through the form, the accounts as the Bank page shows them, money read back off the page, and the id at the end of a test id.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-requests-form.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-requests-form.spec.ts",
+      "testCount": 5,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "spec-app-react-bank-rules",
       "kind": "spec",
       "name": "app:react-bank-rules",
@@ -1525,6 +1734,26 @@
       ]
     },
     {
+      "id": "spec-app-react-bank-settings-devices",
+      "kind": "spec",
+      "name": "app:react-bank-settings-devices",
+      "description": "2 checks in tests/e2e/app/react-bank-settings-devices.spec.ts; seconds",
+      "summary": "Settings and Devices, used only through the page (md/plans/ui-only-tests-plan.md, Part A+, A18): a setting saved on one screen changes how the others show money, and a second browser signed in as…",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-settings-devices.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-settings-devices.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "spec-app-react-bank-shell",
       "kind": "spec",
       "name": "app:react-bank-shell",
@@ -1539,6 +1768,46 @@
       "path": "tests/e2e/app/react-bank-shell.spec.ts",
       "testCount": 10,
       "maxShards": 2,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-shop-order-page",
+      "kind": "spec",
+      "name": "app:react-bank-shop-order-page",
+      "description": "2 checks in tests/e2e/app/react-bank-shop-order-page.spec.ts; seconds",
+      "summary": "Sign-up and staff sign-in through the forms, and the id at the end of a test id.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-shop-order-page.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-shop-order-page.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-shop-staff-flow",
+      "kind": "spec",
+      "name": "app:react-bank-shop-staff-flow",
+      "description": "1 check in tests/e2e/app/react-bank-shop-staff-flow.spec.ts; seconds",
+      "summary": "Sign-up and staff sign-in through the forms, and the accounts as the Bank page shows them.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-shop-staff-flow.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-shop-staff-flow.spec.ts",
+      "testCount": 1,
+      "maxShards": 1,
       "needsApp": true,
       "tags": [
         "app"
@@ -1565,6 +1834,26 @@
       ]
     },
     {
+      "id": "spec-app-react-bank-sign-in-form",
+      "kind": "spec",
+      "name": "app:react-bank-sign-in-form",
+      "description": "3 checks in tests/e2e/app/react-bank-sign-in-form.spec.ts; seconds",
+      "summary": "Signing up, in and out, used only through the page (md/plans/ui-only-tests-plan.md, Part A+, A20), in every direction: the Sign up form's own errors, a wrong password and then the right one on the…",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-sign-in-form.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-sign-in-form.spec.ts",
+      "testCount": 3,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "spec-app-react-bank-signup-limit",
       "kind": "spec",
       "name": "app:react-bank-signup-limit",
@@ -1578,6 +1867,46 @@
       "grep": null,
       "path": "tests/e2e/app/react-bank-signup-limit.spec.ts",
       "testCount": 3,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-staff-flow",
+      "kind": "spec",
+      "name": "app:react-bank-staff-flow",
+      "description": "1 check in tests/e2e/app/react-bank-staff-flow.spec.ts; seconds",
+      "summary": "Sign-up, sign-in and log-out through the page, the accounts as the Bank page shows them, and a customer found on Bank users.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-staff-flow.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-staff-flow.spec.ts",
+      "testCount": 1,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-support-form",
+      "kind": "spec",
+      "name": "app:react-bank-support-form",
+      "description": "6 checks in tests/e2e/app/react-bank-support-form.spec.ts; under a minute",
+      "summary": "Sign-up and sign-in through the forms, the accounts as the Bank page shows them, and the id at the end of a test id.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-support-form.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-support-form.spec.ts",
+      "testCount": 6,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -1618,6 +1947,26 @@
       "grep": null,
       "path": "tests/e2e/app/react-bank-trading.spec.ts",
       "testCount": 8,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-react-bank-transfer-flow",
+      "kind": "spec",
+      "name": "app:react-bank-transfer-flow",
+      "description": "2 checks in tests/e2e/app/react-bank-transfer-flow.spec.ts; seconds",
+      "summary": "Sign-up through the form, the accounts as the Bank page shows them, and money read back off the page.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-transfer-flow.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/react-bank-transfer-flow.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -2205,6 +2554,26 @@
       ]
     },
     {
+      "id": "spec-infra-python-suite",
+      "kind": "spec",
+      "name": "infra:python-suite",
+      "description": "4 checks in tests/e2e/infra/python-suite.spec.ts; under a minute",
+      "summary": "The guard on the Python suite (md/plans/ui-only-tests-plan.md, B7): its packages pinned with hashes, its workflow run only by hand and only reading, tests/ holding only test files, and its virtual…",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/python-suite.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/infra/python-suite.spec.ts",
+      "testCount": 4,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
       "id": "spec-infra-result-block",
       "kind": "spec",
       "name": "infra:result-block",
@@ -2228,7 +2597,7 @@
       "id": "spec-infra-runner-suites",
       "kind": "spec",
       "name": "infra:runner-suites",
-      "description": "5 checks in tests/e2e/infra/runner-suites.spec.ts; under a minute",
+      "description": "7 checks in tests/e2e/infra/runner-suites.spec.ts; under a minute",
       "summary": "The guard on the test runner's suites (scripts/test-runner/flow-groups.json): one suite per test type, the way a QA team's catalogue reads (Asaf, 2026-11-20), each under one of the runner's four…",
       "area": "infra",
       "runner": "playwright",
@@ -2237,7 +2606,27 @@
       ],
       "grep": null,
       "path": "tests/e2e/infra/runner-suites.spec.ts",
-      "testCount": 5,
+      "testCount": 7,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
+      "id": "spec-infra-ui-only-specs",
+      "kind": "spec",
+      "name": "infra:ui-only-specs",
+      "description": "2 checks in tests/e2e/infra/ui-only-specs.spec.ts; seconds",
+      "summary": "The guard on the UI-only specs (md/plans/ui-only-tests-plan.md, Part A7).",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/ui-only-specs.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/infra/ui-only-specs.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -3486,6 +3875,26 @@
       ]
     },
     {
+      "id": "suite-app-react-bank-account-page-account-page-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-account-page > ui-only",
+      "description": "3 checks in \"Account page (UI only)\"; seconds",
+      "title": "Account page (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-account-page.spec.ts"
+      ],
+      "grep": "Account page \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-account-page.spec.ts",
+      "testCount": 3,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "suite-app-react-bank-accounts-playground-bank-accounts-app",
       "kind": "suite",
       "name": "app:react-bank-accounts > playground",
@@ -3566,6 +3975,26 @@
       ]
     },
     {
+      "id": "suite-app-react-bank-cards-flow-cards-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-cards-flow > ui-only",
+      "description": "2 checks in \"Cards (UI only)\"; seconds",
+      "title": "Cards (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-cards-flow.spec.ts"
+      ],
+      "grep": "Cards \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-cards-flow.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "suite-app-react-bank-cards-cards-app-bank-cards",
       "kind": "suite",
       "name": "app:react-bank-cards > all",
@@ -3599,6 +4028,26 @@
       "grep": "Playground Bank connected flows \\(/app\\)",
       "path": "tests/e2e/app/react-bank-connected.spec.ts",
       "testCount": 8,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-developer-flow-developer-screens-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-developer-flow > screens-ui",
+      "description": "2 checks in \"Developer screens (UI only)\"; seconds",
+      "title": "Developer screens (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-developer-flow.spec.ts"
+      ],
+      "grep": "Developer screens \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-developer-flow.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -3686,6 +4135,26 @@
       ]
     },
     {
+      "id": "suite-app-react-bank-loans-flow-loans-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-loans-flow > ui-only",
+      "description": "2 checks in \"Loans (UI only)\"; seconds",
+      "title": "Loans (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-loans-flow.spec.ts"
+      ],
+      "grep": "Loans \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-loans-flow.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "suite-app-react-bank-locale-playground-bank-in-the-customer-s-own-format",
       "kind": "suite",
       "name": "app:react-bank-locale > playground-customer",
@@ -3739,6 +4208,26 @@
       "grep": "Playground Bank markets",
       "path": "tests/e2e/app/react-bank-market.spec.ts",
       "testCount": 8,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-markets-wallet-flow-markets-and-wallet-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-markets-wallet-flow > ui-only",
+      "description": "2 checks in \"Markets and wallet (UI only)\"; seconds",
+      "title": "Markets and wallet (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-markets-wallet-flow.spec.ts"
+      ],
+      "grep": "Markets and wallet \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-markets-wallet-flow.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -3846,6 +4335,66 @@
       ]
     },
     {
+      "id": "suite-app-react-bank-payee-form-payee-form-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-payee-form > ui-only",
+      "description": "2 checks in \"Payee form (UI only)\"; seconds",
+      "title": "Payee form (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-payee-form.spec.ts"
+      ],
+      "grep": "Payee form \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-payee-form.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-profile-form-profile-form-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-profile-form > ui-only",
+      "description": "2 checks in \"Profile form (UI only)\"; seconds",
+      "title": "Profile form (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-profile-form.spec.ts"
+      ],
+      "grep": "Profile form \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-profile-form.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-requests-form-requests-form-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-requests-form > ui-only",
+      "description": "5 checks in \"Requests form (UI only)\"; under a minute",
+      "title": "Requests form (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-requests-form.spec.ts"
+      ],
+      "grep": "Requests form \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-requests-form.spec.ts",
+      "testCount": 5,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "suite-app-react-bank-rules-bank-rules-browser",
       "kind": "suite",
       "name": "app:react-bank-rules > browser",
@@ -3886,6 +4435,26 @@
       ]
     },
     {
+      "id": "suite-app-react-bank-settings-devices-settings-and-devices-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-settings-devices > ui-only",
+      "description": "2 checks in \"Settings and devices (UI only)\"; seconds",
+      "title": "Settings and devices (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-settings-devices.spec.ts"
+      ],
+      "grep": "Settings and devices \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-settings-devices.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "suite-app-react-bank-shell-playground-bank-shell-app",
       "kind": "suite",
       "name": "app:react-bank-shell > playground",
@@ -3899,6 +4468,46 @@
       "grep": "Playground Bank shell \\(/app\\)",
       "path": "tests/e2e/app/react-bank-shell.spec.ts",
       "testCount": 10,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-shop-order-page-shop-order-page-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-shop-order-page > ui-only",
+      "description": "2 checks in \"Shop order page (UI only)\"; seconds",
+      "title": "Shop order page (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-shop-order-page.spec.ts"
+      ],
+      "grep": "Shop order page \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-shop-order-page.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-shop-staff-flow-shop-back-office-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-shop-staff-flow > back-office",
+      "description": "1 check in \"Shop back office (UI only)\"; seconds",
+      "title": "Shop back office (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-shop-staff-flow.spec.ts"
+      ],
+      "grep": "Shop back office \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-shop-staff-flow.spec.ts",
+      "testCount": 1,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -3926,6 +4535,66 @@
       ]
     },
     {
+      "id": "suite-app-react-bank-sign-in-form-sign-up-and-log-in-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-sign-in-form > up-log",
+      "description": "3 checks in \"Sign up and log in (UI only)\"; seconds",
+      "title": "Sign up and log in (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-sign-in-form.spec.ts"
+      ],
+      "grep": "Sign up and log in \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-sign-in-form.spec.ts",
+      "testCount": 3,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-staff-flow-staff-screens-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-staff-flow > screens-ui",
+      "description": "1 check in \"Staff screens (UI only)\"; seconds",
+      "title": "Staff screens (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-staff-flow.spec.ts"
+      ],
+      "grep": "Staff screens \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-staff-flow.spec.ts",
+      "testCount": 1,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-support-form-support-form-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-support-form > ui-only",
+      "description": "6 checks in \"Support form (UI only)\"; under a minute",
+      "title": "Support form (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-support-form.spec.ts"
+      ],
+      "grep": "Support form \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-support-form.spec.ts",
+      "testCount": 6,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
       "id": "suite-app-react-bank-trading-playground-bank-trading-app-markets-app-portfolio",
       "kind": "suite",
       "name": "app:react-bank-trading > playground-markets",
@@ -3939,6 +4608,26 @@
       "grep": "Playground Bank trading \\(/app/markets, /app/portfolio\\)",
       "path": "tests/e2e/app/react-bank-trading.spec.ts",
       "testCount": 8,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "suite-app-react-bank-transfer-flow-transfers-ui-only",
+      "kind": "suite",
+      "name": "app:react-bank-transfer-flow > transfers-ui",
+      "description": "2 checks in \"Transfers (UI only)\"; seconds",
+      "title": "Transfers (UI only)",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/react-bank-transfer-flow.spec.ts"
+      ],
+      "grep": "Transfers \\(UI only\\)",
+      "path": "tests/e2e/app/react-bank-transfer-flow.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -4526,6 +5215,26 @@
       ]
     },
     {
+      "id": "suite-infra-python-suite-the-python-suite-guard",
+      "kind": "suite",
+      "name": "infra:python-suite > guard",
+      "description": "4 checks in \"The Python suite (guard)\"; under a minute",
+      "title": "The Python suite (guard)",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/python-suite.spec.ts"
+      ],
+      "grep": "The Python suite \\(guard\\)",
+      "path": "tests/e2e/infra/python-suite.spec.ts",
+      "testCount": 4,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
       "id": "suite-infra-result-block-the-result-block-guard",
       "kind": "suite",
       "name": "infra:result-block > guard",
@@ -4549,7 +5258,7 @@
       "id": "suite-infra-runner-suites-test-runner-suites-guard",
       "kind": "suite",
       "name": "infra:runner-suites > test-guard",
-      "description": "5 checks in \"Test runner suites (guard)\"; under a minute",
+      "description": "7 checks in \"Test runner suites (guard)\"; under a minute",
       "title": "Test runner suites (guard)",
       "area": "infra",
       "runner": "playwright",
@@ -4558,7 +5267,27 @@
       ],
       "grep": "Test runner suites \\(guard\\)",
       "path": "tests/e2e/infra/runner-suites.spec.ts",
-      "testCount": 5,
+      "testCount": 7,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
+      "id": "suite-infra-ui-only-specs-the-ui-only-specs-guard",
+      "kind": "suite",
+      "name": "infra:ui-only-specs > guard",
+      "description": "2 checks in \"The UI-only specs guard\"; seconds",
+      "title": "The UI-only specs guard",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/ui-only-specs.spec.ts"
+      ],
+      "grep": "The UI-only specs guard",
+      "path": "tests/e2e/infra/ui-only-specs.spec.ts",
+      "testCount": 2,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
