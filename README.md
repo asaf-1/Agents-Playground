@@ -12,7 +12,8 @@
   <img src="https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white" alt="Playwright 1.65" />
   <img src="https://img.shields.io/badge/OpenAPI-3.1-6BA539?logo=openapiinitiative&logoColor=white" alt="OpenAPI 3.1" />
   <img src="https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white" alt="Vitest 4" />
-  <img src="https://img.shields.io/badge/tests-671%20passing-brightgreen" alt="671 tests passing" />
+  <img src="https://img.shields.io/badge/tests-716%20passing-brightgreen" alt="716 tests passing" />
+  <img src="https://img.shields.io/badge/Python-pytest%20%2B%20Playwright-3776AB?logo=python&logoColor=white" alt="Python: pytest and Playwright" />
   <img src="https://img.shields.io/badge/CI-4x4%20sharded-1f6feb" alt="CI 4x4 sharded" />
 </p>
 
@@ -66,7 +67,9 @@ npm start
 | `npm start`                                                                | Serve the app on `127.0.0.1:4173`                      |
 | `npm run build`                                                            | Build the React surface to `public/app`                |
 | `npm run dev:web`                                                          | Vite dev server for the React surface                  |
-| `npm test`                                                                 | Full Playwright suite — 671 tests                      |
+| `npm test`                                                                 | Full Playwright suite — 718 tests                      |
+| `npm run test:ui-only` (or `test:ui-only:headed`)                          | The 37 UI-only tests, hidden or in a visible Chrome    |
+| `npm run py:setup`, then `npm run test:py` (or `test:py:headed`)           | The Python suite: pytest and Playwright for Python     |
 | `npm run test:unit`                                                        | Vitest + Testing Library + MSW                         |
 | `npm run test:sanity`                                                      | Fastest confidence check, one spec                     |
 | `npm run test:canary`                                                      | The bank canary, the short check run after a merge     |
@@ -106,6 +109,7 @@ Agent scenarios, per-category runs, and the rest are in
 | **JSON API + contract**        | The bank's API and health checks, and its back office's orders, products, users, sign-in and RBAC-gated changes. OpenAPI 3.1 spec with `ajv` tests validating live responses against it.                                                                                                    |
 | **Defects you arm on purpose** | Per-`runKey` flags spanning DOM/selector, async/state, i18n, accessibility, auth/session and API-contract categories. Off by default.                                                                                                                                                       |
 | **Six QA agents**              | planner, generator, healer, senior-leader, diagnostician, reporter — driven through the `playwright-test` MCP server. They fix the **tests**, never the app.                                                                                                                                |
+| **UI-only and Python tests**   | 37 tests that do everything a person does, through the page, on every screen and from both sides of every flow; and a Python suite (pytest and Playwright for Python) where one test can use the page, the API or both. Both in the test runner next to API and End-to-End.                 |
 | **A result block per test**    | After every test, one `[RESULT]` block in the log: what the test expected, each API call with its status, the IDs and amounts it used, and the page it ended on. Secrets are never printed.                                                                                                 |
 | **Remote test runner**         | A separate app: colleagues sign in, pick what to run in plain words, watch it run on GitHub Actions, and read reports and a triage of what failed.                                                                                                                                          |
 | **Kubernetes and Terraform**   | The app in a real kind cluster that Terraform builds, a canary after every merge, and the repository's own settings as code.                                                                                                                                                                |
@@ -152,6 +156,18 @@ someone else's data). Its first run found 17 of the planted bugs and two real
 ones, since fixed.
 
 For more info, see the [bug hunt documentation](docs/features/bug-hunt.md).
+
+## UI-only and Python tests
+
+Most browser tests set up their data through the API to be fast. The UI-only
+tests never touch it: they sign up through the form, move money, ask for it,
+answer a ticket as staff in a second browser, and read every result off the
+screen, the way a customer would. A guard fails any of them that reaches the
+API. Next to them, a small Python suite runs the same bank with pytest and
+Playwright for Python, through the page, the API, or both in one test, with
+every package pinned to its hash.
+
+For more info, see the [UI-only and Python tests documentation](docs/features/ui-only-and-python-tests.md).
 
 ## Remote test runner
 
@@ -201,23 +217,24 @@ Details in [`docs/repo-guide.md`](docs/repo-guide.md#ai-agents).
 
 ## Documentation
 
-| Document                                                                     | For                                                                 |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [`docs/repo-guide.md`](docs/repo-guide.md)                                   | Full repo reference: every surface, path, test command, and CI rule |
-| [`docs/features/playground-bank.md`](docs/features/playground-bank.md)       | Playground Bank: everything it does, with pictures                  |
-| [`docs/features/test-runner.md`](docs/features/test-runner.md)               | The test runner: what a colleague sees, with pictures               |
-| [`docs/features/kubernetes.md`](docs/features/kubernetes.md)                 | The cluster, the canary, the infra bots, GitHub as code             |
-| [`docs/features/tracing.md`](docs/features/tracing.md)                       | Tracing: one timeline from a request to its queries, in Jaeger      |
-| [`docs/features/bug-hunt.md`](docs/features/bug-hunt.md)                     | The bug hunt: five walkers or Claude, honesty labels, a score       |
-| [`docs/features/load-tests.md`](docs/features/load-tests.md)                 | Load tests with k6: the six stages, the limits, the money check     |
-| [`docs/test-cases.md`](docs/test-cases.md)                                   | Every test and its expected result, and the 44 planted bugs         |
-| [`docs/database.md`](docs/database.md)                                       | Every table the bank keeps, drawn                                   |
-| [`docs/remote-test-runner.md`](docs/remote-test-runner.md)                   | The runner: pipeline, flows, deployment                             |
-| [`docs/ai-infrastructure-runbook.md`](docs/ai-infrastructure-runbook.md)     | Cold-start inventory for agents and operators                       |
-| [`docs/pre-merge-review-and-canary.md`](docs/pre-merge-review-and-canary.md) | Pre-push, AI review, merge, post-merge canary                       |
-| [`docs/react-surface-defects.md`](docs/react-surface-defects.md)             | Every armable defect and what it breaks                             |
-| [`docs/flow-naming.md`](docs/flow-naming.md)                                 | How the test flows get their names                                  |
-| [`CHANGELOG.md`](CHANGELOG.md)                                               | What changed, and what's still missing                              |
+| Document                                                                                 | For                                                                 |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [`docs/repo-guide.md`](docs/repo-guide.md)                                               | Full repo reference: every surface, path, test command, and CI rule |
+| [`docs/features/playground-bank.md`](docs/features/playground-bank.md)                   | Playground Bank: everything it does, with pictures                  |
+| [`docs/features/test-runner.md`](docs/features/test-runner.md)                           | The test runner: what a colleague sees, with pictures               |
+| [`docs/features/kubernetes.md`](docs/features/kubernetes.md)                             | The cluster, the canary, the infra bots, GitHub as code             |
+| [`docs/features/tracing.md`](docs/features/tracing.md)                                   | Tracing: one timeline from a request to its queries, in Jaeger      |
+| [`docs/features/bug-hunt.md`](docs/features/bug-hunt.md)                                 | The bug hunt: five walkers or Claude, honesty labels, a score       |
+| [`docs/features/load-tests.md`](docs/features/load-tests.md)                             | Load tests with k6: the six stages, the limits, the money check     |
+| [`docs/features/ui-only-and-python-tests.md`](docs/features/ui-only-and-python-tests.md) | UI-only tests, and the Python suite with pytest                     |
+| [`docs/test-cases.md`](docs/test-cases.md)                                               | Every test and its expected result, and the 44 planted bugs         |
+| [`docs/database.md`](docs/database.md)                                                   | Every table the bank keeps, drawn                                   |
+| [`docs/remote-test-runner.md`](docs/remote-test-runner.md)                               | The runner: pipeline, flows, deployment                             |
+| [`docs/ai-infrastructure-runbook.md`](docs/ai-infrastructure-runbook.md)                 | Cold-start inventory for agents and operators                       |
+| [`docs/pre-merge-review-and-canary.md`](docs/pre-merge-review-and-canary.md)             | Pre-push, AI review, merge, post-merge canary                       |
+| [`docs/react-surface-defects.md`](docs/react-surface-defects.md)                         | Every armable defect and what it breaks                             |
+| [`docs/flow-naming.md`](docs/flow-naming.md)                                             | How the test flows get their names                                  |
+| [`CHANGELOG.md`](CHANGELOG.md)                                                           | What changed, and what's still missing                              |
 
 ## Contributing
 

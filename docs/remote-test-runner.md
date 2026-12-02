@@ -217,9 +217,12 @@ Every run uploads:
 - `remote-test-artifacts-<run>-<shard>` — `.artifacts/` and `test-results/`
 - `remote-test-report-<flow>-<run>` — the merged HTML report
 
-A k6 load test (the Performance suites) and the unit tests make no blob or
-HTML report. A load test's numbers are in `.artifacts/k6/` among its
-artifacts, and its `[RESULT]` block is in the run's summary.
+A k6 load test (the Performance suites), the unit tests and the Python suites
+make no blob or HTML report. A load test's numbers are in `.artifacts/k6/`
+among its artifacts, and its `[RESULT]` block is in the run's summary. A
+Python run's JUnit report and its bank's log are in `.artifacts/python/`,
+and each test's `[RESULT]` block is in the job's log; the job sets Python up
+first (`.github/actions/python-suite`).
 
 ## Known limits
 

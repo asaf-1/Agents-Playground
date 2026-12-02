@@ -19,8 +19,8 @@ test of its type, under the heading its `category` names. Each has a short
 name and a label a colleague reads (since 2026-11-20):
 
 ```
-Functional       smoke, sanity, regression, functional, api, e2e,
-                 seeded-defects, visual, unit
+Functional       smoke, sanity, regression, functional, api, python-api,
+                 e2e, python-e2e, seeded-defects, visual, unit
 Non-Functional   non-functional, infrastructure
 Performance (k6) baseline, load, stress, spike, soak, breakpoint
 AI Agents        self-healing

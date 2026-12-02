@@ -85,6 +85,57 @@ test.describe("The picker", () => {
     await expect(api.getByTestId("flow-last")).toContainText("Cancelled");
   });
 
+  // The Python suites (2026-12-01): in the Functional section, each right
+  // after its TypeScript twin, marked with the Python icon, with its count.
+  test("shows the Python suites under Functional, after API and End-to-End, with the Python icon", async ({
+    page,
+  }) => {
+    expected(
+      "the Functional section lists API then Python API, and End-to-End then Python End-to-End; each Python row has the Python icon and the catalog's test count",
+    );
+    await openRunTab(page);
+    // The Functional section of the suites list (the quick-runs strip above
+    // it has its own copy).
+    const functional = page
+      .getByTestId("flow-list")
+      .locator('[data-testid="suite-section"][data-category="functional"]');
+
+    // The order of the suites in the section.
+    const ids = await functional
+      .getByTestId("flow-row")
+      .evaluateAll((rows) =>
+        rows.map((row) => row.getAttribute("data-flow-id")),
+      );
+    fact("functional suites", ids);
+    await test.step("each Python suite sits right after its twin", () => {
+      expect(
+        ids.indexOf("group-python-api"),
+        "Python API comes right after API",
+      ).toBe(ids.indexOf("group-api") + 1);
+      expect(
+        ids.indexOf("group-python-e2e"),
+        "Python End-to-End comes right after End-to-End",
+      ).toBe(ids.indexOf("group-e2e") + 1);
+    });
+
+    // Each Python row: the icon and the count.
+    for (const id of ["group-python-api", "group-python-e2e"]) {
+      await test.step(`${id} shows the Python icon and its count`, async () => {
+        const row = functional.locator(
+          `[data-testid="flow-row"][data-flow-id="${id}"]`,
+        );
+        await expect(
+          row.locator('use[href="#icon-python"]'),
+          `${id} is marked with the Python icon`,
+        ).toHaveCount(1);
+        await expect(
+          row.getByTestId("flow-tests"),
+          `${id} shows the catalog's count`,
+        ).toHaveText(`${flowById(id).testCount} tests`);
+      });
+    }
+  });
+
   // The page level groups specs by area, each with the sentence from its spec.
   test("groups the pages by area, each with a sentence from its spec", async ({
     page,

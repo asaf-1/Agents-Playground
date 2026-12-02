@@ -299,6 +299,15 @@ jobs:
           sudo mv "$RUNNER_TEMP/k6-v${K6_VERSION}-linux-amd64/k6" /usr/local/bin/k6
           k6 version
 
+      # Python, only for a Python suite: Python 3.12, .venv with the pinned
+      # packages (exact versions and SHA256 hashes) and its Chromium, the same
+      # steps the Python Tests workflow runs. The suite starts its own fresh
+      # bank on this machine.
+      - name: Set up the Python suite
+        if: needs.plan.outputs.runner == 'pytest'
+        timeout-minutes: 12
+        uses: ./.github/actions/python-suite
+
       # Re-resolved rather than downloaded: same commit plus same inputs yields
       # the same plan, and every shard re-runs the same validation.
       - name: Resolve plan for this shard
@@ -307,11 +316,12 @@ jobs:
       - name: Run flow
         run: node scripts/test-runner/exec-flow.js --shard ${{ matrix.shard }}
 
-      # Playwright's report only: Vitest and k6 make none (a k6 run's numbers
-      # are in .artifacts/k6/, uploaded below, and its [RESULT] block is in
-      # this job's summary).
+      # Playwright's report only: Vitest, k6 and Python make none (a k6 run's
+      # numbers are in .artifacts/k6/ and a Python run's JUnit report in
+      # .artifacts/python/, both uploaded below; their [RESULT] blocks are in
+      # this job's log).
       - name: Upload blob report
-        if: always() && needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6'
+        if: always() && needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6' && needs.plan.outputs.runner != 'pytest'
         uses: actions/upload-artifact@v4
         with:
           name: remote-test-blob-${{ github.run_number }}-${{ matrix.shard }}
@@ -354,7 +364,7 @@ jobs:
         run: npm ci
 
       - name: Download blob reports
-        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6'
+        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6' && needs.plan.outputs.runner != 'pytest'
         uses: actions/download-artifact@v4
         with:
           path: all-blobs
@@ -362,11 +372,11 @@ jobs:
           merge-multiple: true
 
       - name: Merge shard reports into one HTML report
-        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6'
+        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6' && needs.plan.outputs.runner != 'pytest'
         run: npx playwright merge-reports --reporter=html ./all-blobs || true
 
       - name: Upload merged HTML report
-        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6'
+        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6' && needs.plan.outputs.runner != 'pytest'
         uses: actions/upload-artifact@v4
         with:
           name: remote-test-report-${{ needs.plan.outputs.flow_id }}-${{ github.run_number }}
@@ -379,7 +389,7 @@ jobs:
       # Stable artifact name (no run number): it is unique within a run, and the
       # app looks it up by name.
       - name: Produce machine-readable results
-        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6'
+        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6' && needs.plan.outputs.runner != 'pytest'
         shell: bash
         run: |
           mkdir -p .artifacts/test-runner
@@ -392,7 +402,7 @@ jobs:
           fi
 
       - name: Upload machine-readable results
-        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6'
+        if: needs.plan.outputs.runner != 'vitest' && needs.plan.outputs.runner != 'k6' && needs.plan.outputs.runner != 'pytest'
         uses: actions/upload-artifact@v4
         with:
           name: remote-test-results

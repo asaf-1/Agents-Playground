@@ -1,5 +1,9 @@
 node_modules
 .artifacts
+# The Python suite's virtual environment and bytecode: tens of MB the app never
+# uses, and they would change the image ID npm run k8s:tf:up tags it with.
+.venv
+**/__pycache__
 test-results
 playwright-report
 .playwright

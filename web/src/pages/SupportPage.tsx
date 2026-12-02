@@ -19,7 +19,7 @@ import { Badge, PageHeader } from "../components/ui";
 // The test's runKey, who is signed in, and the money helpers.
 import { useRunKey } from "../useAppFlags";
 import { useBankSession } from "../useBankSession";
-import { bankPath, MONEY_KEY } from "../useMoney";
+import { bankPath, MONEY_KEY, useRefreshMoney } from "../useMoney";
 
 // Your support tickets, and a new one. Coming from a transaction's "Report a
 // problem" (?transaction=<id>&about=<text>), the ticket is about that row.
@@ -46,11 +46,17 @@ export function SupportPage() {
     about ? `About "${about}"`.slice(0, 120) : "",
   );
   const [body, setBody] = useState("");
-  // Open the ticket, then go to it.
+  // Open the ticket, refresh "Your tickets" (as Requests and Bill pay refresh
+  // theirs), then go to it. Without the refresh, coming straight back to
+  // Support still said "No tickets yet." until a reload (found 2026-12-01 by
+  // react-bank-support-form.spec.ts).
+  const refreshMoney = useRefreshMoney();
   const mutation = useMutation({
     mutationFn: () => openTicket({ subject, body, transactionId }, runKey),
-    onSuccess: (result) =>
-      navigate(bankPath(`/support/${result.ticket.id}`, runKey)),
+    onSuccess: async (result) => {
+      await refreshMoney();
+      navigate(bankPath(`/support/${result.ticket.id}`, runKey));
+    },
   });
   // The server's message per field, after a failed send.
   const errors = mutation.isError ? fieldErrors(mutation.error) : {};

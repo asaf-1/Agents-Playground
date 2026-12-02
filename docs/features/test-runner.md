@@ -22,7 +22,7 @@ off.
 flowchart LR
   colleague["Colleague<br/>user + password"] --> runner["Test runner app<br/>one token, server-side"]
   runner --> gha["GitHub Actions<br/>your pipeline"]
-  gha --> tests["232 flows / 672 tests"]
+  gha --> tests["268 flows / 729 tests"]
 ```
 
 <p align="center">
@@ -51,6 +51,12 @@ flowchart LR
   signed-out visitor signs in and lands there too. While a run is going, a
   **Running now** line under the tabs names it on every other screen, with how
   long it has been going and an **Open** link back to its page.
+- **Python too.** The Python suite's tests sit under Functional, each right
+  after its TypeScript twin, with a small Python icon: **Python API Test**
+  after API Test, **Python End-to-End (E2E) Test** after End-to-End. A new
+  file in `tests/python/` joins its suite by its name (`_api.py` goes to
+  API), and a run sets Python up on the GitHub machine by itself. See
+  [UI-only and Python tests](ui-only-and-python-tests.md).
 - **Load tests too.** The six k6 stages (Baseline, Load, Stress, Spike, Soak,
   Breakpoint) run on a GitHub machine against a fresh bank started there,
   never a deployed host; a Render address is refused before anything starts.
@@ -59,7 +65,7 @@ flowchart LR
 - **History you can search.** By flow or by person, filtered by outcome. A
   pipeline that broke before the tests ran is shown apart from a test failure.
 - **Tested against a fake GitHub.** `TR_GITHUB_STUB=1` swaps GitHub for a stub
-  inside the runner, so its own 64 tests (`npm run test:runner`) can
+  inside the runner, so its own 65 tests (`npm run test:runner`) can
   press Run as often as they like without starting a single real pipeline. Off
   unless set, and the header says so when it is on.
 - **Self-updating.** `flow-catalog.yml` regenerates the catalog on every push, so

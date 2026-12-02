@@ -139,3 +139,9 @@ jobs:
       - name: Fail workflow when regression fails
         if: steps.regression.outputs.exit_code != '0'
         run: exit 1
+
+  # The Python suite once a day, next to the Playwright regression (Asaf's
+  # yes, 2026-12-01): the Python Tests workflow exactly as a run by hand.
+  # Never on a pull request. Delete this job to switch it off.
+  python-tests:
+    uses: ./.github/workflows/python-tests.yml
