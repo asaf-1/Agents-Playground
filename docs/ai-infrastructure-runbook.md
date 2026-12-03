@@ -51,6 +51,7 @@ As of 2026-06-27 the host runners use Node 24, matching the app image. The earli
 | Docker              | app packaging and shared runner                   | only when the selected policy/workflow uses Docker |
 | kind + kubectl      | local Kubernetes cluster and its CLI              | only for `npm run k8s:*`                           |
 | Terraform 1.16      | builds that cluster and deploys the app to it     | only for `npm run k8s:tf:*`                        |
+| k9s                 | watches that cluster live, in the terminal        | only for `npm run k8s:k9s` (`Derailed.k9s`)        |
 | Obsidian            | project memory and handoffs                       | optional UI; files remain plain Markdown           |
 
 Do not install a missing package or tool without user approval. PyYAML is not required because pipeline policy uses JSON.

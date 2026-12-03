@@ -1,0 +1,11 @@
+# What the test runner's image build (test-runner/Dockerfile, context
+# test-runner/) leaves out. The Dockerfile copies only what it names, but the
+# whole folder is still sent to Docker as the build context, and Docker keeps
+# a copy of it in its build cache: test-runner/.env holds a real GitHub token,
+# so it is never sent (2026-12-03). Render builds from a checkout without it,
+# so this changes nothing there. Guarded by
+# tests/e2e/infra/docker-private-files.spec.ts.
+.env
+.env.*
+node_modules
+.data

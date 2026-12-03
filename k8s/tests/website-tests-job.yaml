@@ -1,0 +1,103 @@
+# One part of the website's Playwright tests, run as a Kubernetes Job inside
+# the local kind cluster, next to the website (npm run k8s:test:jobs, plan
+# md/plans/k8s-test-jobs-plan.md).
+#
+# A real, valid Job for one part (Canary). scripts/k8s-jobs.js makes one
+# copy per part, changing exactly the lines marked "per part" and "per run"
+# below: the name, the part label, TEST_PART, the image tag, the memory limit
+# and the workers. It refuses to run if any of them is missing, so this file
+# and the script can't drift.
+#
+# Never applied by Terraform (it reads k8s/*.yaml only) or by k8s:deploy and
+# k8s-canary.yml (they don't go into sub-folders).
+#
+# Its label is app: website-tests, never app: agents-playground, so the
+# website's Service never sends traffic to it and the website's NetworkPolicy
+# (k8s/40-networkpolicy.yaml) doesn't apply to it. That policy lets any pod in
+# on TCP 4173, which is how these pods reach the website.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tests-canary # per part
+  namespace: agents-playground
+  labels:
+    app: website-tests
+    part: canary # per part
+spec:
+  # A failed part is a result to read, not something to retry.
+  backoffLimit: 0
+  # Kept 10 minutes after it ends, to look at in k9s, then removed by
+  # Kubernetes; the next run removes older ones first.
+  ttlSecondsAfterFinished: 600
+  # A part stuck for 30 minutes is stopped and counts as failed.
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app: website-tests
+        part: canary # per part
+    spec:
+      restartPolicy: Never
+      # The tests never talk to Kubernetes itself.
+      automountServiceAccountToken: false
+      securityContext:
+        # The Playwright image's own non-root user (pwuser, 1001).
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: tests
+          image: agents-playground-tests:local # per part: the run's tag
+          # The image is loaded into kind by scripts/k8s-jobs.js; nothing is
+          # ever pulled from a registry.
+          imagePullPolicy: Never
+          env:
+            - name: TEST_PART
+              value: canary # per part
+            # The website's Service, in the same namespace.
+            - name: SITE_URL
+              value: http://agents-playground:4173
+            # How many of the part's tests run at once in this pod.
+            - name: WORKERS
+              value: "1" # per run: --workers
+            # Node and Chromium write their scratch files under HOME and /tmp.
+            - name: HOME
+              value: /tmp
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi # per part
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          # The only places that can be written: scratch, Chromium's shared
+          # memory, Playwright's output folder, and the Obsidian notes the
+          # agent scenarios write (run-area.js copies the tracked ones in).
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+            - name: artifacts
+              mountPath: /workspace/.artifacts
+            - name: vault
+              mountPath: /workspace/obsidian-vault
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
+        - name: artifacts
+          emptyDir: {}
+        - name: vault
+          emptyDir: {}

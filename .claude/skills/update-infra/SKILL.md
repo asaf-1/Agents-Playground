@@ -66,7 +66,7 @@ All paths are relative to the repository root.
      (Asaf, 2026-11-17: "ur scope is this repo only"). WSL is left out too:
      only Docker uses it here, and a new major waits until Docker Desktop
      asks for it. Check what is installed and what winget offers, one id
-     at a time and only the seven ids below: `winget list --id <id> --exact`.
+     at a time and only the eight ids below: `winget list --id <id> --exact`.
      Never a bare `winget upgrade` or `winget list` (2026-11-19: it printed
      49 programs, games included, and Asaf was rightly angry).
    - **I update these** (with his word):
@@ -78,7 +78,10 @@ All paths are relative to the repository root.
        `scripts/media/make-gifs.py` with Pillow for the README GIFs (3.12.2 →
        3.12.10 on 2026-11-17);
      - GitHub CLI `GitHub.cli`: `/push`, `/recall` and the bots' checks use
-       it (2.92.0 → 2.104.0 on 2026-11-17).
+       it (2.92.0 → 2.104.0 on 2026-11-17);
+     - k9s `Derailed.k9s`: `npm run k8s:k9s` opens it on the local cluster
+       (installed 0.51.0 on 2026-12-03). It only views the cluster, so no
+       repo pin: it takes its newest release.
    - **He updates these by hand, with VS Code closed:** Git `Git.Git` and
      Node (`OpenJS.NodeJS.LTS`). They can't be replaced while VS Code runs:
      its Git Bash terminals hold Git for Windows (the installer aborts: "The
@@ -103,8 +106,8 @@ All paths are relative to the repository root.
      the scripts are written: name it, and move the pin only with his word.
      Python takes the
      newest patch of the installed minor (3.12), never a new minor without
-     his word (Pillow lives in that install). The GitHub CLI and Git take
-     their newest release.
+     his word (Pillow lives in that install). The GitHub CLI, Git and k9s
+     take their newest release.
    - **Say first, simply:** the command, that it installs for the whole PC,
      that it won't break the repo (CI already runs that version, and the
      repo's `required_version` accepts it), and the one catch: once Terraform

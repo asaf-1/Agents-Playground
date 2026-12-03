@@ -17,6 +17,9 @@
 // runs one test through `npm run test:traced`, which needs port 4173 free.
 // The load-tests story runs a real `npm run k6:stress`, which needs k6 on the
 // PC and port 4174 free, and starts its own fresh bank there (in memory).
+// The k8s-jobs story (Windows only) runs a real `npm run k8s:test:jobs` on the
+// local kind cluster, which must be up (`npm run k8s:tf:up`), and photographs
+// a real k9s window in Windows Terminal while it runs.
 //
 // Frames go to .artifacts/media/<story>/ (gitignored); the finished files go
 // to docs/assets/.
@@ -751,7 +754,9 @@ function terminalHtml(title, lines) {
     if (line === null) return `<div class="gap">…</div>`;
     let kind = "";
     if (line.startsWith("$ ")) kind = "prompt";
-    else if (/✓|PASSED|: adds up|: balanced|none below zero/.test(line))
+    else if (
+      /✓|PASSED|^\s+PASS\s|: adds up|: balanced|none below zero/.test(line)
+    )
       kind = "pass";
     else if (/\[RESULT\]|^=+$/.test(line)) kind = "frame";
     return `<div class="${kind}">${escapeHtml(line) || "&nbsp;"}</div>`;
@@ -926,6 +931,286 @@ async function loadTests(page) {
   story.save();
 }
 
+// ---------------------------------------------------------------------------
+// Tests inside the cluster (k8s-jobs)
+// ---------------------------------------------------------------------------
+
+// The k9s window's title, the tool that photographs it and types into it, and
+// kubectl's place: the kind cluster, the website's namespace.
+const K9S_TITLE = "k9s-record";
+const WINDOW_TOOL = path.join(__dirname, "terminal-window.ps1");
+const KUBE = ["--context", "kind-agents-playground", "-n", "agents-playground"];
+
+// Runs terminal-window.ps1 on the k9s window.
+function windowTool(args) {
+  return spawnSync(
+    "powershell",
+    [
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      WINDOW_TOOL,
+      "-Title",
+      K9S_TITLE,
+      ...args,
+    ],
+    { encoding: "utf8" },
+  );
+}
+
+// The phase of each test pod in the website's namespace (Running, Succeeded…).
+function testPodPhases() {
+  const out = spawnSync(
+    "kubectl",
+    [
+      ...KUBE,
+      "get",
+      "pods",
+      "-l",
+      "app=website-tests",
+      "-o",
+      "jsonpath={range .items[*]}{.status.phase}{'\\n'}{end}",
+    ],
+    { encoding: "utf8" },
+  );
+  return String(out.stdout || "")
+    .split(/\r?\n/)
+    .filter(Boolean);
+}
+
+// Waits until a check is true, looking every two seconds.
+async function waitUntil(check, seconds, what) {
+  for (let waited = 0; waited < seconds; waited += 2) {
+    if (check()) return;
+    await sleep(2000);
+  }
+  throw new Error(`gave up waiting for ${what} after ${seconds} s`);
+}
+
+// A photo of the real window, on the same dark page as terminalHtml, so the
+// frame has the size of every other story's.
+function windowHtml(base64) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    html, body { margin: 0; height: 100%; background: #0b0e14; }
+    body { display: flex; align-items: center; justify-content: center;
+      padding: 28px; box-sizing: border-box; }
+    img { max-width: 100%; max-height: 100%; border-radius: 10px;
+      box-shadow: 0 0 0 1px #232a35; }
+  </style></head><body><img src="data:image/png;base64,${base64}"></body></html>`;
+}
+
+// Tests inside the cluster: a real `npm run k8s:test:jobs`, watched in a real
+// k9s window. Windows only: it opens Windows Terminal (wt.exe) running
+// `npm run k8s:k9s`, photographs the window with terminal-window.ps1 (its own
+// pixels) and types k9s's keys into it, so the window comes to the front while
+// it records. Needs Docker, the cluster up (npm run k8s:tf:up) and k9s, and
+// about six minutes. Nothing is drawn: the last frame is the run's own summary.
+async function k8sJobs(page) {
+  // Windows, and the cluster up.
+  if (process.platform !== "win32") {
+    throw new Error("the k8s-jobs story records a Windows Terminal window");
+  }
+  const ready = spawnSync(
+    "kubectl",
+    [
+      ...KUBE,
+      "wait",
+      "--for=condition=available",
+      "deployment/agents-playground",
+      "--timeout=60s",
+    ],
+    { encoding: "utf8" },
+  );
+  if (ready.status !== 0) {
+    throw new Error(
+      "the k8s-jobs story needs the cluster: start Docker Desktop, then npm run k8s:tf:up",
+    );
+  }
+
+  // The story, and the last run's Jobs out, so the first frame shows the
+  // website alone.
+  const story = new Story("k8s-jobs", page);
+  spawnSync("kubectl", [
+    ...KUBE,
+    "delete",
+    "jobs",
+    "-l",
+    "app=website-tests",
+    "--ignore-not-found",
+    "--wait=true",
+  ]);
+  await waitUntil(
+    () => testPodPhases().length === 0,
+    90,
+    "the last run's pods to go",
+  );
+
+  // The k9s window, a fixed size, with a title of its own.
+  spawn(
+    "wt.exe",
+    [
+      "-w",
+      "new",
+      "--size",
+      "150,34",
+      "new-tab",
+      "--title",
+      K9S_TITLE,
+      "--suppressApplicationTitle",
+      "-d",
+      ROOT,
+      "powershell",
+      "-NoExit",
+      "-Command",
+      "npm.cmd run k8s:k9s",
+    ],
+    { detached: true, stdio: "ignore" },
+  ).unref();
+  await waitUntil(
+    () => windowTool(["-Action", "exists"]).status === 0,
+    30,
+    "the k9s window",
+  );
+  await sleep(6000);
+
+  // A frame: the window photographed, then put on the page.
+  const shot = async (caption, options) => {
+    const file = path.join(
+      story.dir,
+      `window-${String(story.frames.length + 1).padStart(2, "0")}.png`,
+    );
+    const taken = windowTool(["-Action", "capture", "-Out", file]);
+    if (taken.status !== 0) {
+      throw new Error(`could not photograph the k9s window: ${taken.stderr}`);
+    }
+    await page.setContent(windowHtml(fs.readFileSync(file).toString("base64")));
+    await story.frame(caption, options);
+  };
+  // Keys into k9s, then a moment for it to redraw. terminal-window.ps1 types
+  // only once the k9s window is really in front; when Windows won't bring it
+  // there (someone is using the PC), the story stops rather than show a frame
+  // that isn't what its caption says.
+  const keys = async (text, wait) => {
+    const typed = windowTool(["-Action", "keys", "-Keys", text]);
+    if (typed.status !== 0) {
+      throw new Error(
+        `the k9s window would not come to the front for "${text}"; nothing was typed. Leave the PC alone while it records, then run it again.`,
+      );
+    }
+    await sleep(wait);
+  };
+
+  try {
+    await shot(
+      "npm run k8s:k9s: k9s watches the local cluster, the website's pod alone",
+    );
+
+    // The real run, its output kept.
+    let output = "";
+    const run = spawn(
+      process.execPath,
+      [path.join(ROOT, "scripts", "k8s-jobs.js")],
+      {
+        cwd: ROOT,
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+    run.stdout.on("data", (chunk) => (output += chunk));
+    run.stderr.on("data", (chunk) => (output += chunk));
+    const finished = new Promise((resolve) => run.on("exit", resolve));
+    console.log(
+      "  [k8s-jobs] running npm run k8s:test:jobs (about six minutes)",
+    );
+
+    // Three parts running.
+    await waitUntil(
+      () => testPodPhases().filter((phase) => phase === "Running").length >= 3,
+      300,
+      "three test pods running",
+    );
+    await sleep(8000);
+    await shot(
+      "npm run k8s:test:jobs: the website's tests run inside the cluster, one pod per part",
+    );
+
+    // Two parts done, the next ones started.
+    await waitUntil(
+      () =>
+        testPodPhases().filter((phase) => phase === "Succeeded").length >= 2,
+      300,
+      "two parts finished",
+    );
+    await sleep(4000);
+    await shot("Parts finish and the next ones start, three at a time");
+
+    // The longest part's log, live: filter to it, then `l`.
+    await keys("/bank-screens{ENTER}", 1500);
+    await keys("l", 7000);
+    await shot("Each part's log shows its tests passing, live");
+
+    // Back to the pods, the filter off, once a third part has passed.
+    await keys("{ESC}", 1000);
+    await keys("{ESC}", 1000);
+    await waitUntil(
+      () =>
+        testPodPhases().filter((phase) => phase === "Succeeded").length >= 3,
+      300,
+      "three parts finished",
+    );
+    await sleep(3000);
+    await shot("More parts pass, and the next one starts in their place");
+
+    // The run's end, and its own summary.
+    const code = await finished;
+    fs.writeFileSync(path.join(story.dir, "k8s-jobs-output.txt"), output);
+    if (code !== 0) {
+      throw new Error(
+        `npm run k8s:test:jobs failed (${code}):\n${output.slice(-2000)}`,
+      );
+    }
+    const lines = output.replace(/\r/g, "").split("\n");
+    const start = lines.findIndex((line) =>
+      line.startsWith("The website's tests in the cluster:"),
+    );
+    const end = lines.findIndex(
+      (line, index) => index > start && line.startsWith("Build "),
+    );
+    if (start < 0 || end < 0) {
+      throw new Error("the run's output has no summary");
+    }
+    const passes = lines
+      .slice(start, end)
+      .filter((line) => /^\s+PASS\s/.test(line));
+    const passed = passes.reduce(
+      (sum, line) => sum + Number((/(\d+) passed/.exec(line) || [0, 0])[1]),
+      0,
+    );
+    const took = (/all ([\dm s]+)\./.exec(lines[end]) || [, "?"])[1].trim();
+    // The summary, its timing line cut after the total (the rest names the
+    // cache and runs off the frame).
+    await page.setContent(
+      terminalHtml("npm run k8s:test:jobs", [
+        "$ npm run k8s:test:jobs",
+        null,
+        ...lines.slice(start, end),
+        lines[end].replace(/ The Jobs stay.*$/, ""),
+      ]),
+    );
+    await story.frame(
+      `All ${passes.length} parts pass: ${passed} tests inside the cluster, in ${took}`,
+      { hold: 3, key: "k8s-jobs-result" },
+    );
+  } finally {
+    // The window closes, as its X button closes it, and k9s with it: nothing
+    // is typed, so nothing can land in another window.
+    windowTool(["-Action", "close"]);
+  }
+
+  // Write the story's frames.json.
+  story.save();
+}
+
 // Every story, the server it needs, and what records it.
 const STORIES = {
   runner: { server: "runner", run: runner },
@@ -938,22 +1223,30 @@ const STORIES = {
   "developer-keys": { server: "site", run: developerKeys },
   // Needs Jaeger up (`npm run trace:up`); the site then starts with tracing on.
   tracing: { server: "site", run: tracing },
+  // Windows only: needs Docker, the cluster up (npm run k8s:tf:up) and k9s;
+  // runs a real npm run k8s:test:jobs (about six minutes) in a k9s window.
+  "k8s-jobs": { server: null, run: k8sJobs },
 };
 
 // ---------------------------------------------------------------------------
 
 function findPython() {
-  // The first of python3, python or py that has Pillow; null when none does.
-  for (const candidate of ["python3", "python", "py"]) {
+  // The first Python that has Pillow, as [program, ...its first arguments];
+  // null when none does. Last, `py -3`: with the repo's .venv active (the
+  // Python suite's, which VS Code switches on in its terminals), python and
+  // py both mean that venv, which has no Pillow; a version given to py skips
+  // the venv and asks for the PC's own Python, where Pillow is.
+  const candidates = [["python3"], ["python"], ["py"], ["py", "-3"]];
+  for (const [program, ...first] of candidates) {
     // Try importing Pillow with it.
     const probe = spawnSync(
-      candidate,
-      ["-c", "import PIL; print(PIL.__version__)"],
+      program,
+      [...first, "-c", "import PIL; print(PIL.__version__)"],
       {
         encoding: "utf8",
       },
     );
-    if (probe.status === 0) return candidate;
+    if (probe.status === 0) return [program, ...first];
   }
   return null;
 }
@@ -1116,9 +1409,10 @@ async function main() {
   if (framesOnly) return;
 
   // Turn the frames into the GIFs and PNGs.
+  const [program, ...first] = python;
   const made = spawnSync(
-    python,
-    [path.join(__dirname, "make-gifs.py"), FRAMES, ASSETS, ...names],
+    program,
+    [...first, path.join(__dirname, "make-gifs.py"), FRAMES, ASSETS, ...names],
     { cwd: ROOT, stdio: "inherit" },
   );
   if (made.status !== 0) throw new Error("make-gifs.py failed");

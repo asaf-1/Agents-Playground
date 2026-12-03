@@ -1,0 +1,43 @@
+# What the test image (k8s/tests/Dockerfile) leaves out: a second net.
+# scripts/k8s-jobs.js already builds it from git's own file list, so nothing
+# git ignores is sent at all; if this file is read (a plain `docker build -f
+# k8s/tests/Dockerfile .`), it keeps the same things out.
+#
+# Private: the plans and runbooks (md/), the private Obsidian notes (the
+# shared ones git tracks are needed by the agent scenarios), every .env
+# (test-runner/.env holds a real GitHub token), Claude's and Codex's folders.
+# Then what the image brings or never needs: node_modules (from
+# Dockerfile.e2e), git, build and test output.
+
+# Private
+md
+obsidian-vault/STATUS.md
+obsidian-vault/Snapshots
+obsidian-vault/Inbox/Agents
+obsidian-vault/Reports
+obsidian-vault/.obsidian
+obsidian-vault/11 IaC and Kubernetes Glossary.md
+**/.env
+**/.env.*
+.claude
+.agents
+.mcp.json
+
+# The image has its own node_modules; Python's are not used here.
+**/node_modules
+.venv
+**/__pycache__
+
+# Git, editors, output and logs.
+.git
+.github
+.vscode
+.artifacts
+test-results
+playwright-report
+.playwright
+**/*.log
+
+# Terraform's folders hold state and the cluster's kubeconfig.
+terraform
+terraform-github
