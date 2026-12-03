@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "discovery": "playwright",
   "totals": {
-    "flows": 268,
-    "specFiles": 132,
-    "e2eTests": 717,
+    "flows": 274,
+    "specFiles": 135,
+    "e2eTests": 730,
     "visualTests": 1,
     "unitTestFiles": 6,
     "pythonTests": 12
@@ -66,7 +66,7 @@
       "specs": [],
       "grep": null,
       "path": null,
-      "testCount": 717,
+      "testCount": 730,
       "maxShards": 8,
       "needsApp": true,
       "tags": [
@@ -296,7 +296,7 @@
       ],
       "grep": null,
       "path": null,
-      "testCount": 68,
+      "testCount": 81,
       "maxShards": 1,
       "needsApp": true,
       "tags": [
@@ -2469,6 +2469,26 @@
       ]
     },
     {
+      "id": "spec-infra-docker-private-files",
+      "kind": "spec",
+      "name": "infra:docker-private-files",
+      "description": "2 checks in tests/e2e/infra/docker-private-files.spec.ts; seconds",
+      "summary": "The guard on what Docker may copy from this PC (2026-12-03): the site's image built by npm run k8s:tf:up carried test-runner/.env (a real GitHub token), md/, obsidian-vault/ and .claude/.",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/docker-private-files.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/infra/docker-private-files.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
       "id": "spec-infra-free-local-port",
       "kind": "spec",
       "name": "infra:free-local-port",
@@ -2543,6 +2563,46 @@
       "path": "tests/e2e/infra/k6-run.spec.ts",
       "testCount": 11,
       "maxShards": 2,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
+      "id": "spec-infra-k8s-k9s",
+      "kind": "spec",
+      "name": "infra:k8s-k9s",
+      "description": "5 checks in tests/e2e/infra/k8s-k9s.spec.ts; under a minute",
+      "summary": "The guard on scripts/k8s-k9s.js (npm run k8s:k9s, 2026-12-03): which cluster it opens, where it opens, how it finds k9s, and that it never prints a kubeconfig's contents.",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/k8s-k9s.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/infra/k8s-k9s.spec.ts",
+      "testCount": 5,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
+      "id": "spec-infra-k8s-test-jobs",
+      "kind": "spec",
+      "name": "infra:k8s-test-jobs",
+      "description": "6 checks in tests/e2e/infra/k8s-test-jobs.spec.ts; under a minute",
+      "summary": "The guard on npm run k8s:test:jobs (2026-12-03, plan md/plans/k8s-test-jobs-plan.md): every website spec runs in exactly one part, the Jobs keep the website's security settings, nothing else ever…",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/k8s-test-jobs.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/infra/k8s-test-jobs.spec.ts",
+      "testCount": 6,
+      "maxShards": 1,
       "needsApp": true,
       "tags": [
         "infra"
@@ -5085,6 +5145,26 @@
       ]
     },
     {
+      "id": "suite-infra-docker-private-files-private-files-stay-out-of-docker-images-guard",
+      "kind": "suite",
+      "name": "infra:docker-private-files > stay-out",
+      "description": "2 checks in \"Private files stay out of Docker images (guard)\"; seconds",
+      "title": "Private files stay out of Docker images (guard)",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/docker-private-files.spec.ts"
+      ],
+      "grep": "Private files stay out of Docker images \\(guard\\)",
+      "path": "tests/e2e/infra/docker-private-files.spec.ts",
+      "testCount": 2,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
       "id": "suite-infra-infra-updates-infra-updates-workflow-guard",
       "kind": "suite",
       "name": "infra:updates > workflow-guard",
@@ -5218,6 +5298,46 @@
       "grep": "k6 in the test runner \\(guard\\)",
       "path": "tests/e2e/infra/k6-run.spec.ts",
       "testCount": 3,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
+      "id": "suite-infra-k8s-k9s-k9s-for-the-kind-cluster-guard",
+      "kind": "suite",
+      "name": "infra:k8s-k9s > kind-cluster",
+      "description": "5 checks in \"k9s for the kind cluster (guard)\"; under a minute",
+      "title": "k9s for the kind cluster (guard)",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/k8s-k9s.spec.ts"
+      ],
+      "grep": "k9s for the kind cluster \\(guard\\)",
+      "path": "tests/e2e/infra/k8s-k9s.spec.ts",
+      "testCount": 5,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "infra"
+      ]
+    },
+    {
+      "id": "suite-infra-k8s-test-jobs-website-tests-as-kubernetes-jobs-guard",
+      "kind": "suite",
+      "name": "infra:k8s-test-jobs > website-tests",
+      "description": "6 checks in \"Website tests as Kubernetes Jobs (guard)\"; under a minute",
+      "title": "Website tests as Kubernetes Jobs (guard)",
+      "area": "infra",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/infra/k8s-test-jobs.spec.ts"
+      ],
+      "grep": "Website tests as Kubernetes Jobs \\(guard\\)",
+      "path": "tests/e2e/infra/k8s-test-jobs.spec.ts",
+      "testCount": 6,
       "maxShards": 1,
       "needsApp": true,
       "tags": [

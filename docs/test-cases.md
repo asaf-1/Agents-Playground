@@ -6,7 +6,7 @@ Every test in the Playwright suite (`npm test`), in plain words: what it
 checks, and the result it expects. Then the bugs planted on purpose: where
 each one is, what goes wrong, and which tests catch it.
 
-**718 tests in 132 files · 44 planted bugs.**
+**731 tests in 135 files · 44 planted bugs.**
 
 Written by `npm run docs:tests` from the tests themselves: the note above
 each test, and its `expected(...)` line, which is what its [RESULT] block
@@ -15,7 +15,7 @@ a test.
 
 ## If someone asks
 
-- **"What do your tests cover?"** 718 tests over Playground Bank at `/app` and its APIs (accounts, money, cards, loans, trading, the shop, the back office, GraphQL), plus the API contracts, the AI agents' demos on the bank's pages, the infrastructure and the test framework itself. The areas are listed below with their counts.
+- **"What do your tests cover?"** 731 tests over Playground Bank at `/app` and its APIs (accounts, money, cards, loans, trading, the shop, the back office, GraphQL), plus the API contracts, the AI agents' demos on the bank's pages, the infrastructure and the test framework itself. The areas are listed below with their counts.
 - **"How do you know a test checks the right thing?"** Each test says in one line what it expects, and after it runs it prints a [RESULT] block with that line, every API call and its status, and the ids and amounts it used. The expected results on this page are those lines.
 - **"What is a planted bug?"** A bug put in on purpose, 44 of them, switched on for one session at a time (practice mode, or a test's own run key) and off for everyone else. Every one is named by at least one test; the list at the end shows which.
 - **"Why plant bugs?"** To prove the tests and the tools can find real problems: a test that never fails proves nothing.
@@ -125,13 +125,16 @@ a test.
   - [`tests/e2e/functional/positive/functional-positive.spec.ts`](#file-testse2efunctionalpositivefunctional-positivespects): 1 test
 - [generated](#generated): 1 test
   - [`tests/e2e/generated/orders-refresh-after-relabel.spec.ts`](#file-testse2egeneratedorders-refresh-after-relabelspects): 1 test
-- [infra](#infra): 68 tests
+- [infra](#infra): 81 tests
   - [`tests/e2e/infra/clear-leftovers.spec.ts`](#file-testse2einfraclear-leftoversspects): 3 tests
   - [`tests/e2e/infra/dependabot-auto-merge.spec.ts`](#file-testse2einfradependabot-auto-mergespects): 7 tests
+  - [`tests/e2e/infra/docker-private-files.spec.ts`](#file-testse2einfradocker-private-filesspects): 2 tests
   - [`tests/e2e/infra/free-local-port.spec.ts`](#file-testse2einfrafree-local-portspects): 3 tests
   - [`tests/e2e/infra/infra-updates.spec.ts`](#file-testse2einfrainfra-updatesspects): 4 tests
   - [`tests/e2e/infra/infra-versions.spec.ts`](#file-testse2einfrainfra-versionsspects): 15 tests
   - [`tests/e2e/infra/k6-run.spec.ts`](#file-testse2einfrak6-runspects): 11 tests
+  - [`tests/e2e/infra/k8s-k9s.spec.ts`](#file-testse2einfrak8s-k9sspects): 5 tests
+  - [`tests/e2e/infra/k8s-test-jobs.spec.ts`](#file-testse2einfrak8s-test-jobsspects): 6 tests
   - [`tests/e2e/infra/local-sync.spec.ts`](#file-testse2einfralocal-syncspects): 7 tests
   - [`tests/e2e/infra/python-suite.spec.ts`](#file-testse2einfrapython-suitespects): 4 tests
   - [`tests/e2e/infra/result-block.spec.ts`](#file-testse2einfraresult-blockspects): 5 tests
@@ -3157,7 +3160,7 @@ What the file is about: seed: tests/e2e/seed.spec.ts
 
 ## infra
 
-68 tests in 11 files.
+81 tests in 14 files.
 
 ### File: `tests/e2e/infra/clear-leftovers.spec.ts`
 
@@ -3209,6 +3212,21 @@ What the file is about: Reads the workflow file from disk.
   - File: `tests/e2e/infra/dependabot-auto-merge.spec.ts`
   - Checks: A hand run is a dry run unless told otherwise.
   - Expected: dry_run defaults to true; DRY_RUN is false only off a hand run
+
+### File: `tests/e2e/infra/docker-private-files.spec.ts`
+
+2 tests in this file.
+
+What the file is about: Reads the ignore files and the Dockerfiles.
+
+- **the root .dockerignore keeps every private file out of the site's image**
+  - File: `tests/e2e/infra/docker-private-files.spec.ts`
+  - Checks: The site's image (Dockerfile, COPY . .) and the Playwright image (Dockerfile.e2e) both build from the root folder.
+  - Expected: every .env at any depth, md, obsidian-vault, .claude, .agents and .mcp.json are listed
+- **the runner's own .dockerignore keeps its token out of the build**
+  - File: `tests/e2e/infra/docker-private-files.spec.ts`
+  - Checks: The runner's image copies named paths only, but its whole folder is the build context, sent to Docker and kept in its cache.
+  - Expected: test-runner/.dockerignore lists .env and .env.\*; the runner's Dockerfile never copies the whole folder
 
 ### File: `tests/e2e/infra/free-local-port.spec.ts`
 
@@ -3366,6 +3384,64 @@ What the file is about: Runs the k6 run script as a separate process, and reads 
   - File: `tests/e2e/infra/k6-run.spec.ts`
   - Checks: The workflow downloads exactly the pinned k6 and checks its SHA256.
   - Expected: remote-test-runner.yml: an Install k6 step only for k6 flows, K6_VERSION equal to the run script's pin, a 64-hex K6_SHA256 checked with sha256sum -c
+
+### File: `tests/e2e/infra/k8s-k9s.spec.ts`
+
+5 tests in this file.
+
+What the file is about: A temp folder for a fake k9s, the script's own text, and paths.
+
+- **opens Terraform's kubeconfig first, then the default kind context, else waits**
+  - File: `tests/e2e/infra/k8s-k9s.spec.ts`
+  - Checks: Terraform's kubeconfig first (npm run k8s:tf:up), then the default kubeconfig's kind context (npm run k8s:up), else none yet.
+  - Expected: Terraform's file wins; else the kind context; a context named only in a comment or another cluster's file is no cluster
+- **opens on the app's namespace and its pods**
+  - File: `tests/e2e/infra/k8s-k9s.spec.ts`
+  - Checks: It opens where the app runs: its namespace and the pods list, on the cluster it found.
+  - Expected: --kubeconfig &lt;Terraform's file> or --context kind-agents-playground, then --namespace agents-playground --command pods
+- **reads the default kubeconfig where kubectl would**
+  - File: `tests/e2e/infra/k8s-k9s.spec.ts`
+  - Checks: KUBECONFIG decides the default file when set, like kubectl.
+  - Expected: KUBECONFIG's first file when set; else &lt;home>/.kube/config
+- **finds k9s on PATH or in winget's folder, and says how to install it when missing**
+  - File: `tests/e2e/infra/k8s-k9s.spec.ts`
+  - Checks: An editor opened before the install can't see k9s on PATH; winget's folder is the fallback. Missing everywhere: null, and the script says how to install it.
+  - Expected: PATH first; else winget's Derailed.k9s_ package folder; else null; the install command is winget's, by its exact id
+- **never prints a kubeconfig's contents**
+  - File: `tests/e2e/infra/k8s-k9s.spec.ts`
+  - Checks: The kubeconfig holds the cluster's admin key: the script reads the default one only to find a name, and prints paths, never contents.
+  - Expected: the command it shows has paths and names only; the script never logs what it reads
+
+### File: `tests/e2e/infra/k8s-test-jobs.spec.ts`
+
+6 tests in this file.
+
+What the file is about: Reads the files the guard checks.
+
+- **every website spec runs in exactly one part, and only the repo's own checks are left out**
+  - File: `tests/e2e/infra/k8s-test-jobs.spec.ts`
+  - Checks: A new spec joins a part by itself; one that fits none fails here, so a test can never be quietly left out of the cluster run.
+  - Expected: no spec fits no part; no file in two parts; the left-out specs are all infra; the parts' tests add up to every browser test but infra's
+- **the Job keeps the website's security settings and never wears the website's label**
+  - File: `tests/e2e/infra/k8s-test-jobs.spec.ts`
+  - Checks: The Job runs the tests the way the website's own pod runs: not root, no escalation, nothing written but its scratch folders.
+  - Expected: non-root 1001, no privilege escalation, read-only root, every capability dropped, RuntimeDefault seccomp, no service-account token, never pulled, no retry, removed after 10 minutes; app: website-tests, never app: agents-playground
+- **a part's Job changes only its marked lines, and a missing line stops the run**
+  - File: `tests/e2e/infra/k8s-test-jobs.spec.ts`
+  - Checks: One copy per part changes exactly the marked lines; a template that lost one stops the run instead of starting the wrong Job.
+  - Expected: bank-api: its name, label twice, TEST_PART, the run's image tag, 3Gi and the workers, and no other line; a template without a marked line throws
+- **only the launcher applies k8s/tests/, and it removes only its own Jobs**
+  - File: `tests/e2e/infra/k8s-test-jobs.spec.ts`
+  - Checks: k8s/tests/ is the launcher's alone: the cluster builds and the canary apply only the files directly in k8s/.
+  - Expected: Terraform reads k8s/\*.yaml only; k8s:deploy applies k8s/ without going into folders; the canary copies k8s/\*.yaml; the launcher applies from stdin and deletes only app=website-tests
+- **the test image keeps private files out and runs as a non-root user**
+  - File: `tests/e2e/infra/k8s-test-jobs.spec.ts`
+  - Checks: The image is built on the PC, where private files live: it is built from git's own list, so nothing git ignores goes in; its ignore file is a second net; it runs as the Playwright image's own non-root user.
+  - Expected: built from git ls-files --exclude-standard, which lists no md/, .env or private note; the ignore file names them too; FROM the Dockerfile.e2e image (no pin of its own); USER 1001; the notes git tracks are in, set aside for a writable copy
+- **reads a part's counts from its log, and keeps the options in range**
+  - File: `tests/e2e/infra/k8s-test-jobs.spec.ts`
+  - Checks: The verdicts come from the end of each part's log; the options stay in range.
+  - Expected: '200 passed', '2 failed', '1 skipped' read back; --parallel 1-7, --workers 1-4, a known --part
 
 ### File: `tests/e2e/infra/local-sync.spec.ts`
 

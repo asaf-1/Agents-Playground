@@ -40,6 +40,34 @@ flowchart LR
   database answers and every migration ran). Traffic waits for the database,
   but a slow database never restarts the bank. One replica, because the app
   keeps its state in memory.
+- **Watch it live with k9s.** `npm run k8s:k9s` opens
+  [k9s](https://github.com/derailed/k9s) (a terminal screen for Kubernetes,
+  free, `winget install --id Derailed.k9s --exact`) on the app's namespace and
+  its pods. It finds the cluster by itself (Terraform's kubeconfig, else the
+  `kind-agents-playground` context), and with no cluster yet it waits: start it
+  first, then `npm run k8s:tf:full` in a second terminal, and watch the whole
+  run, build to teardown. `l` shows a pod's log, `d` its details, `0` every
+  namespace, `:q` quits. It never prints the kubeconfig (it holds the
+  cluster's admin key).
+- **The website's tests inside the cluster.** `npm run k8s:test:jobs` runs
+  the website's Playwright tests (649 of them; the repo's own checks in
+  `tests/e2e/infra/` are left out) inside the cluster, next to the app, as
+  seven Kubernetes Jobs named like the test runner's headings:
+  `tests-bank-screens`, `tests-bank-api`, `tests-planted-faults`,
+  `tests-react-app`, `tests-classic-site`, `tests-agent-scenarios`,
+  `tests-canary`. Three run at once, because the app has one CPU; each is a
+  pod in k9s with its tests in its log, and the command ends with a PASS or
+  FAIL line per part (about five and a half minutes on a PC) and each part's
+  log in `.artifacts/k8s-jobs/`. The test image is built from git's own file
+  list, so nothing git ignores (a `.env`, private notes) can get into it;
+  its pods run as a non-root user on a read-only disk. The Jobs remove
+  themselves 10 minutes after they end. `npm test`, `k8s:test` and
+  `k8s:tf:full` are unchanged; this is one more way, for watching.
+
+<p align="center">
+  <img src="../assets/k8s-jobs.gif" alt="k9s showing the website's pod, then the test parts starting, finishing, one part's live log, and the seven PASS lines" width="900" />
+</p>
+
 - **The canary**, `.github/workflows/k8s-canary.yml`, builds a cluster on a
   GitHub runner, deploys the exact commit, and runs the bank canary
   (`npm run test:canary`) against it. It builds the cluster with Terraform or with the kind CLI,
@@ -98,6 +126,8 @@ npm run k8s:tf:full      # build the cluster, run the whole suite in it, tear it
 npm run k8s:tf:up        # build or update the cluster and the app
 npm run k8s:test         # the bank canary against the cluster
 npm run k8s:test:full    # the whole suite against the cluster
+npm run k8s:k9s          # watch the cluster live in k9s (waits for it if it isn't up)
+npm run k8s:test:jobs    # the website's tests inside the cluster, as seven Jobs
 npm run k8s:tf:check     # format, validity and the guard tests, no cluster
 npm run k8s:tf:down      # delete the cluster and the app image
 npm run github:tf:check  # format, validity and the guard tests for the GitHub settings
@@ -105,7 +135,9 @@ npm run github:tf:plan   # what Terraform would change on GitHub; the first plan
 npm run github:tf:apply  # make GitHub match the file, after you type yes
 ```
 
-Needs Docker, kind, kubectl and Terraform 1.16+ (`winget install Hashicorp.Terraform`).
+Needs Docker, kind, kubectl and Terraform 1.16+ (`winget install Hashicorp.Terraform`);
+k9s for `k8s:k9s` (`winget install --id Derailed.k9s --exact`). The first
+`k8s:test:jobs` builds the Playwright image once (4.22 GB, kept as a cache).
 The GitHub settings need only Terraform, an HCP Terraform login and a
 fine-grained token in `TF_VAR_github_token`.
 Design and trade-offs: **[`docs/kubernetes-canary-plan.md`](../kubernetes-canary-plan.md)**.

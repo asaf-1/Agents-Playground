@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white" alt="Playwright 1.65" />
   <img src="https://img.shields.io/badge/OpenAPI-3.1-6BA539?logo=openapiinitiative&logoColor=white" alt="OpenAPI 3.1" />
   <img src="https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white" alt="Vitest 4" />
-  <img src="https://img.shields.io/badge/tests-716%20passing-brightgreen" alt="716 tests passing" />
+  <img src="https://img.shields.io/badge/tests-729%20passing-brightgreen" alt="729 tests passing" />
   <img src="https://img.shields.io/badge/Python-pytest%20%2B%20Playwright-3776AB?logo=python&logoColor=white" alt="Python: pytest and Playwright" />
   <img src="https://img.shields.io/badge/CI-4x4%20sharded-1f6feb" alt="CI 4x4 sharded" />
 </p>
@@ -39,10 +39,10 @@ pipeline access of their own.
 ## See it
 
 <p align="center">
-  <img src="docs/assets/see-it.gif" alt="Playground Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, and tracing in Jaeger, one picture after another" width="900" />
+  <img src="docs/assets/see-it.gif" alt="Playground Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, the website's tests inside a Kubernetes cluster watched in k9s, and tracing in Jaeger, one picture after another" width="900" />
 </p>
 <p align="center">
-  <sub>Playground Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, and tracing in Jaeger, one after another. The runner's runs are pretend (recorded with its stub mode); the load test is a real run on a PC; every screen is real.</sub>
+  <sub>Playground Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, the website's tests running inside a Kubernetes cluster as k9s shows them, and tracing in Jaeger, one after another. The runner's runs are pretend (recorded with its stub mode); the load test and the cluster run are real runs on a PC; every screen is real.</sub>
 </p>
 
 ## Quick start
@@ -67,13 +67,15 @@ npm start
 | `npm start`                                                                | Serve the app on `127.0.0.1:4173`                      |
 | `npm run build`                                                            | Build the React surface to `public/app`                |
 | `npm run dev:web`                                                          | Vite dev server for the React surface                  |
-| `npm test`                                                                 | Full Playwright suite — 718 tests                      |
+| `npm test`                                                                 | Full Playwright suite — 731 tests                      |
 | `npm run test:ui-only` (or `test:ui-only:headed`)                          | The 37 UI-only tests, hidden or in a visible Chrome    |
 | `npm run py:setup`, then `npm run test:py` (or `test:py:headed`)           | The Python suite: pytest and Playwright for Python     |
 | `npm run test:unit`                                                        | Vitest + Testing Library + MSW                         |
 | `npm run test:sanity`                                                      | Fastest confidence check, one spec                     |
 | `npm run test:canary`                                                      | The bank canary, the short check run after a merge     |
 | `npm run k6:stress` (or `baseline`, `load`, `spike`, `soak`, `breakpoint`) | A k6 load test on a fresh bank on your PC              |
+| `npm run k8s:k9s`                                                          | k9s: watch the local Kubernetes cluster live           |
+| `npm run k8s:test:jobs`                                                    | The website's tests inside the cluster, as seven Jobs  |
 | `npm run test:contract`                                                    | The bank's core API replies and their fields           |
 | `npm run test:visual`                                                      | Screenshot comparison (opt-in)                         |
 | `npm run test:e2e:ui`                                                      | Playwright UI mode, for debugging a failure            |
@@ -113,7 +115,7 @@ Agent scenarios, per-category runs, and the rest are in
 | **UI-only and Python tests**   | 37 tests that do everything a person does, through the page, on every screen and from both sides of every flow; and a Python suite (pytest and Playwright for Python) where one test can use the page, the API or both. Both in the test runner next to API and End-to-End.                 |
 | **A result block per test**    | After every test, one `[RESULT]` block in the log: what the test expected, each API call with its status, the IDs and amounts it used, and the page it ended on. Secrets are never printed.                                                                                                 |
 | **Remote test runner**         | A separate app: colleagues sign in, pick what to run in plain words (two dropdowns narrow it to a type, a part of the bank or one heading), watch it run on GitHub Actions, and read reports and a triage of what failed.                                                                   |
-| **Kubernetes and Terraform**   | The app in a real kind cluster that Terraform builds, a canary after every merge, and the repository's own settings as code.                                                                                                                                                                |
+| **Kubernetes and Terraform**   | The app in a real kind cluster that Terraform builds, its website tests running inside it as Jobs (watched live in k9s), a canary after every merge, and the repository's own settings as code.                                                                                             |
 | **CI**                         | Branch-first PR flow, pre-push hook, AI review gate, post-merge canary, scheduled regression, and version updates that merge themselves: Dependabot's Terraform providers and a weekly tools bot, each after its gates and, when needed, a real cluster.                                    |
 | **Security scan**              | OWASP ZAP scans the website (`/` and `/app`) on PRs that change it: passive and report only, never the test runner. `security-scan.yml`.                                                                                                                                                    |
 
@@ -195,7 +197,9 @@ For more info, see the [load test documentation](docs/features/load-tests.md).
 ## Kubernetes, Terraform and the canary
 
 The app also runs in a real Kubernetes cluster that Terraform builds on your
-machine, and a canary deploys every merge to one on GitHub. A version checker
+machine, and a canary deploys every merge to one on GitHub. Its website tests
+can run inside the same cluster as Kubernetes Jobs, one per part of the site,
+watched live in k9s. A version checker
 keeps Playwright, Node, Terraform, kind and the scanners current and in line
 with each other, reading each from its own official source.
 

@@ -13,6 +13,20 @@ npm-debug.log
 .env
 .env.*
 
+# Private files that live only on this PC (git ignores them), kept out of every
+# image built here: an image built by npm run k8s:tf:up or k8s:deploy used to
+# carry test-runner/.env (a real GitHub token), the private plans and runbooks,
+# the Obsidian notes and Claude's folder (found 2026-12-03). The site reads
+# none of them. GitHub and Render build from a checkout without them, so this
+# changes nothing there. Guarded by tests/e2e/infra/docker-private-files.spec.ts.
+**/.env
+**/.env.*
+md
+obsidian-vault
+.claude
+.agents
+.mcp.json
+
 # Infrastructure code, not app code. terraform/.terraform/ alone holds tens of MB
 # of provider binaries, and any change here would otherwise alter the image ID
 # that npm run k8s:tf:up tags the image with, forcing a rollout for nothing.
