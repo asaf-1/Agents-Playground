@@ -55,11 +55,15 @@ not this list._
 
 ### 2026-12-03
 
-_1 change_
+_2 changes_
 
 #### Added
 
 - **k8s:** the website's tests run inside the cluster as Jobs, watched live in k9s
+
+#### Tests
+
+- **k8s:** the kubeconfig guard's sample paths have no drive letter, so it passes on Linux
 
 ## v1.40.0 — 2026-12-03 — filters in the test runner
 

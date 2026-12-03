@@ -129,16 +129,18 @@ test.describe("k9s for the kind cluster (guard)", () => {
     ).toMatch(/\/terraform\/agents-playground-config$/);
   });
 
-  // KUBECONFIG decides the default file when set, like kubectl.
+  // KUBECONFIG decides the default file when set, like kubectl. The sample
+  // paths have no drive letter: KUBECONFIG's separator is ":" on Linux, so a
+  // "D:" path would split there (it did on GitHub's runner, 2026-12-03).
   test("reads the default kubeconfig where kubectl would", () => {
     expected("KUBECONFIG's first file when set; else <home>/.kube/config");
-    const home = path.join("C:", "Users", "someone");
+    const home = path.join(path.sep, "home", "someone");
     expect(
       defaultKubeconfig({}, home),
       "no KUBECONFIG: the home folder's",
     ).toBe(path.join(home, ".kube", "config"));
-    const first = path.join("D:", "configs", "kind.yaml");
-    const second = path.join("D:", "configs", "other.yaml");
+    const first = path.join(path.sep, "configs", "kind.yaml");
+    const second = path.join(path.sep, "configs", "other.yaml");
     expect(
       defaultKubeconfig({ KUBECONFIG: first + path.delimiter + second }, home),
       "KUBECONFIG's first file",
