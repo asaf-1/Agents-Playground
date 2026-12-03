@@ -152,6 +152,26 @@ function countSpecs(node) {
   return direct + nested;
 }
 
+// Every test's tags under a suite, nested suites included: one list per test,
+// as Playwright's listing gives them ("ui-only", without the @).
+function specTagLists(node) {
+  const direct = (node.specs || []).map((spec) =>
+    Array.isArray(spec.tags) ? spec.tags : [],
+  );
+  const nested = (node.suites || []).flatMap((child) => specTagLists(child));
+  return direct.concat(nested);
+}
+
+// The tags every one of these tests carries, sorted. A page or a block is
+// "UI-only" only when all of its tests are, never because one test is.
+function sharedTags(tagLists) {
+  if (!tagLists.length) return [];
+  return tagLists[0]
+    .filter((tag) => tagLists.every((tags) => tags.includes(tag)))
+    .filter((tag, index, all) => all.indexOf(tag) === index)
+    .sort();
+}
+
 // A spec file's name without its folder or .spec.ts.
 function specBasename(value) {
   return toPosix(value)
@@ -644,20 +664,23 @@ function discoverFromPlaywright(listing, { root, runner }) {
       continue;
     }
 
-    // Its path, and its describe blocks with their test counts.
+    // Its path, and its describe blocks with their test counts and the tags
+    // all their tests share.
     const specPath = resolveSpecPath(rootDir, fileName);
     const describes = (fileSuite.suites || []).map((child) => ({
       title: child.title,
       testCount: countSpecs(child),
+      tags: sharedTags(specTagLists(child)),
     }));
 
-    // The file's entry.
+    // The file's entry, with the tags every test in it shares.
     files.push({
       specPath,
       runner,
       area: resolveArea(specPath, root),
       testCount: countSpecs(fileSuite),
       describes,
+      tags: sharedTags(specTagLists(fileSuite)),
     });
   }
 
@@ -699,18 +722,29 @@ function discoverFromFiles({ root, runner }) {
       // Its path, its describe titles, and a rough test count from its text.
       const specPath = toPosix(path.relative(REPO_ROOT, absolute));
       const source = fs.readFileSync(absolute, "utf8");
+      // A block's tags are read off its options, as in
+      // test.describe("Cards (UI only)", { tag: "@ui-only" }, ...).
       const describes = [
-        ...source.matchAll(/test\.describe\s*\(\s*(["'`])(.+?)\1/g),
-      ].map((match) => ({ title: match[2], testCount: 0 }));
+        ...source.matchAll(
+          /test\.describe\s*\(\s*(["'`])(.+?)\1\s*(?:,\s*\{\s*tag:\s*(\[[^\]]*\]|["'`][^"'`]*["'`]))?/g,
+        ),
+      ].map((match) => ({
+        title: match[2],
+        testCount: 0,
+        tags: [...(match[3] || "").matchAll(/@([\w-]+)/g)]
+          .map((tag) => tag[1])
+          .sort(),
+      }));
       const testCount = [...source.matchAll(/\btest\s*\(\s*["'`]/g)].length;
 
-      // The file's entry.
+      // The file's entry; its tags are the ones all its blocks share.
       files.push({
         specPath,
         runner,
         area: resolveArea(specPath, root),
         testCount,
         describes,
+        tags: sharedTags(describes.map((describe) => describe.tags)),
       });
     }
   };
@@ -909,7 +943,12 @@ function buildFlows(files, unitFileCount, pythonFiles = []) {
       testCount: file.testCount,
       maxShards: Math.min(suggestMaxShards(file.testCount), MAX_SHARDS),
       needsApp: true,
-      tags: [file.runner === "playwright-visual" ? "visual" : file.area],
+      // Its area, then the tags every test in it carries (ui-only), which the
+      // runner's Type dropdown reads.
+      tags: [
+        file.runner === "playwright-visual" ? "visual" : file.area,
+        ...(file.tags || []),
+      ],
       warning: file.runner === "playwright-visual" ? VISUAL_WARNING : undefined,
     });
   }
@@ -938,7 +977,8 @@ function buildFlows(files, unitFileCount, pythonFiles = []) {
         testCount: describe.testCount || null,
         maxShards: 1,
         needsApp: true,
-        tags: [file.area],
+        // Its area, then the tags every test in the block carries.
+        tags: [file.area, ...(describe.tags || [])],
         warning:
           file.runner === "playwright-visual" ? VISUAL_WARNING : undefined,
       });

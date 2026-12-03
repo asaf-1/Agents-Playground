@@ -40,6 +40,11 @@ interface CatalogFlow {
   title?: string;
   path: string | null;
   testCount: number | null;
+  // Its runner (playwright, pytest, k6…), a suite's heading, and its tags
+  // (its area, then any tag all its tests share, like "ui-only").
+  runner?: string;
+  category?: string | null;
+  tags?: string[];
 }
 
 // The committed catalog, which the stub serves to the runner unchanged, so a

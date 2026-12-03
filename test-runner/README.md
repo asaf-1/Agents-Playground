@@ -37,7 +37,8 @@ unconfigured checkout can never fire real CI runs by accident.
   with what it checks, how many tests, about how long, and how it went last time.
 - **Run.** Three levels: suites (one per test type, under the same four
   headings), pages (one spec file each) and single checks (one describe block
-  each), with a search. Run asks one question first: what runs, where, in
+  each), with a search and two dropdowns (a type or a part of the bank, then
+  one heading of the list). Run asks one question first: what runs, where, in
   which browser (none for a k6 load test), on how many machines, and about
   how long.
 - **The run's own page.** Plan, the tests and the report as they happen; then

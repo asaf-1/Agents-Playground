@@ -2167,6 +2167,18 @@ select {
   margin-inline-start: auto;
 }
 
+/* The two dropdowns sit together on the right, before the search: the first
+   one takes the push to the right, the second and the search follow it. */
+.picker-toolbar .picker-pick {
+  flex: 0 1 26ch;
+  margin-inline-start: auto;
+}
+
+.picker-toolbar .picker-pick + .picker-pick,
+.picker-toolbar .picker-pick + .picker-search {
+  margin-inline-start: 0;
+}
+
 /* Three levels of detail, as one control. Each button says how many things
    live at that level, so the choice is informed before it is made. */
 .level-switch {
@@ -3721,6 +3733,12 @@ a.btn {
 
   .picker-toolbar .picker-search {
     max-width: none;
+  }
+
+  /* The two dropdowns, each the full width, one under the other. */
+  .picker-toolbar .picker-pick {
+    flex: 1 1 100%;
+    margin-inline-start: 0;
   }
 }
 

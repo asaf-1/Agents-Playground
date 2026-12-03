@@ -257,6 +257,115 @@
   // Flows that fit no area.
   var OTHER_AREA = { key: "other", label: "Other", icon: "file", tone: "" };
 
+  // The first dropdown's Type choices (Asaf, 2026-12-03: "i need filter so i
+  // can choose 'back office' or 'e2e'"). Each says what it takes: pages and
+  // single checks by their catalog name (as AREAS sorts them) or a tag, suites
+  // by id (as GROUP_ICONS names them), and some by the flow's runner. A choice
+  // that takes nothing at the open level is not offered.
+  var PICK_TYPES = [
+    {
+      key: "e2e",
+      label: "E2E screens",
+      page: /^app:react-|^sanity:|^e2e:/,
+      suites: ["group-e2e", "group-python-e2e"],
+    },
+    // From the tests' own @ui-only tag, which discovery copies into the
+    // catalog: a new UI-only spec joins by itself.
+    { key: "ui-only", label: "UI-only", tag: "ui-only" },
+    {
+      key: "api",
+      label: "API",
+      page: /^app:api-|^contract:/,
+      suites: ["group-api", "group-python-api"],
+    },
+    {
+      key: "faults",
+      label: "Planted faults",
+      page: /^app:bank-.*-?bugs|^app:(api|react)-practice/,
+      suites: ["group-seeded-defects"],
+    },
+    { key: "python", label: "Python", runner: "pytest" },
+    {
+      key: "visual",
+      label: "Visual",
+      page: /^visual:/,
+      runner: "playwright-visual",
+    },
+    {
+      key: "a11y",
+      label: "Accessibility",
+      page: /a11y|^nonfunctional:/,
+      suites: ["group-nonfunctional"],
+    },
+    {
+      key: "smoke",
+      label: "Smoke & sanity",
+      page: /^canary:|^sanity:/,
+      suites: ["group-smoke", "group-sanity"],
+    },
+    {
+      key: "infra",
+      label: "Infra",
+      page: /^infra:/,
+      suites: ["group-infra"],
+    },
+    {
+      key: "agents",
+      label: "AI agents",
+      page: /^scenarios:/,
+      suites: ["group-agents"],
+    },
+    { key: "k6", label: "Load (k6)", runner: "k6" },
+    { key: "unit", label: "Unit", runner: "vitest" },
+  ];
+
+  // The first dropdown's Part of the bank choices, for pages and single checks
+  // only (a suite runs every part). Each reads the page's name after its
+  // folder ("react-bank-backoffice"); a page can sit in more than one part.
+  var PICK_TOPICS = [
+    {
+      key: "backoffice",
+      label: "Back office",
+      page: /backoffice|back-office|staff|react-users|rbac/,
+    },
+    {
+      key: "accounts",
+      label: "Accounts & transfers",
+      page: /account|money|transfer|payee|connected/,
+    },
+    { key: "cards", label: "Cards", page: /card/ },
+    { key: "bills", label: "Bills & loans", page: /bill|loan|schedul/ },
+    { key: "rules", label: "Rules", page: /rules/ },
+    { key: "shop", label: "Shop & orders", page: /shop|order|product/ },
+    { key: "markets", label: "Markets & coins", page: /market|trading|wallet/ },
+    {
+      key: "developer",
+      label: "Developer & API keys",
+      page: /(^|-)keys?(-|$)|developer|graphql|openapi|schema|client-limits|governance/,
+    },
+    {
+      key: "security",
+      label: "Sign-in & security",
+      page: /sign-?in|signup|security|session|devices|auth|lost-answer/,
+    },
+    {
+      key: "support",
+      label: "Support & messages",
+      page: /support|request|notification/,
+    },
+    {
+      key: "profile",
+      label: "Profile & settings",
+      page: /profile|settings|locale|your-date/,
+    },
+    { key: "practice", label: "Practice guide", page: /practice/ },
+    {
+      key: "home",
+      label: "Home & menus",
+      page: /home|nav-groups|shell|not-found|react-flows/,
+    },
+  ];
+
   // Spellings a name-to-words conversion gets wrong on its own.
   var WORD_FIXES = {
     api: "API",
@@ -352,6 +461,10 @@
     environments: null,
     flowsError: "",
     filter: "",
+    // The two dropdowns: "" for all, "type:<key>" or "topic:<key>"; and one
+    // heading's key (an area or a suite category).
+    pick: "",
+    section: "",
     // Which level of the picker is open: group, spec or suite.
     level: "group",
     // The flow waiting in the confirm dialog, and where the click came from.
@@ -526,6 +639,9 @@
     reasonCount: pick("reason-count"),
     flowsRefresh: pick("flows-refresh"),
     flowFilter: pick("flow-filter"),
+    flowPick: pick("flow-pick"),
+    // Not "flow-section": that names each heading's section in the list.
+    flowSection: pick("flow-pick-section"),
     flowCount: pick("flow-count"),
     flowsError: pick("flows-error"),
     flowList: pick("flow-list"),
@@ -696,6 +812,8 @@
     state.environments = null;
     state.flowsError = "";
     state.filter = "";
+    state.pick = "";
+    state.section = "";
     state.starting = null;
     state.dashboard = null;
     state.runs = [];
@@ -739,6 +857,14 @@
     if (dom.recentRuns) dom.recentRuns.replaceChildren();
     if (dom.quickRuns) dom.quickRuns.replaceChildren();
     if (dom.flowFilter) dom.flowFilter.value = "";
+    if (dom.flowPick) {
+      dom.flowPick.replaceChildren();
+      dom.flowPick.dataset.signature = "";
+    }
+    if (dom.flowSection) {
+      dom.flowSection.replaceChildren();
+      dom.flowSection.dataset.signature = "";
+    }
     if (dom.historyFilter) dom.historyFilter.value = "";
     if (dom.historySearch) dom.historySearch.value = "";
     if (dom.runViewLogs) dom.runViewLogs.replaceChildren();
@@ -3040,10 +3166,7 @@
     var buckets = Object.create(null);
 
     flows.forEach(function (flow) {
-      var category =
-        SUITE_CATEGORIES.filter(function (candidate) {
-          return candidate.key === flow.category;
-        })[0] || OTHER_CATEGORY;
+      var category = categoryOf(flow);
       if (!buckets[category.key]) {
         buckets[category.key] = { category: category, flows: [] };
       }
@@ -3137,11 +3260,213 @@
     );
   }
 
-  // The flows of one kind that match the filter.
-  function flowsAtLevel(kind, needle) {
+  // ── the two dropdowns ──
+  //
+  // The first narrows to one Type or one Part of the bank, the second to one
+  // heading of the list. Both work with the search, and the level buttons
+  // count with them.
+
+  // A suite's heading (Functional, Non-Functional, Performance, AI Agents).
+  function categoryOf(flow) {
+    return (
+      SUITE_CATEGORIES.filter(function (candidate) {
+        return candidate.key === flow.category;
+      })[0] || OTHER_CATEGORY
+    );
+  }
+
+  // The headings a level's list has: categories for suites, areas otherwise.
+  function sectionsFor(kind) {
+    return kind === "group"
+      ? SUITE_CATEGORIES.concat([OTHER_CATEGORY])
+      : AREAS.concat([OTHER_AREA]);
+  }
+
+  // The heading a flow sits under.
+  function sectionOf(flow) {
+    return flow.kind === "group" ? categoryOf(flow).key : areaOf(flow).key;
+  }
+
+  // The page a flow belongs to, by catalog name: its own for a page, the part
+  // before " > " for a single check.
+  function pageName(flow) {
+    var name = flowName(flow);
+    var mark = name.indexOf(" > ");
+    return mark === -1 ? name : name.slice(0, mark);
+  }
+
+  // Does a flow fit one Type choice? By tag, by runner, by suite id, or by
+  // its page's name, whichever the choice names.
+  function fitsType(flow, type) {
+    if (type.tag) {
+      return Array.isArray(flow.tags) && flow.tags.indexOf(type.tag) !== -1;
+    }
+    if (type.runner && flow.runner === type.runner) return true;
+    if (flow.kind === "group") {
+      return Boolean(type.suites) && type.suites.indexOf(flow.id) !== -1;
+    }
+    return Boolean(type.page) && type.page.test(pageName(flow));
+  }
+
+  // Does a page or a single check fit one Part of the bank? Its page's name
+  // after the folder ("react-bank-backoffice"). Never a suite.
+  function fitsTopic(flow, topic) {
+    if (flow.kind === "group") return false;
+    var name = pageName(flow);
+    return topic.page.test(name.slice(name.indexOf(":") + 1));
+  }
+
+  // The first dropdown's value ("type:e2e", "topic:cards") as its line and
+  // choice, or null for "All" or a value no list has.
+  function pickChoice(value) {
+    var mark = String(value || "").indexOf(":");
+    if (mark === -1) return null;
+    var line = value.slice(0, mark);
+    var key = value.slice(mark + 1);
+    var list =
+      line === "type" ? PICK_TYPES : line === "topic" ? PICK_TOPICS : [];
+    var choice = list.filter(function (candidate) {
+      return candidate.key === key;
+    })[0];
+    return choice ? { line: line, choice: choice } : null;
+  }
+
+  // Does a flow fit a parsed choice?
+  function fitsChoice(flow, picked) {
+    return picked.line === "type"
+      ? fitsType(flow, picked.choice)
+      : fitsTopic(flow, picked.choice);
+  }
+
+  // The first dropdown's choice where it exists at a level: a Part of the bank
+  // does not exist on Suites.
+  function pickAt(kind) {
+    var picked = pickChoice(state.pick);
+    if (!picked) return null;
+    return picked.line === "topic" && kind === "group" ? null : picked;
+  }
+
+  // The second dropdown's heading where it exists at a level: suites have
+  // their own headings, pages and single checks share theirs.
+  function sectionAt(kind) {
+    if (!state.section) return "";
+    return (kind === "group") === (state.level === "group")
+      ? state.section
+      : "";
+  }
+
+  // The flows of one kind that match the search and the dropdowns. `skip`
+  // leaves dropdowns out, so each can count its own choices: "pick" leaves
+  // out both (the second follows the first), "section" only the second.
+  function flowsAtLevel(kind, needle, skip) {
+    var picked = skip === "pick" ? null : pickAt(kind);
+    var section = skip ? "" : sectionAt(kind);
+
     return state.flows.filter(function (flow) {
-      return flow.kind === kind && matchesFilter(flow, needle);
+      return (
+        flow.kind === kind &&
+        matchesFilter(flow, needle) &&
+        (!picked || fitsChoice(flow, picked)) &&
+        (!section || sectionOf(flow) === section)
+      );
     });
+  }
+
+  // Is either dropdown narrowing the open level?
+  function dropdownsActive() {
+    return Boolean(pickAt(state.level) || sectionAt(state.level));
+  }
+
+  // One <option>, with its count.
+  function pickOption(value, label, count) {
+    var option = el("option", null, label + " (" + count + ")");
+    option.value = value;
+    return option;
+  }
+
+  // Puts a dropdown's options in only when they changed, then its value. The
+  // list redraws when a run starts or ends; rebuilding an unchanged dropdown
+  // then would close it under the person who has it open.
+  function fillSelect(select, fragment, value) {
+    var signature = Array.prototype.map
+      .call(fragment.querySelectorAll("option, optgroup"), function (node) {
+        return node.tagName === "OPTGROUP"
+          ? "#" + node.label
+          : node.value + "=" + node.textContent;
+      })
+      .join("|");
+
+    if (select.dataset.signature !== signature) {
+      select.replaceChildren(fragment);
+      select.dataset.signature = signature;
+    }
+    if (select.value !== value) select.value = value;
+  }
+
+  // Both dropdowns, rebuilt from the catalog for the open level: each choice
+  // with its count; a choice with nothing in it is left out unless it is the
+  // one chosen, which shows its 0 rather than vanish under the person.
+  function renderPicks(needle) {
+    if (!dom.flowPick || !dom.flowSection) return;
+
+    var level = levelOf(state.level);
+
+    // The first: "All", then the Type choices, then (not on Suites) the Parts
+    // of the bank. It counts as if neither dropdown were set.
+    var pool = flowsAtLevel(state.level, needle, "pick");
+    var first = document.createDocumentFragment();
+    first.appendChild(pickOption("", "All " + level.many, pool.length));
+
+    var lines = [{ label: "Type", line: "type", list: PICK_TYPES }];
+    if (state.level !== "group") {
+      lines.push({
+        label: "Part of the bank",
+        line: "topic",
+        list: PICK_TOPICS,
+      });
+    }
+
+    lines.forEach(function (line) {
+      var group = el("optgroup");
+      group.label = line.label;
+      line.list.forEach(function (choice) {
+        var value = line.line + ":" + choice.key;
+        var count = pool.filter(function (flow) {
+          return fitsChoice(flow, { line: line.line, choice: choice });
+        }).length;
+        if (count || value === state.pick) {
+          group.appendChild(pickOption(value, choice.label, count));
+        }
+      });
+      if (group.children.length) first.appendChild(group);
+    });
+
+    fillSelect(dom.flowPick, first, pickAt(state.level) ? state.pick : "");
+
+    // The second: "All sections", then the headings left after the first.
+    var left = flowsAtLevel(state.level, needle, "section");
+    var second = document.createDocumentFragment();
+    second.appendChild(pickOption("", "All sections", left.length));
+
+    sectionsFor(state.level).forEach(function (section) {
+      var count = left.filter(function (flow) {
+        return sectionOf(flow) === section.key;
+      }).length;
+      if (count || section.key === state.section) {
+        second.appendChild(pickOption(section.key, section.label, count));
+      }
+    });
+
+    fillSelect(dom.flowSection, second, sectionAt(state.level));
+  }
+
+  // Clear filters: both dropdowns and the search, so the whole level shows.
+  function clearFilters() {
+    state.pick = "";
+    state.section = "";
+    state.filter = "";
+    if (dom.flowFilter) dom.flowFilter.value = "";
+    renderFlows();
   }
 
   // The level switch, with the number of matches at each level, so a search
@@ -3191,13 +3516,17 @@
     // The level, the filter, and the flows before and after filtering.
     var level = levelOf(state.level);
     var needle = state.filter.trim().toLowerCase();
-    var all = flowsAtLevel(state.level, "");
+    var narrowed = dropdownsActive();
+    var all = flowsAtLevel(state.level, "", "pick");
     var visible = flowsAtLevel(state.level, needle);
+
+    // The two dropdowns, from the same counts.
+    renderPicks(needle);
 
     // How many, and of how many.
     setText(
       dom.flowCount,
-      needle
+      needle || narrowed
         ? visible.length +
             " of " +
             countLabel(all.length, level.one, level.many)
@@ -3236,7 +3565,12 @@
       empty.dataset.testid = "flow-list-empty";
       empty.appendChild(
         document.createTextNode(
-          "No " + level.many + " match “" + state.filter.trim() + "”.",
+          "No " +
+            level.many +
+            " match" +
+            (needle ? " “" + state.filter.trim() + "”" : "") +
+            (narrowed ? (needle ? " with" : "") + " the filters chosen" : "") +
+            ".",
         ),
       );
 
@@ -3253,6 +3587,16 @@
           empty.appendChild(el("strong", null, other.label.toLowerCase()));
         });
         empty.appendChild(document.createTextNode(" above."));
+      }
+
+      // With a dropdown set, one click brings the whole level back.
+      if (narrowed) {
+        empty.appendChild(document.createTextNode(" "));
+        var clear = el("button", "btn btn-tiny", "Clear filters");
+        clear.type = "button";
+        clear.dataset.testid = "flow-filters-clear";
+        clear.addEventListener("click", clearFilters);
+        empty.appendChild(clear);
       }
 
       fragment.appendChild(empty);
@@ -3309,7 +3653,36 @@
     var button = event.target.closest("[data-level]");
     if (!button) return;
 
+    // Moving between Suites and the other two changes the list's headings
+    // (both have an "agents" and an "other", meaning different things).
+    var headingsChange =
+      (state.level === "group") !== (button.dataset.level === "group");
     state.level = button.dataset.level;
+
+    // A choice that does not exist on the new level goes back to "All": a
+    // Part of the bank on Suites, or a heading from the other kind of list.
+    if (!pickAt(state.level)) state.pick = "";
+    if (headingsChange) state.section = "";
+
+    renderFlows();
+  }
+
+  // The first dropdown: a Type or a Part of the bank. The second follows it:
+  // a heading that has nothing left under the new choice goes back to "All".
+  function onPickChange(event) {
+    state.pick = event.target.value;
+
+    var needle = state.filter.trim().toLowerCase();
+    if (state.section && !flowsAtLevel(state.level, needle).length) {
+      state.section = "";
+    }
+
+    renderFlows();
+  }
+
+  // The second dropdown: one heading of the list.
+  function onSectionChange(event) {
+    state.section = event.target.value;
     renderFlows();
   }
 
@@ -7897,6 +8270,10 @@
     // Run buttons, and level buttons.
     dom.flowList.addEventListener("click", onFlowListClick);
     dom.pickerLevels.addEventListener("click", onLevelClick);
+
+    // The two dropdowns.
+    dom.flowPick.addEventListener("change", onPickChange);
+    dom.flowSection.addEventListener("change", onSectionChange);
 
     // The environment's hints.
     dom.environment.addEventListener("change", updateEnvironmentHints);

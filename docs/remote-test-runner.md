@@ -70,11 +70,15 @@ should be able to run tests without any GitHub access.
 
 The picker has three levels: suites, pages (one spec file) and single checks
 (one describe block), each with a sentence on what it checks, read from the
-comment at the top of the spec by `discover-flows.js`. After Run, the run's own
+comment at the top of the spec by `discover-flows.js`. Two dropdowns next to the
+search narrow a level to one type or part of the bank, then to one heading;
+the UI-only choice reads the `ui-only` tag that `discover-flows.js` copies from
+each test's `@ui-only`. After Run, the run's own
 page follows Plan, the tests and the report, and once the run finishes it reads
 the `remote-test-results` artifact the Report job uploads, to name the tests
 that failed. The runner's own browser tests run against a fake GitHub
-(`TR_GITHUB_STUB=1`), with `npm run test:runner`.
+(`TR_GITHUB_STUB=1`), with `npm run test:runner` (or `test:runner:headed` to
+watch them in Chrome).
 
 The app is a separate deployment with its own configuration; see
 `test-runner/README.md`. It fetches the flow catalog through the GitHub API
