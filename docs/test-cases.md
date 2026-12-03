@@ -3401,7 +3401,7 @@ What the file is about: A temp folder for a fake k9s, the script's own text, and
   - Expected: --kubeconfig &lt;Terraform's file> or --context kind-agents-playground, then --namespace agents-playground --command pods
 - **reads the default kubeconfig where kubectl would**
   - File: `tests/e2e/infra/k8s-k9s.spec.ts`
-  - Checks: KUBECONFIG decides the default file when set, like kubectl.
+  - Checks: KUBECONFIG decides the default file when set, like kubectl. The sample paths have no drive letter: KUBECONFIG's separator is ":" on Linux, so a "D:" path would split there (it did on GitHub's runner, 2026-12-03).
   - Expected: KUBECONFIG's first file when set; else &lt;home>/.kube/config
 - **finds k9s on PATH or in winget's folder, and says how to install it when missing**
   - File: `tests/e2e/infra/k8s-k9s.spec.ts`

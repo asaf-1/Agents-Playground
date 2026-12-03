@@ -92,10 +92,25 @@ function read(program, args) {
 // to keep in step, and the image holds what a GitHub checkout holds (the
 // Obsidian notes the agent scenarios read included). A tracked file deleted
 // on disk is skipped.
+//
+// `-c safe.directory` marks this one repository safe for this one command.
+// Git refuses a folder owned by another user ("dubious ownership"), which is
+// what a checkout mounted into a container looks like: Main Branch Validation
+// runs the tests in the Playwright image as root over the runner's checkout,
+// and the guard calling this failed there (2026-12-03). Nothing is written to
+// any git config.
 function gitFiles() {
   const result = spawnSync(
     "git",
-    ["ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+    [
+      "-c",
+      `safe.directory=${ROOT.replace(/\\/g, "/")}`,
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard",
+    ],
     { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 },
   );
   if (result.error || result.status !== 0) {

@@ -202,8 +202,8 @@ test.describe("Website tests as Kubernetes Jobs (guard)", () => {
       "built from git ls-files --exclude-standard, which lists no md/, .env or private note; the ignore file names them too; FROM the Dockerfile.e2e image (no pin of its own); USER 1001; the notes git tracks are in, set aside for a writable copy",
     );
     const launcher = text("scripts/k8s-jobs.js");
-    expect(launcher, "the image is built from git's list").toContain(
-      '"ls-files", "-z", "--cached", "--others", "--exclude-standard"',
+    expect(launcher, "the image is built from git's list").toMatch(
+      /"ls-files",\s*"-z",\s*"--cached",\s*"--others",\s*"--exclude-standard"/,
     );
     expect(launcher, "streamed as the whole context").toMatch(
       /"build",\s*"-f",\s*"k8s\/tests\/Dockerfile",[^\]]*"-"\]/,
