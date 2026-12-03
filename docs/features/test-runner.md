@@ -38,6 +38,16 @@ flowchart LR
   has a sentence on what it checks — read from the comment at the top of its
   spec — how many tests it holds, about how long it takes, and how it went last
   time. Search narrows any level and says where else a word turns up.
+- **Two dropdowns, for a long list.** Next to the search: the first picks a
+  **type** (E2E screens, UI-only, API, Planted faults, Python, Visual,
+  Accessibility, Smoke & sanity, Infra, AI agents, Load (k6), Unit) or, on
+  pages and single checks, a **part of the bank** (Back office, Cards, Shop &
+  orders, Sign-in & security…); the second picks one **heading** of the list
+  (Bank screens, Bank API…) and offers only the headings left after the
+  first. Each choice shows its count, the counter says "3 of 132 pages", and
+  **Clear filters** brings the whole level back when nothing is left.
+  UI-only comes from the tests' own `@ui-only` tag, which the catalog
+  carries, so a new UI-only spec joins by itself.
 - **One question before it starts.** What runs, where, in which browser, on how
   many machines, and about how long, with a box for why.
 - **Watch it go.** The run's own page shows Plan, the tests and the report as
@@ -65,7 +75,8 @@ flowchart LR
 - **History you can search.** By flow or by person, filtered by outcome. A
   pipeline that broke before the tests ran is shown apart from a test failure.
 - **Tested against a fake GitHub.** `TR_GITHUB_STUB=1` swaps GitHub for a stub
-  inside the runner, so its own 65 tests (`npm run test:runner`) can
+  inside the runner, so its own 70 tests (`npm run test:runner`, or
+  `npm run test:runner:headed` to watch them in Chrome) can
   press Run as often as they like without starting a single real pipeline. Off
   unless set, and the header says so when it is on.
 - **Self-updating.** `flow-catalog.yml` regenerates the catalog on every push, so
@@ -120,6 +131,7 @@ npm run flows:list                        # every flow, with its id
 npm run test:flow -- --flow group-sanity  # run one locally
 npm run test:remote -- --flow group-sanity
 npm run test:runner                       # the runner's own tests, stubbed
+npm run test:runner:headed                # the same, in a Chrome window
 npm run knowledge:build                   # refresh the Triage notes from bank/practice.js
 ```
 

@@ -708,9 +708,10 @@
                   What to run
                 </h3>
 
-                <!-- The three levels, then the search. Levels are buttons with
-                     a pressed state rather than tabs: the list below is one
-                     region whose contents change, not three panels. -->
+                <!-- The three levels, the two dropdowns, then the search.
+                     Levels are buttons with a pressed state rather than tabs:
+                     the list below is one region whose contents change, not
+                     three panels. -->
                 <div class="picker-toolbar">
                   <div
                     class="level-switch"
@@ -718,6 +719,29 @@
                     aria-label="Level of detail"
                     data-testid="picker-levels"
                   ></div>
+                  <!-- The first dropdown: a type of test or a part of the
+                       bank. app.js fills it from the catalog, each choice
+                       with its count, so it always matches the list. -->
+                  <div class="field picker-pick">
+                    <label class="sr-only" for="flow-pick">
+                      Type or part of the bank
+                    </label>
+                    <select
+                      id="flow-pick"
+                      title="Show one type of test or one part of the bank"
+                      data-testid="flow-pick"
+                    ></select>
+                  </div>
+                  <!-- The second dropdown: one heading of the list. It offers
+                       only the headings left after the first one. -->
+                  <div class="field picker-pick">
+                    <label class="sr-only" for="flow-section">Section</label>
+                    <select
+                      id="flow-section"
+                      title="Show one heading of the list; it offers only the headings left after the first dropdown"
+                      data-testid="flow-pick-section"
+                    ></select>
+                  </div>
                   <div class="field picker-search">
                     <label class="sr-only" for="flow-filter">Search</label>
                     <svg class="icon field-icon">
