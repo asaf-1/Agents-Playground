@@ -59,7 +59,7 @@ services:
 
       # Which repository the runs go to.
       - key: TR_REPO
-        value: asaf-1/Agents-Playground
+        value: asaf-1/Agents-Sandbox
       - key: TR_REF
         value: main
       - key: TR_WORKFLOW
