@@ -22,7 +22,7 @@ off.
 flowchart LR
   colleague["Colleague<br/>user + password"] --> runner["Test runner app<br/>one token, server-side"]
   runner --> gha["GitHub Actions<br/>your pipeline"]
-  gha --> tests["268 flows / 729 tests"]
+  gha --> tests["274 flows / 730 tests"]
 ```
 
 <p align="center">

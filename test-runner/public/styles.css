@@ -4,7 +4,9 @@
      1. Proportional type for anything a person reads: labels, buttons, names,
         sentences. Monospace only for what a machine produced: ids, console
         output, repository facts.
-     2. Violet means "this starts or marks a run". Nothing else wears it.
+     2. Black and white. The accent (white on dark, black on light) means
+        "this starts or marks a run". Colour is kept for what carries meaning
+        (passed, failed, warning, info) and for the logo's purple.
      3. Soft corners and quiet lines, like the bank site: one product, not a
         tool bolted on beside it.
      4. Space is structure. Every gap and pad comes from one scale.
@@ -84,33 +86,37 @@
     monospace;
 
   /* ── dark palette (values) ──────────────────────────────────────────
-     Playground Bank's own colours, so a visitor walking from the site to
-     the runner sees one product. */
-  --d-bg: #06080f;
-  --d-glow-1: rgba(124, 58, 237, 0.2);
-  --d-glow-2: rgba(34, 211, 238, 0.1);
-  --d-surface: #0e1322;
-  --d-surface-2: #121a2c;
-  --d-surface-3: #182238;
-  --d-inset: #0a0f1c;
-  --d-field: #0a0f1c;
-  --d-field-focus: #0c1222;
-  --d-line: rgba(255, 255, 255, 0.07);
-  --d-line-strong: rgba(255, 255, 255, 0.16);
-  --d-ink: #eef1f8;
-  --d-ink-2: #b4bdd0;
-  --d-ink-3: #8f9ab2;
-  --d-placeholder: #5f6b85;
+     Black and white: a near-black page, white text, and white for the
+     accent, so buttons are white with black text. The faint white glow at
+     the top left is the only light behind the page. */
+  --d-bg: #0a0a0a;
+  --d-glow-1: rgba(255, 255, 255, 0.03);
+  --d-glow-2: transparent;
+  --d-surface: #121212;
+  --d-surface-2: #181818;
+  --d-surface-3: #202020;
+  --d-inset: #0e0e0e;
+  --d-field: #0e0e0e;
+  --d-field-focus: #141414;
+  --d-line: rgba(255, 255, 255, 0.08);
+  --d-line-strong: rgba(255, 255, 255, 0.18);
+  --d-ink: #f5f5f5;
+  --d-ink-2: #b8b8b8;
+  --d-ink-3: #8f8f8f;
+  --d-placeholder: #5f5f5f;
   --d-shadow: rgba(0, 0, 0, 0.6);
   --d-shadow-soft: rgba(0, 0, 0, 0.35);
 
-  --d-accent: #7c3aed;
-  --d-accent-hover: #6d28d9;
-  --d-accent-text: #c4b5fd;
-  --d-accent-ink: #ffffff;
-  --d-accent-soft: rgba(124, 58, 237, 0.18);
-  --d-accent-line: rgba(167, 139, 250, 0.45);
+  --d-accent: #f5f5f5;
+  --d-accent-hover: #d4d4d4;
+  --d-accent-text: #ffffff;
+  --d-accent-ink: #0a0a0a;
+  --d-accent-soft: rgba(255, 255, 255, 0.08);
+  --d-accent-line: rgba(255, 255, 255, 0.35);
+  /* Cyan is a chart colour only: the fourth slice of the Triage ring. */
   --d-cyan: #22d3ee;
+  /* The TR logo, in its own purple. */
+  --d-logo: #b181f0;
 
   --d-ok: #34d399;
   --d-ok-text: #86efac;
@@ -134,39 +140,43 @@
   --d-info-soft: rgba(96, 165, 250, 0.13);
   --d-info-line: rgba(96, 165, 250, 0.4);
 
-  /* Infrastructure: steel, never red. A pipeline that broke before the
+  /* Infrastructure: grey, never red. A pipeline that broke before the
      tests ran is not a verdict on the tests. */
-  --d-infra: #94a3b8;
-  --d-infra-text: #cbd5e1;
-  --d-infra-soft: rgba(148, 163, 184, 0.13);
-  --d-infra-line: rgba(148, 163, 184, 0.5);
+  --d-infra: #a3a3a3;
+  --d-infra-text: #d4d4d4;
+  --d-infra-soft: rgba(163, 163, 163, 0.13);
+  --d-infra-line: rgba(163, 163, 163, 0.45);
 
-  /* ── light palette (values) ─────────────────────────────────────── */
-  --l-bg: #f4f6fb;
-  --l-glow-1: rgba(124, 58, 237, 0.12);
-  --l-glow-2: rgba(34, 211, 238, 0.1);
+  /* ── light palette (values) ─────────────────────────────────────────
+     The same look the other way round: a white page, black text, black
+     buttons with white text, and no glow. */
+  --l-bg: #fafafa;
+  --l-glow-1: transparent;
+  --l-glow-2: transparent;
   --l-surface: #ffffff;
-  --l-surface-2: #f3f5fa;
-  --l-surface-3: #e9edf5;
-  --l-inset: #f7f9fc;
+  --l-surface-2: #f5f5f5;
+  --l-surface-3: #ebebeb;
+  --l-inset: #f7f7f7;
   --l-field: #ffffff;
-  --l-field-focus: #fbfaff;
-  --l-line: #e2e6ef;
-  --l-line-strong: #b9c2d4;
-  --l-ink: #111827;
-  --l-ink-2: #3f4a63;
-  --l-ink-3: #5b6782;
-  --l-placeholder: #7b8599;
-  --l-shadow: rgba(20, 34, 61, 0.16);
-  --l-shadow-soft: rgba(20, 34, 61, 0.07);
+  --l-field-focus: #ffffff;
+  --l-line: #e5e5e5;
+  --l-line-strong: #c4c4c4;
+  --l-ink: #0a0a0a;
+  --l-ink-2: #404040;
+  --l-ink-3: #5c5c5c;
+  --l-placeholder: #8a8a8a;
+  --l-shadow: rgba(0, 0, 0, 0.14);
+  --l-shadow-soft: rgba(0, 0, 0, 0.06);
 
-  --l-accent: #6d28d9;
-  --l-accent-hover: #5b21b6;
-  --l-accent-text: #5b21b6;
+  --l-accent: #0a0a0a;
+  --l-accent-hover: #262626;
+  --l-accent-text: #0a0a0a;
   --l-accent-ink: #ffffff;
-  --l-accent-soft: rgba(109, 40, 217, 0.1);
-  --l-accent-line: rgba(109, 40, 217, 0.4);
+  --l-accent-soft: rgba(0, 0, 0, 0.06);
+  --l-accent-line: rgba(0, 0, 0, 0.35);
   --l-cyan: #0891b2;
+  /* The logo's purple, a shade deeper: the original is pale on white. */
+  --l-logo: #8a43e8;
 
   --l-ok: #059669;
   --l-ok-text: #047857;
@@ -190,10 +200,10 @@
   --l-info-soft: rgba(37, 99, 235, 0.1);
   --l-info-line: rgba(37, 99, 235, 0.38);
 
-  --l-infra: #64748b;
-  --l-infra-text: #475569;
-  --l-infra-soft: rgba(100, 116, 139, 0.12);
-  --l-infra-line: rgba(100, 116, 139, 0.45);
+  --l-infra: #737373;
+  --l-infra-text: #525252;
+  --l-infra-soft: rgba(115, 115, 115, 0.12);
+  --l-infra-line: rgba(115, 115, 115, 0.45);
 
   /* ── active theme: dark by default ──────────────────────────────── */
   color-scheme: dark;
@@ -222,6 +232,7 @@
   --accent-soft: var(--d-accent-soft);
   --accent-line: var(--d-accent-line);
   --cyan: var(--d-cyan);
+  --logo: var(--d-logo);
   --ok: var(--d-ok);
   --ok-text: var(--d-ok-text);
   --ok-ink: var(--d-ok-ink);
@@ -275,6 +286,7 @@
     --accent-soft: var(--l-accent-soft);
     --accent-line: var(--l-accent-line);
     --cyan: var(--l-cyan);
+    --logo: var(--l-logo);
     --ok: var(--l-ok);
     --ok-text: var(--l-ok-text);
     --ok-ink: var(--l-ok-ink);
@@ -330,6 +342,7 @@
   --accent-soft: var(--l-accent-soft);
   --accent-line: var(--l-accent-line);
   --cyan: var(--l-cyan);
+  --logo: var(--l-logo);
   --ok: var(--l-ok);
   --ok-text: var(--l-ok-text);
   --ok-ink: var(--l-ok-ink);
@@ -381,8 +394,8 @@ body {
   margin: 0;
   min-height: 100%;
   background-color: var(--bg);
-  /* The bank site's two glows: violet from the top left, cyan from the top
-     right. Enough to feel like the same place, never enough to fight text. */
+  /* Two glows from the palette: a faint white light at the top left on dark,
+     none on light. Never enough to fight text. */
   background-image:
     radial-gradient(1000px 560px at 8% -10%, var(--glow-1), transparent 60%),
     radial-gradient(820px 520px at 100% -5%, var(--glow-2), transparent 60%);
@@ -551,7 +564,7 @@ a:hover {
   margin-inline-end: var(--s-2);
 }
 
-/* Running: pulsing violet. */
+/* Running: pulsing in the accent. */
 .led-live,
 .led.is-run {
   background: var(--accent-text);
@@ -711,7 +724,7 @@ a:hover {
   padding-inline-start: var(--s-2);
 }
 
-/* Violet, because it starts a real run. Sized to a row, not to a card. */
+/* The accent, because it starts a real run. Sized to a row, not to a card. */
 .btn-run {
   padding: 5px var(--s-3);
   border-color: var(--accent-line);
@@ -1112,24 +1125,23 @@ select {
   color: var(--ink);
 }
 
-/* The mark: a play triangle on the brand gradient. One asset, drawn in CSS
-   and the sprite, worn by the header, the sign-in card and the favicon. */
+/* The mark: the TR logo in its own purple, with no tile behind it. One
+   asset, the sprite's icon-logo, worn by the header and the sign-in card;
+   the favicon draws the same shape. The box keeps the old 32px height, so
+   nothing beside it moves. */
 .brand-mark {
   display: inline-grid;
   place-items: center;
-  width: 32px;
+  width: 40px;
   height: 32px;
   flex: none;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #a78bfa 0%, #22d3ee 100%);
-  color: #ffffff;
-  box-shadow: 0 10px 24px -12px rgba(124, 58, 237, 0.8);
+  color: var(--logo);
 }
 
-/* The play triangle inside the mark. */
+/* The logo inside the mark, at its own width-to-height shape. */
 .brand-mark .icon {
-  width: 18px;
-  height: 18px;
+  width: 40px;
+  height: 25px;
   fill: currentColor;
   stroke: none;
 }
@@ -1377,7 +1389,7 @@ select {
   padding-inline: var(--s-6);
 }
 
-/* A tab: icon, label and count; the open one underlined in violet. */
+/* A tab: icon, label and count; the open one underlined in the accent. */
 .tab {
   appearance: none;
   display: inline-flex;
@@ -1426,7 +1438,7 @@ select {
   display: none;
 }
 
-/* Running now: one thin line under the tabs, a violet edge on top, each run
+/* Running now: one thin line under the tabs, an accent edge on top, each run
    a small row with its pulsing light, name, time, who, and Open. */
 .live-runs {
   border-top: 1px solid var(--accent-line);
@@ -1486,14 +1498,14 @@ select {
   color: var(--ink-2);
 }
 
-/* --ink-2, not --ink-3: on the violet tint the lighter grey falls under
+/* --ink-2, not --ink-3: on the accent tint the lighter grey falls under
    4.5:1 in the light theme. */
 .live-run-who {
   font-size: var(--fs-xs);
   color: var(--ink-2);
 }
 
-/* Open and "+N more": the page's surface behind them and a violet edge, so
+/* Open and "+N more": the page's surface behind them and an accent edge, so
    they read as buttons on the tint in both themes (the plain tiny button's
    grey edge all but vanishes on it in the light one). */
 .live-runs .btn-tiny {
@@ -1686,8 +1698,9 @@ select {
   background: var(--ok);
 }
 
+/* The accent band: one plain colour, white on dark and black on light. */
 .tile.is-accent::before {
-  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  background: var(--accent);
 }
 
 /* The key, the number, the note, and the basis line (hidden when empty). */
@@ -2305,10 +2318,11 @@ select {
   height: 20px;
 }
 
-/* Each icon colour. */
+/* Each icon colour. "cyan" is the icons' neutral tone: a grey tile with a
+   grey icon, since cyan now colours only the Triage ring. */
 .flow-icon.tone-cyan {
-  background: rgba(34, 211, 238, 0.14);
-  color: var(--cyan);
+  background: var(--surface-3);
+  color: var(--ink-2);
 }
 
 .flow-icon.tone-ok {
@@ -2884,7 +2898,7 @@ select {
   color: var(--ink-3);
 }
 
-/* The job picker: a tab per job, the shown one in violet. */
+/* The job picker: a tab per job, the shown one in the accent. */
 .job-picker {
   display: flex;
   flex-wrap: wrap;
@@ -3034,8 +3048,10 @@ pre.log:focus-visible {
   height: 44px;
   flex: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--cyan));
-  color: #ffffff;
+  /* The page's own two colours, swapped: a white tile with a black icon on
+     dark, the other way round on light. */
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .confirm-icon .icon {
@@ -3102,8 +3118,8 @@ pre.log:focus-visible {
 /* ─────────────────────────── reports & triage ─────────────────────────── */
 
 /* Every chart is SVG drawn by app.js. Colour comes from these classes, never
-   from attributes, so both themes are right with no script involved. Violet
-   stays off the charts: it marks runs, and a category is not a run. */
+   from attributes, so both themes are right with no script involved. The
+   accent stays off the charts: it marks runs, and a category is not a run. */
 
 /* A button that is a link has no underline. */
 a.btn {
@@ -3246,8 +3262,8 @@ a.btn {
   fill: var(--info);
 }
 
-/* The category ring: seven colours for the most common kinds and a steel
-   eighth for "Other". No violet (runs) and no green (passing). */
+/* The category ring: seven colours for the most common kinds and a grey
+   eighth for "Other". No accent (runs) and no green (passing). */
 .donut-slice.series-0 {
   stroke: var(--bad);
 }

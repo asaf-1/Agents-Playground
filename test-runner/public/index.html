@@ -11,10 +11,11 @@
     <title>Test Runner · Playground Bank pipeline</title>
     <!-- Inline data URI rather than a file: one less request, and no 404 noise
          in the server log for a favicon nobody remembers to deploy. The mark
-         is the same one the header wears: a play triangle on the brand violet. -->
+         is the same one the header wears: the TR logo in its purple, centred
+         in a square, a shade deeper when the browser is light. -->
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M12 9.5v13l11-6.5z' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -171.5 889 889'%3E%3Cstyle%3Epath{fill:%23b181f0}@media (prefers-color-scheme:light){path{fill:%238a43e8}}%3C/style%3E%3Cpath d='M93 0H778L889 139 764 339H556L617 390H768L888 546H576L426 416V224H679L746 133H365V444L224 546V133H0Z'/%3E%3C/svg%3E"
     />
     <!-- The page's look. -->
     <link rel="stylesheet" href="/styles.css" />
@@ -25,6 +26,13 @@
          nothing leaves the document. Stroke icons on a 24px grid, like the
          bank site's, so the two read as one product. -->
     <svg class="sprite" aria-hidden="true" focusable="false">
+      <!-- The TR logo, the one exception to the 24px grid: a filled shape
+           on its own grid, traced from Asaf's picture, worn by .brand-mark. -->
+      <symbol id="icon-logo" viewBox="0 0 889 546">
+        <path
+          d="M93 0H778L889 139 764 339H556L617 390H768L888 546H576L426 416V224H679L746 133H365V444L224 546V133H0Z"
+        />
+      </symbol>
       <symbol id="icon-play" viewBox="0 0 24 24">
         <path d="M8 5.5v13l11-6.5z" />
       </symbol>
@@ -223,7 +231,7 @@
             <div class="auth-top">
               <p class="wordmark">
                 <span class="brand-mark" aria-hidden="true">
-                  <svg class="icon"><use href="#icon-play" /></svg>
+                  <svg class="icon"><use href="#icon-logo" /></svg>
                 </span>
                 <span>Test Runner</span>
               </p>
@@ -427,7 +435,7 @@
           <!-- The product's name and mark. -->
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">
-              <svg class="icon"><use href="#icon-play" /></svg>
+              <svg class="icon"><use href="#icon-logo" /></svg>
             </span>
             <span class="brand-text">
               <span class="brand-name">Test Runner</span>
