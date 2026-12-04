@@ -1,6 +1,6 @@
 # Project Map
 
-> Project renamed to **Agents-Playground** (package name `agents-playground`; GitHub repo `asaf-1/Agents-Playground`, still PRIVATE). The Obsidian vault MOVED to the repo-root `obsidian-vault/` — open the REPO ROOT as the vault to catch everything.
+> Project now named **Agents-Sandbox** (package name `agents-playground`; GitHub repo `asaf-1/Agents-Sandbox`, public; renamed from Agents-Playground on 2026-12-04). The Obsidian vault MOVED to the repo-root `obsidian-vault/` — open the REPO ROOT as the vault to catch everything.
 
 > **Deeper maps:** [[07 Architecture Overview]] (big picture) · [[08 Vault Dependency Map]] (what breaks without the vault) · [[09 Infrastructure and CI Map]] (CI / merge policy) · [[10 Agent Roster]] (agents). This note is the canonical **code layout**.
 

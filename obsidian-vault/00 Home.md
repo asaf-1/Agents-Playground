@@ -1,8 +1,8 @@
-# Agents-Playground Vault
+# Agents-Sandbox Vault
 
 This vault is the shared **second brain** for every agent and human on this project — the single source of truth for how the system works, what depends on what, and how to ship safely.
 
-> **Project: Agents-Playground** (package `agents-playground`; GitHub `asaf-1/Agents-Playground`, PRIVATE).
+> **Project: Agents-Sandbox** (package `agents-playground`; GitHub `asaf-1/Agents-Sandbox`, public; renamed from Agents-Playground on 2026-12-04, and the local folder keeps that name).
 > **The repo ROOT is the Obsidian vault.** Open the repo root (not `obsidian-vault/`) so the root `md/` guides and `docs/` runbooks are also in scope.
 
 ---

@@ -8,7 +8,7 @@
 
 This plan covers GitHub Actions only. Jenkins is intentionally out of scope for this phase.
 
-Target repository: `Agents-Playground`
+Target repository: `Agents-Sandbox`
 
 Current GitHub automation:
 

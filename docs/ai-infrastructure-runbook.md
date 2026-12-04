@@ -1,6 +1,6 @@
 # AI Infrastructure Runbook
 
-This is the executable operating guide for humans, Codex, Claude, and other repository-aware AI agents working on Agents-Playground infrastructure.
+This is the executable operating guide for humans, Codex, Claude, and other repository-aware AI agents working on Agents-Sandbox infrastructure.
 
 ## 1. Scope And Authority
 

@@ -14,6 +14,33 @@ during a `/docs` run the user started. Never update them during other work,
 whatever the reason: a lasting preference or a changed fact waits for the next
 `/docs`. The user set this rule on 2026-10-05.
 
+**HARD RULE: a `/docs` run documents everything the session did, all of it,
+in this one run.** Asaf, 2026-12-04: "I want when u use docs skill idiot u
+docs everything we did u dont do that mnistake again", "when u doc u doc alll
+not waiting to part this or part that", "i wont accept this shit of
+outdating and multiple pushes anymore". That day a repository rename was
+planned as "step 6, the name in the docs, after the push": `/docs` ran twice
+and still left Obsidian, the README's links, `CLAUDE.md` and the docs on the
+old name, so the push had to be stopped and a second round of edits made.
+
+- **Every doc, every run:** the README, `docs/`, every Obsidian note (`00
+Home.md`, the project notes, `AGENT_MEMORY.md`), `CLAUDE.md`, `AGENTS.md`,
+  the skills, `package.json`'s description, GitHub's About box
+  (`terraform-github/main.tf`), the private plans and glossary. A
+  runbook in `md/runbooks/` is the one exception (written once, never edited):
+  name what it still says, so he can decide.
+- **No part is left for later.** Never "after the push", "step 6", "next
+  `/docs`" or "a cosmetic pass". If the session changed a name, a path, a
+  count or a fact, every place that states it is fixed now; a sweep with
+  `git grep` (and `md/`) proves nothing is left.
+- **One push carries it all.** The docs are finished before the push, so one
+  push and one PR hold the work and its docs together. Two pushes where one
+  would do is the mistake this rule exists to stop.
+- **Editor errors get fixed, not explained.** If VS Code's Problems panel
+  shows type-check errors (for example a folder missing from
+  `tsconfig.json`), fix the cause in the same run and prove it with
+  `npx tsc --noEmit` and the Problems panel at 0.
+
 ## 0. Stop every process this session started, before writing anything
 
 The user's rule, 2026-11-17: "every docs skill activate you clear all process

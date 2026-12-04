@@ -1347,7 +1347,7 @@ async function main() {
       // looks like without a marker in its reason.
       TR_STUB_FAIL: "group-sanity",
       TR_GITHUB_TOKEN: "",
-      TR_REPO: "asaf-1/Agents-Playground",
+      TR_REPO: "asaf-1/Agents-Sandbox",
       TR_PORT: String(RUNNER_PORT),
       TR_HOST: "127.0.0.1",
       TR_SIGNUP_MODE: "open",

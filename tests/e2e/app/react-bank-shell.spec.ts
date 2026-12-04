@@ -195,9 +195,12 @@ test.describe("Playground Bank shell (/app)", () => {
     await expect(page.getByTestId("about-contact")).toContainText(
       "More projects and work",
     );
-    // The main GitHub only, never this repository.
+    // The main GitHub only, never this repository, by its name today
+    // (Agents-Sandbox) or its old one, which GitHub still redirects.
     await expect(
-      page.locator('[data-testid="app-about"] a[href*="Agents-Playground"]'),
+      page.locator(
+        '[data-testid="app-about"] a[href*="Agents-Sandbox"], [data-testid="app-about"] a[href*="Agents-Playground"]',
+      ),
     ).toHaveCount(0);
 
     const state = await (await page.request.get("/api/practice")).json();

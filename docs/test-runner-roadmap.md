@@ -46,7 +46,7 @@ runner and must never be coupled to it.
 ## First real run — done
 
 PR #14 merged as `d33306b`, and the pipeline executed for the first time:
-run [33163908029](https://github.com/asaf-1/Agents-Playground/actions/runs/33163908029),
+run [33163908029](https://github.com/asaf-1/Agents-Sandbox/actions/runs/33163908029),
 `group-sanity`, **success**. Plan → Sanity smoke (1/1) → Report, 1m21s. It
 produced the artifacts the app needs, including `remote-test-results`
 (1519 bytes) which unblocks per-test results.

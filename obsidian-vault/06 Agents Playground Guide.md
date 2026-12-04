@@ -1,6 +1,6 @@
 # Agents Playground Guide
 
-This is the operator guide for the current project, now named **Agents-Playground** (`package.json` name `agents-playground`; GitHub repo `asaf-1/Agents-Playground`, still PRIVATE). It explains the live app, the generic self-healing layer, the auth + RBAC playground, the addressable agent roster, the real-agent proof, the test coverage, and the exact commands to use in a demo or handoff.
+This is the operator guide for the current project, now named **Agents-Sandbox** (`package.json` name `agents-playground`; GitHub repo `asaf-1/Agents-Sandbox`, public; renamed from Agents-Playground on 2026-12-04). It explains the live app, the generic self-healing layer, the auth + RBAC playground, the addressable agent roster, the real-agent proof, the test coverage, and the exact commands to use in a demo or handoff.
 
 > Vault location moved: the Obsidian vault now lives at the **repo root** under `obsidian-vault/` (no longer `docs/obsidian-vault/`). Open the **repo root** as the Obsidian vault so every note is in scope.
 

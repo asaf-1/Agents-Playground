@@ -1,6 +1,6 @@
 # Pre-Merge Review, Pre-Push Hook, and Post-Merge Canary
 
-This is the operator guide for how a change reaches `main` safely in Agents-Playground.
+This is the operator guide for how a change reaches `main` safely in Agents-Sandbox.
 There are four layers, each with a different job and a different authority:
 
 > **Current branch policy:** work on a feature branch. The tracked pre-push hook blocks ordinary

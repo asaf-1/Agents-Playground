@@ -78,7 +78,7 @@ export default defineConfig({
       TR_GITHUB_STUB: "1",
       TR_STUB_STEP_MS: "1500",
       TR_GITHUB_TOKEN: "",
-      TR_REPO: "asaf-1/Agents-Playground",
+      TR_REPO: "asaf-1/Agents-Sandbox",
       TR_PORT: String(port),
       TR_HOST: "127.0.0.1",
       // Accounts are created by the setup project: the first one is the

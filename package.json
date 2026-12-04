@@ -2,7 +2,7 @@
   "name": "agents-playground",
   "version": "1.0.0",
   "private": true,
-  "description": "Agents-Playground: a local-first playground for AI QA agents (Playwright planner/generator/healer + custom diagnostician/reporter) with E2E coverage.",
+  "description": "Agents-Sandbox: a local-first playground for AI QA agents (Playwright planner/generator/healer + custom diagnostician/reporter) with E2E coverage.",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
