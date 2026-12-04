@@ -1690,7 +1690,7 @@
     item.dataset.testid = "live-run";
     item.dataset.runId = id;
 
-    // Violet and pulsing while it runs; grey while it waits for a machine.
+    // The accent, pulsing, while it runs; grey while it waits for a machine.
     var led = el(
       "span",
       outcomeOf(run) === "queued" ? "led is-wait" : "led led-live",
@@ -2244,7 +2244,7 @@
     return OUTCOME_LABELS[outcomeOf(run)] || "Unknown";
   }
 
-  // Violet means "still going", green passed, red a test failure, steel a
+  // The accent means "still going", green passed, red a test failure, grey a
   // pipeline problem that says nothing about the tests, and amber cancelled:
   // nobody is waiting on it and nothing failed.
   function toneForOutcome(outcome) {
