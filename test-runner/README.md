@@ -183,7 +183,7 @@ works:
 docker build -t test-runner ./test-runner
 docker run -d -p 4300:4300 \
   -e TR_GITHUB_TOKEN=... \
-  -e TR_REPO=asaf-1/Agents-Playground \
+  -e TR_REPO=asaf-1/Agents-Sandbox \
   -e TR_INVITE_CODE=... \
   -e TR_SECURE_COOKIE=true \
   -v test-runner-data:/app/data \

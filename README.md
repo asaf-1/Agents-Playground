@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/agents-playground-logo.png" alt="Agents Playground: infrastructure and architecture for AI agents" width="640" />
+  <img src="docs/assets/agents-sandbox-logo.png" alt="Agents-Sandbox: infrastructure and architecture for AI agents" width="640" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/asaf-1/Agents-Playground/releases/latest"><img src="https://img.shields.io/github/v/release/asaf-1/Agents-Playground?label=version&color=8957e5&sort=semver" alt="Latest version" /></a>
+  <a href="https://github.com/asaf-1/Agents-Sandbox/releases/latest"><img src="https://img.shields.io/github/v/release/asaf-1/Agents-Sandbox?label=version&color=8957e5&sort=semver" alt="Latest version" /></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-dated-8957e5" alt="Changelog" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey" alt="All rights reserved" /></a>
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React 19" />
@@ -23,7 +23,7 @@
 
 ---
 
-Agents-Playground is a testbed for AI-native QA. It ships a real Node server with
+Agents-Sandbox is a testbed for AI-native QA. It ships a real Node server with
 a React frontend, an OpenAPI-documented JSON API, and defects that can be armed
 deterministically — then points six Playwright agents at it to plan, generate,
 diagnose, heal, and report. No mocked UI, no fake failures.
@@ -133,6 +133,54 @@ calendar a day at a time so scheduled payments come due. Try it
 For more info, see the [Playground Bank documentation](docs/features/playground-bank.md)
 and the [database documentation](docs/database.md).
 
+## Kubernetes, Terraform and the canary
+
+The app also runs in a real Kubernetes cluster that Terraform builds on your
+machine, and a canary deploys every merge to one on GitHub. Its website tests
+can run inside the same cluster as Kubernetes Jobs, one per part of the site,
+watched live in k9s. A version checker
+keeps Playwright, Node, Terraform, kind and the scanners current and in line
+with each other, reading each from its own official source.
+
+For more info, see the [Kubernetes, Terraform and canary documentation](docs/features/kubernetes.md).
+
+## AI agents
+
+```
+senior leader → pod plan → planner / generator or diagnostician → healer | reporter
+```
+
+Drift — a renamed control, slow or flaky data, a 4xx/5xx, a 401/403 — gets
+**healed**. By-design defects get **reported**. The distinction is the point.
+Their demos run on Playground Bank's own pages: the planted Refresh-to-Reload
+rename, a broken product page, an orders outage, and a price that breaks its
+API schema.
+
+Definitions live in `.claude/agents/` (Claude) and `.agents/skills/` (Codex).
+Details in [`docs/repo-guide.md`](docs/repo-guide.md#ai-agents).
+
+## Remote test runner
+
+Someone needs to run your tests, and giving them repository access is the wrong
+answer. They sign in to a separate app instead, pick a suite in plain words, and
+watch it run on GitHub Actions. Reports chart two weeks of runs, and Triage
+ranks what fails, with similar known problems found by a keyword search (RAG,
+retrieval only).
+
+For more info, see the [test runner documentation](docs/features/test-runner.md)
+and the [test runner setup guide](docs/remote-test-runner.md).
+
+## Load tests
+
+k6 plays many people using the bank at once, on a fresh bank it starts itself:
+reading, moving money, buying, logging in, a sudden spike, ten minutes of
+steady use, and a rising load until the bank breaks. Each run ends with one
+`[RESULT]` block: how fast, how many errors, and whether the money still adds
+up. Run it on your PC, or from the test runner's Performance suites on a
+GitHub machine. It runs only against `127.0.0.1`, never Render.
+
+For more info, see the [load test documentation](docs/features/load-tests.md).
+
 ## Tracing
 
 A test that gets a 200 it shouldn't sees only the answer. A trace shows what
@@ -172,54 +220,6 @@ every package pinned to its hash.
 
 For more info, see the [UI-only and Python tests documentation](docs/features/ui-only-and-python-tests.md).
 
-## Remote test runner
-
-Someone needs to run your tests, and giving them repository access is the wrong
-answer. They sign in to a separate app instead, pick a suite in plain words, and
-watch it run on GitHub Actions. Reports chart two weeks of runs, and Triage
-ranks what fails, with similar known problems found by a keyword search (RAG,
-retrieval only).
-
-For more info, see the [test runner documentation](docs/features/test-runner.md)
-and the [test runner setup guide](docs/remote-test-runner.md).
-
-## Load tests
-
-k6 plays many people using the bank at once, on a fresh bank it starts itself:
-reading, moving money, buying, logging in, a sudden spike, ten minutes of
-steady use, and a rising load until the bank breaks. Each run ends with one
-`[RESULT]` block: how fast, how many errors, and whether the money still adds
-up. Run it on your PC, or from the test runner's Performance suites on a
-GitHub machine. It runs only against `127.0.0.1`, never Render.
-
-For more info, see the [load test documentation](docs/features/load-tests.md).
-
-## Kubernetes, Terraform and the canary
-
-The app also runs in a real Kubernetes cluster that Terraform builds on your
-machine, and a canary deploys every merge to one on GitHub. Its website tests
-can run inside the same cluster as Kubernetes Jobs, one per part of the site,
-watched live in k9s. A version checker
-keeps Playwright, Node, Terraform, kind and the scanners current and in line
-with each other, reading each from its own official source.
-
-For more info, see the [Kubernetes, Terraform and canary documentation](docs/features/kubernetes.md).
-
-## AI agents
-
-```
-senior leader → pod plan → planner / generator or diagnostician → healer | reporter
-```
-
-Drift — a renamed control, slow or flaky data, a 4xx/5xx, a 401/403 — gets
-**healed**. By-design defects get **reported**. The distinction is the point.
-Their demos run on Playground Bank's own pages: the planted Refresh-to-Reload
-rename, a broken product page, an orders outage, and a price that breaks its
-API schema.
-
-Definitions live in `.claude/agents/` (Claude) and `.agents/skills/` (Codex).
-Details in [`docs/repo-guide.md`](docs/repo-guide.md#ai-agents).
-
 ## Documentation
 
 | Document                                                                                 | For                                                                 |
@@ -252,7 +252,7 @@ head SHA. Details in
 ## Changelog
 
 Every release carries its notes:
-**[github.com/asaf-1/Agents-Playground/releases](https://github.com/asaf-1/Agents-Playground/releases)**
+**[github.com/asaf-1/Agents-Sandbox/releases](https://github.com/asaf-1/Agents-Sandbox/releases)**
 
 The full history, including what is still missing, is in
 [`CHANGELOG.md`](CHANGELOG.md).

@@ -473,7 +473,7 @@ time:
 
 ```bash
 gh run view <run> --json jobs --jq '.jobs[] | "\(.name) \(.status)/\(.conclusion // "-")"'
-gh api repos/asaf-1/Agents-Playground/actions/jobs/<job id> \
+gh api repos/asaf-1/Agents-Sandbox/actions/jobs/<job id> \
   --jq '[.steps[] | select(.status=="in_progress")][0] | "\(.name) since \(.started_at)"'
 ```
 
@@ -537,7 +537,7 @@ Then verify against GitHub rather than the working tree, because the whole point
 of this step is that the two had drifted:
 
 ```bash
-gh api repos/asaf-1/Agents-Playground/releases --jq '.[0] | "\(.tag_name) \(.name)"'
+gh api repos/asaf-1/Agents-Sandbox/releases --jq '.[0] | "\(.tag_name) \(.name)"'
 ```
 
 **When to skip:** only if `## Unreleased` is empty, and `--release` refuses that

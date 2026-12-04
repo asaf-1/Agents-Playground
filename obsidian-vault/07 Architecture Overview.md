@@ -6,7 +6,7 @@ created: 2026-06-08
 
 # 07 Architecture Overview
 
-> The canonical big-picture note for **Agents-Playground**. This replaces the stale `md/WORKSPACE_OVERVIEW`-style summaries as the true overview of how the app, the framework, the tests, and CI fit together. For code structure see [[01 Project Map]]; for the test layout see [[02 Test Map]].
+> The canonical big-picture note for **Agents-Sandbox**. This replaces the stale `md/WORKSPACE_OVERVIEW`-style summaries as the true overview of how the app, the framework, the tests, and CI fit together. For code structure see [[01 Project Map]]; for the test layout see [[02 Test Map]].
 
 ## The Four Hats (Plus One)
 

@@ -36,7 +36,7 @@ test.describe("Signing in", () => {
     page,
   }) => {
     expected(
-      "runner-admin, role admin, repo asaf-1/Agents-Playground marked Stub, a Users tab; signed out with 'Signed out.'",
+      "runner-admin, role admin, repo asaf-1/Agents-Sandbox marked Stub, a Users tab; signed out with 'Signed out.'",
     );
     // Sign in as the admin.
     await page.goto("/");
@@ -51,7 +51,7 @@ test.describe("Signing in", () => {
     );
     await expect(page.getByTestId("session-role")).toHaveText("admin");
     await expect(page.getByTestId("dispatch-repo")).toHaveText(
-      "asaf-1/Agents-Playground",
+      "asaf-1/Agents-Sandbox",
     );
     // A pretend pipeline says so where the target is named.
     await expect(page.getByTestId("dispatch-stub")).toBeVisible();

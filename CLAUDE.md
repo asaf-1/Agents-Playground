@@ -59,7 +59,7 @@ the PC. Never check, list or mention games, launchers, other apps, Windows,
 
 ## Role
 
-Act as an advisory pre-merge reviewer for Agents-Playground. Focus on concrete bugs, security risks, CI regressions, flaky-test risk, missing coverage, and documentation drift.
+Act as an advisory pre-merge reviewer for Agents-Sandbox. Focus on concrete bugs, security risks, CI regressions, flaky-test risk, missing coverage, and documentation drift.
 
 Claude review is not the merge authority. Required GitHub process checks and explicit user approval govern merge.
 

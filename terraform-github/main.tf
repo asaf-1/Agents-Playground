@@ -60,13 +60,33 @@ locals {
 # on merge). Imported, never created here.
 resource "github_repository" "this" {
   name        = var.repository
-  description = "QA automation playground: a practice bank site with 44 planted bugs, a 718-test Playwright suite and a Python suite, AI agents that heal and diagnose tests, a remote test runner, and CI with canaries on Kubernetes and Terraform."
+  description = "QA automation platform: a full-stack banking app with 44 seeded defects, 731 Playwright tests and a pytest suite, AI agents that diagnose and heal failing tests, a remote test runner, k6 load tests, and GitHub Actions CI with Kubernetes canaries, Terraform and OWASP ZAP."
   visibility  = "public"
 
-  # Topics are the repository's tags on GitHub. Empty today; adding one here
-  # is the smallest visible change this folder can make, and the proof that
-  # the file now drives GitHub rather than the other way round.
-  topics = []
+  # The website link beside the description: the live bank on Render, so a
+  # visitor can try it in one click.
+  homepage_url = "https://agents-playground-app.onrender.com/app"
+
+  # Topics are the repository's tags on GitHub, shown under the description
+  # and used by GitHub's search. Each names something this repository really
+  # uses (lower case, hyphens only, at most 20).
+  topics = [
+    "playwright",
+    "test-automation",
+    "qa-automation",
+    "e2e-testing",
+    "api-testing",
+    "pytest",
+    "k6",
+    "kubernetes",
+    "terraform",
+    "github-actions",
+    "ai-agents",
+    "opentelemetry",
+    "owasp-zap",
+    "react",
+    "typescript",
+  ]
 
   has_issues      = true
   has_projects    = true
@@ -151,7 +171,7 @@ resource "github_repository_ruleset" "main" {
   # know: "require extra approval for unattributed changes", switched on. The
   # provider cannot read or write it, so it is invisible to plan. After any
   # apply that changes the ruleset, check it is still on:
-  #   gh api repos/asaf-1/Agents-Playground/rulesets/21743894 --jq '.rules[] | select(.type=="pull_request") | .parameters.require_extra_approval_for_unattributed_changes'
+  #   gh api repos/asaf-1/Agents-Sandbox/rulesets/21743894 --jq '.rules[] | select(.type=="pull_request") | .parameters.require_extra_approval_for_unattributed_changes'
   lifecycle {
     prevent_destroy = true
   }

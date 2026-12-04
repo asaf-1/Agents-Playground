@@ -27,5 +27,5 @@ variable "owner" {
 variable "repository" {
   description = "The repository whose settings this folder manages. It already exists and is imported on the first apply, never created here."
   type        = string
-  default     = "Agents-Playground"
+  default     = "Agents-Sandbox"
 }
