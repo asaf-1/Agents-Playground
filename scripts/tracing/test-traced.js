@@ -57,7 +57,7 @@ async function main() {
     ...process.env,
     OTEL_EXPORTER_OTLP_ENDPOINT:
       process.env.OTEL_EXPORTER_OTLP_ENDPOINT || "http://127.0.0.1:4318",
-    OTEL_SERVICE_NAME: process.env.OTEL_SERVICE_NAME || "playground-bank",
+    OTEL_SERVICE_NAME: process.env.OTEL_SERVICE_NAME || "sandbox-bank",
     OTEL_BSP_SCHEDULE_DELAY: process.env.OTEL_BSP_SCHEDULE_DELAY || "200",
   };
 

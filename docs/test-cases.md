@@ -1479,7 +1479,7 @@ What the file is about: Node's file, path and id tools.
   - Expected: after the start-up seed: the demo emails end @sandboxbank.test, Maya's welcome says Sandbox Bank, PLAY is named Sandbox, and no row names Playground
 - **the website and the test runner never say Playground**
   - File: `tests/e2e/app/bank-sandbox-name.spec.ts`
-  - Expected: no 'Playground' and no 'playgroundbank' in the bank's pages, its server and API, or the test runner's pages
+  - Expected: no 'Playground', 'playgroundbank' or 'playground-bank' in the bank's pages, its server and API, its tracing scripts, or the test runner's pages
 
 ### File: `tests/e2e/app/bank-schedule-bugs.spec.ts`
 
@@ -2638,10 +2638,10 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - File: `tests/e2e/app/react-nav-groups.spec.ts`
   - Checks: A heading opens its group, and the next press shuts it.
   - Expected: on /app, Exchange opens: Markets, Portfolio and Wallet show; pressed again: they hide
-- **an opened group stays open after a reload and on other pages**
+- **an opened group stays open while you move around, and the next visit starts shut**
   - File: `tests/e2e/app/react-nav-groups.spec.ts`
-  - Checks: What you open is remembered in this browser.
-  - Expected: Developers opened on /app: still open after a reload, and on /app/bank (with Money, the page's own)
+  - Checks: What you open stays open while you move around; a new visit starts shut.
+  - Expected: Developers opened on /app stays open after clicking through to Transfer (Money, the page's own, open too); after a reload only Money is open and nothing is saved in the browser
 - **the page's own group can be shut, and opens again on the next visit**
   - File: `tests/e2e/app/react-nav-groups.spec.ts`
   - Checks: The page's own group can be shut while you are on it; a new visit opens it again.

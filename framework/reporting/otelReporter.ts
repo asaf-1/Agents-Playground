@@ -23,7 +23,7 @@ import { relative } from "node:path";
 import { rootSpanIdOf, traceIdFromUrl } from "../helpers/testTrace";
 
 // The service name the test's spans are listed under in Jaeger (the bank's are
-// "playground-bank").
+// "sandbox-bank").
 export const TEST_SERVICE = "playwright-tests";
 
 // OTLP's JSON shapes: an attribute, a span, and the body that carries them.

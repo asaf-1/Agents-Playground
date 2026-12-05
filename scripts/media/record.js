@@ -565,7 +565,7 @@ async function traceFor(operation, requestId) {
     // The traces for that route in the last ten minutes.
     const now = Date.now();
     const query = new URLSearchParams({
-      "query.service_name": "playground-bank",
+      "query.service_name": "sandbox-bank",
       "query.operation_name": operation,
       "query.start_time_min": new Date(now - 600_000).toISOString(),
       "query.start_time_max": new Date(now + 60_000).toISOString(),
@@ -664,9 +664,7 @@ async function tracing(page) {
   );
 
   // The trace list.
-  await page.goto(
-    `${JAEGER}/search?service=playground-bank&lookback=5m&limit=20`,
-  );
+  await page.goto(`${JAEGER}/search?service=sandbox-bank&lookback=5m&limit=20`);
   await page.getByRole("heading", { name: /\d+ traces?/ }).waitFor();
   await story.frame(
     "Tracing on: every request the bank answers lands in Jaeger, on your PC",
@@ -1317,7 +1315,7 @@ async function main() {
     delete env.DATABASE_URL;
     if (needJaeger) {
       env.OTEL_EXPORTER_OTLP_ENDPOINT = "http://127.0.0.1:4318";
-      env.OTEL_SERVICE_NAME = "playground-bank";
+      env.OTEL_SERVICE_NAME = "sandbox-bank";
       env.OTEL_BSP_SCHEDULE_DELAY = "200";
     }
     servers.push(

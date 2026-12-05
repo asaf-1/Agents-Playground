@@ -59,7 +59,7 @@ You need Docker Desktop running.
    ```
 
 3. Use the site at `http://127.0.0.1:4173/app`, then open
-   `http://127.0.0.1:16686`, pick **playground-bank** under Service, and press
+   `http://127.0.0.1:16686`, pick **sandbox-bank** under Service, and press
    **Find Traces**.
 
 4. To find one exact request, copy its `X-Request-Id` answer header from the

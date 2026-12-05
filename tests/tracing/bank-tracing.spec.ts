@@ -147,7 +147,7 @@ test.describe("Sandbox Bank tracing", () => {
     expect(answer.status()).toBe(200);
     expect(span.parentSpanId).toBe(spanId);
     expect(span.name).toBe("GET /api/bank/shop/products");
-    expect(span.service).toBe("playground-bank");
+    expect(span.service).toBe("sandbox-bank");
     expect(span.attributes["http.response.status_code"]).toBe(200);
     expect(span.attributes["bank.request_id"]).toBe(requestId);
     expect(span.statusCode).not.toBe(STATUS_ERROR);
