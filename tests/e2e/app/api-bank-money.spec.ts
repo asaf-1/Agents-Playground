@@ -22,7 +22,7 @@ import {
   todayUtc,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank money (/api/bank/accounts, /transfers, ...): status codes,
+// Sandbox Bank money (/api/bank/accounts, /transfers, ...): status codes,
 // the rules that keep money from being created or lost, and the OpenAPI
 // contract. Every test signs up its own customers, so nothing is shared and
 // the demo accounts are never changed.
@@ -46,7 +46,7 @@ function expectSchema(schemaName: string, body: unknown) {
   expect(validate(body), JSON.stringify(validate.errors, null, 2)).toBe(true);
 }
 
-test.describe("Playground Bank money API", () => {
+test.describe("Sandbox Bank money API", () => {
   // A new customer starts with funded Checking and Savings, in amounts of their own.
   test("a new customer opens funded, with their own amounts", async ({
     request,

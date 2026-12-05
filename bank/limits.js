@@ -1,4 +1,4 @@
-// Playground Bank's two limits on costly requests (feedback-fixes plan, Part 2),
+// Sandbox Bank's two limits on costly requests (feedback-fixes plan, Part 2),
 // built the way the test runner does it (test-runner/src/limiter.js and
 // auth.js), but not imported from it: the runner stays a separate app.
 //

@@ -4,7 +4,7 @@
 import { Link } from "react-router-dom";
 import { LogIn } from "lucide-react";
 
-// Shown on pages that need a Playground Bank account, instead of the page.
+// Shown on pages that need a Sandbox Bank account, instead of the page.
 export function SignInPrompt({
   next,
   title = "Log in to see this page",

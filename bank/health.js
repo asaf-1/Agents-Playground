@@ -1,4 +1,4 @@
-// Playground Bank's own health checks, which the canaries, the cluster's probes
+// Sandbox Bank's own health checks, which the canaries, the cluster's probes
 // and Render ask instead of the classic site's /api/health. No sign-in needed.
 //
 // - GET /api/bank/health/live: "the bank is running". bank/index.js answers it

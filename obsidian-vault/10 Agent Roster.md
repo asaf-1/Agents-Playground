@@ -6,7 +6,7 @@ created: 2026-06-08
 
 # 10 Agent Roster
 
-> Canonical map of every agent and orchestrator in the framework: what it does, its inputs/outputs, and its vault touchpoint. This note consolidates the agent tables previously triplicated across [[03 Agent and Obsidian Workflow]], [[06 Agents Playground Guide]], and the portable `md/` guides. For where these pieces sit in the wider system see [[07 Architecture Overview]]; for which ones touch the vault and how safely, see [[08 Vault Dependency Map]]; for the suites that exercise them, see [[02 Test Map]]. Entry point: [[00 Home]].
+> Canonical map of every agent and orchestrator in the framework: what it does, its inputs/outputs, and its vault touchpoint. This note consolidates the agent tables previously triplicated across [[03 Agent and Obsidian Workflow]], [[06 Agents-Sandbox Guide]], and the portable `md/` guides. For where these pieces sit in the wider system see [[07 Architecture Overview]]; for which ones touch the vault and how safely, see [[08 Vault Dependency Map]]; for the suites that exercise them, see [[02 Test Map]]. Entry point: [[00 Home]].
 
 Two distinct agent families live in this repo:
 
@@ -114,7 +114,7 @@ The skill files do not replace `.claude/agents/`; they give Codex and Claude a s
 
 ## Canonical source note
 
-**Agent definitions live HERE.** [[03 Agent and Obsidian Workflow]] and [[06 Agents Playground Guide]] describe the operating model and the operator walkthrough respectively; when they need to enumerate agents they should **link to this note** rather than re-listing the roster, so there is a single place to update when an agent is added, renamed, or re-scoped. The portable `md/` guides remain the export-for-another-repo copy and are expected to lag.
+**Agent definitions live HERE.** [[03 Agent and Obsidian Workflow]] and [[06 Agents-Sandbox Guide]] describe the operating model and the operator walkthrough respectively; when they need to enumerate agents they should **link to this note** rather than re-listing the roster, so there is a single place to update when an agent is added, renamed, or re-scoped. The portable `md/` guides remain the export-for-another-repo copy and are expected to lag.
 
 ## Related
 

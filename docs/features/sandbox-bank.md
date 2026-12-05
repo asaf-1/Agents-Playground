@@ -1,9 +1,9 @@
-# Playground Bank
+# Sandbox Bank
 
 [← Back to the README](../../README.md)
 
 <p align="center">
-  <img src="../assets/bank-tour.gif" alt="A tour of Playground Bank: the home hub, the markets, a coin's chart, a customer's accounts and the transfer page" width="900" />
+  <img src="../assets/bank-tour.gif" alt="A tour of Sandbox Bank: the home hub, the markets, a coin's chart, a customer's accounts and the transfer page" width="900" />
 </p>
 
 A practice site for testers, like ParaBank with a crypto exchange's look: fake
@@ -68,7 +68,7 @@ Every table it keeps, drawn from the migrations: **[docs/database.md](../databas
   roles, lock accounts and decide loans (never their own).
   The server checks the role on every request, not just the page.
 - **Demo accounts**, password `demo1234`: `maya@` (Customer), `sam@` (Support),
-  `alex@` (Admin) and `lee@` (locked), all `@playgroundbank.test`. They are
+  `alex@` (Admin) and `lee@` (locked), all `@sandboxbank.test`. They are
   read-only; sign up to move money or edit.
 - **API keys of your own.** Make a key on the Developer page with a name and
   a scope, read or read-and-write, and it is shown exactly once; after that

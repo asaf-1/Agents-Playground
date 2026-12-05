@@ -7,7 +7,7 @@ import path from "node:path";
 // Adds a line to the running test's [RESULT] block.
 import { fact } from "../fixtures/resultBlock";
 
-// A short-lived Playground Bank server with its own settings, for a test that
+// A short-lived Sandbox Bank server with its own settings, for a test that
 // needs a setting the suite's server (port 4173) doesn't have: the trusted
 // proxy, the sign-up limit, a small hashing gate (feedback-fixes plan, Part 2).
 // It always runs on PGlite in memory: DATABASE_URL is removed, so Neon is never

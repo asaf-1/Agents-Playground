@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 //
 // Three projects, in order. "logic" checks the hunt's own rules (pure
 // functions, milliseconds) and probes the watcher with failures made on
-// purpose in a real page. "walk" sends five walkers through Playground Bank
+// purpose in a real page. "walk" sends five walkers through Sandbox Bank
 // side by side: a fresh customer with practice mode off, another with it on
 // for their own session only, the demo Admin and Support looking only, and a
 // signed-out visitor. "score" runs once every walk is done: only then does it

@@ -60,7 +60,7 @@ locals {
 # on merge). Imported, never created here.
 resource "github_repository" "this" {
   name        = var.repository
-  description = "QA automation platform: a full-stack banking app with 44 seeded defects, 731 Playwright tests and a pytest suite, AI agents that diagnose and heal failing tests, a remote test runner, k6 load tests, and GitHub Actions CI with Kubernetes canaries, Terraform and OWASP ZAP."
+  description = "QA automation platform: a full-stack banking app with 44 seeded defects, 734 Playwright tests and a pytest suite, AI agents that diagnose and heal failing tests, a remote test runner, k6 load tests, and GitHub Actions CI with Kubernetes canaries, Terraform and OWASP ZAP."
   visibility  = "public"
 
   # The website link beside the description: the live bank on Render, so a

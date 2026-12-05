@@ -633,7 +633,7 @@ async function checkout(
       amountCents: -chargedCents,
       balanceAfterCents: cents(debit.rows[0].balance_cents),
       description: `Shop order ${number}`,
-      counterparty: "Playground Bank gear shop",
+      counterparty: "Sandbox Bank gear shop",
     });
     const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0);
     await notify(tx, {
@@ -842,7 +842,7 @@ async function refundOrder(
         amountCents,
         balanceAfterCents: cents(credit.rows[0].balance_cents),
         description: `Refund for shop order ${order.number}`,
-        counterparty: "Playground Bank gear shop",
+        counterparty: "Sandbox Bank gear shop",
       });
     }
 

@@ -22,7 +22,7 @@ off.
 flowchart LR
   colleague["Colleague<br/>user + password"] --> runner["Test runner app<br/>one token, server-side"]
   runner --> gha["GitHub Actions<br/>your pipeline"]
-  gha --> tests["274 flows / 730 tests"]
+  gha --> tests["275 flows / 733 tests"]
 ```
 
 <p align="center">
@@ -82,7 +82,7 @@ flowchart LR
 - **Self-updating.** `flow-catalog.yml` regenerates the catalog on every push, so
   a new spec appears in the runner without anyone touching the runner.
 - **Zero npm dependencies.** CommonJS and `node:` builtins only, no build step;
-  it wears Playground Bank's own fonts and colours.
+  it wears Sandbox Bank's own fonts and colours.
 
 <p align="center">
   <img src="../assets/runner-run-page.png" alt="A run's own page: Plan done, the tests failed on one of two machines, and the two failing tests named with their assertion" width="900" />

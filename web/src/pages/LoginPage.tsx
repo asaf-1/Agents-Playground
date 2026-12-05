@@ -22,25 +22,25 @@ type FormValues = z.infer<typeof schema>;
 
 // The demo accounts listed beside the form, one per role.
 const DEMO_ACCOUNTS = [
-  { email: "maya@playgroundbank.test", role: "Customer", note: "A customer" },
+  { email: "maya@sandboxbank.test", role: "Customer", note: "A customer" },
   {
-    email: "sam@playgroundbank.test",
+    email: "sam@sandboxbank.test",
     role: "Support",
     note: "Sees bank users, read-only",
   },
   {
-    email: "alex@playgroundbank.test",
+    email: "alex@sandboxbank.test",
     role: "Admin",
     note: "Changes roles, locks accounts",
   },
   {
-    email: "lee@playgroundbank.test",
+    email: "lee@sandboxbank.test",
     role: "Locked",
     note: "Locked on purpose",
   },
 ];
 
-// Signs in to Playground Bank. After log-in it goes back to the page that
+// Signs in to Sandbox Bank. After log-in it goes back to the page that
 // asked (?next=), or to the profile.
 export function LoginPage() {
   // The router, the ?next= address, and the way to store the account.
@@ -77,8 +77,8 @@ export function LoginPage() {
         title="Log in"
         description={
           <p className="page-sub">
-            Sign in to your Playground Bank account, or use a demo one. Each
-            demo account has a different role.
+            Sign in to your Sandbox Bank account, or use a demo one. Each demo
+            account has a different role.
           </p>
         }
       />

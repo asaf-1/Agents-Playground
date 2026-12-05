@@ -54,7 +54,7 @@ export interface AppFlags {
   ordersRefreshLabel: string;
   authRequired: boolean;
   sessionExpired: boolean;
-  // Playground Bank money; the server reads the others itself.
+  // Sandbox Bank money; the server reads the others itself.
   bankNegativeTransfer?: boolean;
   bankDoubleSubmit?: boolean;
   bankStaleBalance?: boolean;

@@ -30,7 +30,7 @@ CAPTION_HEIGHT = 56
 FRAME_MS = 2300
 MAX_GIF_BYTES = 3_000_000
 
-# Playground Bank's colours: the caption bar is the brand violet.
+# Sandbox Bank's colours: the caption bar is the brand violet.
 BAR = (44, 22, 92)
 BAR_EDGE = (124, 58, 237)
 TEXT = (255, 255, 255)

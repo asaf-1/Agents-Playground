@@ -277,7 +277,7 @@ function Sidebar() {
       <Link className="brand" to="/" data-testid="nav-brand">
         <LogoMark className="brand-mark" />
         <span className="brand-name">
-          Playground Bank
+          Sandbox Bank
           <small>QA practice site</small>
         </span>
       </Link>

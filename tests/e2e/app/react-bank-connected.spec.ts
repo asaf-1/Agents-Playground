@@ -18,12 +18,12 @@ import {
 // A sidebar link, with its group opened first if it is shut.
 import { navLink } from "../../../framework/helpers/nav";
 
-// Playground Bank connected flows in the React app: two people (or a customer
+// Sandbox Bank connected flows in the React app: two people (or a customer
 // and staff), each in their own browser, and what one does appears on the
 // other's screens. The other side reloads instead of waiting for the 15-second
 // refresh, so the tests stay quick and deterministic.
 
-test.describe("Playground Bank connected flows (/app)", () => {
+test.describe("Sandbox Bank connected flows (/app)", () => {
   // Money from another customer shows a count on the bell, and the
   // notification opens the account history with that payment.
   test("money from another customer lights the bell, which leads to the history", async ({
@@ -280,12 +280,12 @@ test.describe("Playground Bank connected flows (/app)", () => {
     page,
   }) => {
     expected(
-      "'Welcome to Playground Bank' in notifications; the support demo note, no form; the first ticket Solved with 3 messages, read-only",
+      "'Welcome to Sandbox Bank' in notifications; the support demo note, no form; the first ticket Solved with 3 messages, read-only",
     );
     await signIn(page.request, DEMO.customer);
     await page.goto("/app/notifications");
     await expect(page.getByTestId("notifications-list")).toContainText(
-      "Welcome to Playground Bank",
+      "Welcome to Sandbox Bank",
     );
     await page.goto("/app/support");
     await expect(page.getByTestId("support-demo-note")).toBeVisible();

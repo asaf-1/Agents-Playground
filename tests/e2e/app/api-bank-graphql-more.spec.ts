@@ -111,7 +111,7 @@ async function allPages<T>(
   return { rows, pages, total };
 }
 
-test.describe("Playground Bank GraphQL: cards, orders, alerts, keys, pages", () => {
+test.describe("Sandbox Bank GraphQL: cards, orders, alerts, keys, pages", () => {
   // A card can be got, read, paid with, and its charges paged, all matching REST.
   test("cards: get one, read its details, pay with it, page its charges", async ({
     request,

@@ -41,7 +41,7 @@ interface GraphqlCounterparty {
   };
 }
 
-// Playground Bank's planted money bugs (REPORT: by design, never "fixed").
+// Sandbox Bank's planted money bugs (REPORT: by design, never "fixed").
 // Each test arms one flag for its own runKey, so the rest of the parallel suite
 // keeps the correct behavior. Without the flag, the same steps behave
 // correctly: api-bank-money.spec.ts and react-bank-money.spec.ts cover that.
@@ -64,7 +64,7 @@ async function transfersOut(page: Page, accountId: string) {
   return (await response.json()).total as number;
 }
 
-test.describe("Playground Bank planted money bugs", () => {
+test.describe("Sandbox Bank planted money bugs", () => {
   // With the bug armed, the transfer page accepts a minus sign and the money
   // moves backwards.
   test("bankNegativeTransfer: a negative amount pulls money the wrong way", async ({

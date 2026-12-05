@@ -36,7 +36,7 @@ This folder contains the shared Playwright support code for the QA demo and the 
   - `appTest.ts`
     - `baseTest.ts` and `resultBlock.ts` joined, for specs that use the page objects
 - `helpers/`
-  - code the specs share: `bank.ts` (Playground Bank sign-up, sign-in, money, GraphQL), `schedule.ts` (the test clock and scheduled bills), `flags.ts` (arming a planted bug for one runKey), `runner.ts` (signing in to the test runner and starting a run). `tests/` holds only test files
+  - code the specs share: `bank.ts` (Sandbox Bank sign-up, sign-in, money, GraphQL), `schedule.ts` (the test clock and scheduled bills), `flags.ts` (arming a planted bug for one runKey), `runner.ts` (signing in to the test runner and starting a run). `tests/` holds only test files
 - `data/`
   - reusable request payloads and other test data
 - `pom/`

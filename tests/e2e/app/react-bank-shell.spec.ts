@@ -8,14 +8,14 @@ import {
 // A sidebar link, with its group opened first if it is shut.
 import { navLink } from "../../../framework/helpers/nav";
 
-// Playground Bank, phase 1: the shared shell around every React page
+// Sandbox Bank, phase 1: the shared shell around every React page
 // (sidebar, home hub, account menu), the gear shop and the About page. The
 // "Practice site" strip that sat above the top bar, and its test, were
 // removed on 2026-11-20 at Asaf's word.
 // Safe in the fully parallel suite: nothing here changes shared data, and the
 // login test's session cookie lives only in its own browser context.
 
-test.describe("Playground Bank shell (/app)", () => {
+test.describe("Sandbox Bank shell (/app)", () => {
   // The home hub's Bank and Crypto cards are real links, and Orders opens the Orders page.
   test("the home hub links into the back office", async ({ page }) => {
     expected(
@@ -125,7 +125,7 @@ test.describe("Playground Bank shell (/app)", () => {
     );
     // Log in through the form.
     await page.goto("/app/login");
-    await page.getByTestId("login-email").fill("maya@playgroundbank.test");
+    await page.getByTestId("login-email").fill("maya@sandboxbank.test");
     await page.getByTestId("login-password").fill("demo1234");
     await page.getByTestId("login-submit").click();
 
@@ -149,7 +149,7 @@ test.describe("Playground Bank shell (/app)", () => {
   test("a locked account cannot log in", async ({ page }) => {
     expected("'This account is locked.'");
     await page.goto("/app/login");
-    await page.getByTestId("login-email").fill("lee@playgroundbank.test");
+    await page.getByTestId("login-email").fill("lee@sandboxbank.test");
     await page.getByTestId("login-password").fill("demo1234");
     await page.getByTestId("login-submit").click();
     await expect(page.getByTestId("login-error")).toHaveText(

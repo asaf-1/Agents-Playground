@@ -148,7 +148,7 @@ function readBody(request) {
 
 // Serves only the known UI files. An allowlist rather than path joining, so no
 // traversal is possible even in principle. The three fonts are the same files
-// the Playground Bank site bundles, copied in so the two look like one product
+// the Sandbox Bank site bundles, copied in so the two look like one product
 // without this app reaching any other origin for them.
 const STATIC_FILES = new Map([
   ["/", "index.html"],

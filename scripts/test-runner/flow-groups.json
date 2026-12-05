@@ -55,6 +55,7 @@
       "specs": [
         "tests/e2e/app/api-",
         "tests/e2e/app/bank-retry-safety.spec.ts",
+        "tests/e2e/app/bank-sandbox-name.spec.ts",
         "tests/e2e/contracts"
       ],
       "maxShards": 4,

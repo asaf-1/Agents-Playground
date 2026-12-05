@@ -726,7 +726,7 @@ function createRoutes(
         userId: target.id,
         kind: "account_changed",
         title: `Your role is now ${ROLE_NAMES[body.role]}`,
-        body: "An Admin changed what you can do in Playground Bank.",
+        body: "An Admin changed what you can do in Sandbox Bank.",
         link: "/profile",
       });
     }

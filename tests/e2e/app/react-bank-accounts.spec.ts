@@ -14,9 +14,9 @@ import {
   uniqueEmail,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank, phase 2a: sign-up, log-in, profile, settings and the staff
+// Sandbox Bank, phase 2a: sign-up, log-in, profile, settings and the staff
 // page, through the browser. Tests that change data use their own new account.
-test.describe("Playground Bank accounts (/app)", () => {
+test.describe("Sandbox Bank accounts (/app)", () => {
   // Signing up through the form makes the account and lands on its profile, signed in.
   test("signing up creates an account and signs you in", async ({ page }) => {
     expected(

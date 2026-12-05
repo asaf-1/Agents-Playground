@@ -35,7 +35,7 @@ const shop = require("./shop");
 const idem = require("./idempotency");
 const audit = require("./audit");
 
-// Playground Bank's GraphQL API, at POST /api/bank/graphql. It sits on the same
+// Sandbox Bank's GraphQL API, at POST /api/bank/graphql. It sits on the same
 // bank modules, session and rules as the REST API (bank/routes.js): the signed-in
 // user comes from the session cookie, demo accounts are read-only, and someone
 // else's data answers "not found". REST and GraphQL always agree because they

@@ -43,7 +43,7 @@ function answerJson(request, response, status, body) {
   response.end(JSON.stringify(body));
 }
 
-// Playground Bank's back end, mounted by server.js at /api/bank/*. start()
+// Sandbox Bank's back end, mounted by server.js at /api/bank/*. start()
 // connects the database, brings its tables up to date and adds the demo
 // accounts and their money; server.js only opens its port once that has
 // worked. getFlags(request, url) returns the planted-bug flags for the
@@ -80,13 +80,13 @@ function createBank({ getFlags, getRunKey } = {}) {
       // Say which database is in use.
       console.log(
         db.kind === "postgres"
-          ? "Playground Bank database: Postgres (DATABASE_URL)"
-          : "Playground Bank database: PGlite in memory (resets on restart)",
+          ? "Sandbox Bank database: Postgres (DATABASE_URL)"
+          : "Sandbox Bank database: PGlite in memory (resets on restart)",
       );
       // Say where the spans go, only when tracing is on.
       if (traced) {
         console.log(
-          `Playground Bank tracing: on, sending to ${process.env.OTEL_EXPORTER_OTLP_ENDPOINT}`,
+          `Sandbox Bank tracing: on, sending to ${process.env.OTEL_EXPORTER_OTLP_ENDPOINT}`,
         );
       }
     },

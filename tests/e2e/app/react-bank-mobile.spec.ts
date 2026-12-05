@@ -12,7 +12,7 @@ import { DEMO, signIn } from "../../../framework/helpers/bank";
 // A sidebar link, with its group opened first if it is shut.
 import { navLink } from "../../../framework/helpers/nav";
 
-// Playground Bank on a phone: the ☰ menu and tables shown as cards, at an
+// Sandbox Bank on a phone: the ☰ menu and tables shown as cards, at an
 // iPhone's 390 x 844. The rest of the suite runs at 1440 px, where none of
 // this shows.
 //
@@ -97,7 +97,7 @@ async function widePages(page: Page, routes: string[]): Promise<string[]> {
   return wide;
 }
 
-test.describe("Playground Bank on a phone (390 px)", () => {
+test.describe("Sandbox Bank on a phone (390 px)", () => {
   test.use({ viewport: PHONE });
 
   // The menu is shut at first; ☰ opens it with its groups; picking a page
@@ -287,7 +287,7 @@ test.describe("Playground Bank on a phone (390 px)", () => {
   });
 });
 
-test.describe("Playground Bank on a wide screen", () => {
+test.describe("Sandbox Bank on a wide screen", () => {
   // At the suite's 1440 px the menu is the side menu as before, the ☰ button
   // is hidden, and a table shows no column names in its cells.
   test("keeps the side menu and normal tables", async ({ page }) => {

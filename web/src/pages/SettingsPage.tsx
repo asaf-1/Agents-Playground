@@ -82,7 +82,7 @@ export function SettingsPage() {
         title="Settings"
         description={
           <p className="page-sub">
-            How Playground Bank shows money and dates, and what it emails you.
+            How Sandbox Bank shows money and dates, and what it emails you.
           </p>
         }
       />

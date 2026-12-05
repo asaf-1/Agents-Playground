@@ -1,4 +1,4 @@
-// Starts the site with Playground Bank's tracing on, sending spans to Jaeger on
+// Starts the site with Sandbox Bank's tracing on, sending spans to Jaeger on
 // this PC. `npm run trace:start` builds the React app, then runs this; start
 // Jaeger first with `npm run trace:up`. Started any other way (npm start, the
 // test suite, Render, CI), the site runs with tracing off.

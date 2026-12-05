@@ -1,4 +1,4 @@
-// Typed client for Playground Bank's /api/bank/* endpoints. The session lives in
+// Typed client for Sandbox Bank's /api/bank/* endpoints. The session lives in
 // an httpOnly cookie, so scripts never see the token; the browser sends it.
 
 // The shared call helper, and its error type.

@@ -1,4 +1,4 @@
-// Playground Bank in the customer's own currency and number format (Settings:
+// Sandbox Bank in the customer's own currency and number format (Settings:
 // currency, and "Language and date format"). Found by the bug hunt with Claude
 // on 2026-11-14, and not planted (both still happened with practice mode off):
 // with EUR and de-DE the transfer form wrote money as "17.771,30 €" but
@@ -33,7 +33,7 @@ async function germanCustomer(request: APIRequestContext): Promise<void> {
   fact("settings", "EUR, de-DE");
 }
 
-test.describe("Playground Bank in the customer's own format", () => {
+test.describe("Sandbox Bank in the customer's own format", () => {
   // The transfer form reads money the way the page writes it, and its hint is
   // written the same way.
   test("a German amount (250,00) goes through the transfer form", async ({

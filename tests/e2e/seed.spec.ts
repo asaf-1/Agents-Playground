@@ -2,7 +2,7 @@
 // Seed for the official Playwright agents (planner / generator / healer).
 // Its ONLY job: leave the app on a known, warm page so that when the MCP runs
 // this file (planner_setup_page / generator_setup_page) with pauseAtEnd, the
-// agent drives a deterministic live page: Playground Bank's home at /app.
+// agent drives a deterministic live page: Sandbox Bank's home at /app.
 // It captures NO credentials and needs NO storageState: determinism comes from
 // the bank's own seed data and from each test's own runKey and customer.
 // Keep this side-effect-only: NO business assertions (they belong in tests).

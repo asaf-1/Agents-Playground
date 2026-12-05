@@ -4,17 +4,17 @@ import { expect, type APIRequestContext } from "@playwright/test";
 // Adds a line to the running test's [RESULT] block.
 import { fact } from "../fixtures/resultBlock";
 
-// Shared helpers for the Playground Bank specs. Every test that changes data
+// Shared helpers for the Sandbox Bank specs. Every test that changes data
 // signs up its own customer with a unique email, so tests never share state
 // and the demo accounts are never changed.
 
 // The demo people the server seeds. They are read-only: tests sign in as them
 // but never change their data.
 export const DEMO = {
-  customer: "maya@playgroundbank.test",
-  support: "sam@playgroundbank.test",
-  admin: "alex@playgroundbank.test",
-  locked: "lee@playgroundbank.test",
+  customer: "maya@sandboxbank.test",
+  support: "sam@sandboxbank.test",
+  admin: "alex@sandboxbank.test",
+  locked: "lee@sandboxbank.test",
 };
 // The demo password, and the one every new test customer gets.
 export const DEMO_PASSWORD = "demo1234";

@@ -33,7 +33,7 @@ This vault is the shared **second brain** for every agent and human on this proj
 - [[03 Agent and Obsidian Workflow]] — how agents and the vault work together
 - [[04 Daily Regression Automation]] — scheduled regression _(CI/merge policy superseded by [[09 Infrastructure and CI Map]])_
 - [[05 Enterprise Infrastructure Rules]] — infra rules _(merge-gate policy superseded by [[09 Infrastructure and CI Map]])_
-- [[06 Agents Playground Guide]] — the operator narrative guide
+- [[06 Agents-Sandbox Guide]] — the operator narrative guide
 
 ---
 

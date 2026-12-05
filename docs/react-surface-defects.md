@@ -84,7 +84,7 @@ written reference; `bank/practice.js` is the one the code reads.
   purpose. The original demo site that held these until 2026-11-20 is gone.
 - Isolation: each test navigates `/app/...?runKey=<unique>` and arms flags for
   that `runKey` only, so armed drift never leaks across the parallel suite.
-- The twenty `bank*` flags are Playground Bank's bugs (phases 2b, 2c, 2d, 3a, 3b
+- The twenty `bank*` flags are Sandbox Bank's bugs (phases 2b, 2c, 2d, 3a, 3b
   and 3c).
   A bug that lives in shared bank code fires through REST **and** GraphQL, so
   practice mode (phase 4) turns the whole site buggy at once rather than one

@@ -117,7 +117,7 @@ export function NotificationText({
   );
 }
 
-// The bell on the top bar, for signed-in Playground Bank accounts.
+// The bell on the top bar, for signed-in Sandbox Bank accounts.
 export function NotificationBell() {
   // The runKey, the router, the cache, who is signed in, and their
   // notifications.

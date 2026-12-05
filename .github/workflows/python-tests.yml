@@ -1,6 +1,6 @@
 name: Python Tests
 
-# The Python suite: pytest with Playwright for Python, against Playground Bank
+# The Python suite: pytest with Playwright for Python, against Sandbox Bank
 # started on the runner (tests/python, its helpers in framework/python). UI
 # tests, API tests, and one test that uses both in a single flow.
 #

@@ -141,7 +141,7 @@ export function BankPage() {
           <p className="account-title">No accounts yet</p>
           <p className="muted">
             {user?.isDemo
-              ? "Staff demo accounts don't hold money. Log in as maya@playgroundbank.test to browse a customer's accounts."
+              ? "Staff demo accounts don't hold money. Log in as maya@sandboxbank.test to browse a customer's accounts."
               : "Open an account to start."}
           </p>
         </div>

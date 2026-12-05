@@ -18,7 +18,7 @@ import {
   signUpCustomer,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank's API (/api/bank/*): status codes, role rules and the
+// Sandbox Bank's API (/api/bank/*): status codes, role rules and the
 // OpenAPI contract. Each identity gets its own request context, so cookies
 // never mix.
 
@@ -41,7 +41,7 @@ function expectSchema(schemaName: string, body: unknown) {
   expect(validate(body), JSON.stringify(validate.errors, null, 2)).toBe(true);
 }
 
-test.describe("Playground Bank API (/api/bank)", () => {
+test.describe("Sandbox Bank API (/api/bank)", () => {
   // The status endpoint names the database the bank is running on.
   test("status says which database runs", async ({ request }) => {
     expected("200, database pglite or postgres");

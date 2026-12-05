@@ -1,4 +1,4 @@
-// Playground Bank's database. With DATABASE_URL set (Neon, on Render) it talks
+// Sandbox Bank's database. With DATABASE_URL set (Neon, on Render) it talks
 // to Postgres through `pg`. Without it, it starts PGlite: a real Postgres engine
 // that runs inside Node, in memory. The SQL is the same either way, so local
 // runs, the tests and CI need no database server and no secret.

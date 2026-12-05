@@ -14,7 +14,7 @@ The repository wears four hats at once, and a fifth fact frames all of them.
 
 | Hat                               | What it is                                                                                                            | Key paths                                                                   | Vault coupling                                            |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------- |
-| **Zero-dep app**                  | A custom Node HTTP server (no framework) on `:4173` with JSON APIs, serving Playground Bank's built pages at `/app`   | `server.js`, `bank/`, `web/` (built to `public/app`)                        | NONE                                                      |
+| **Zero-dep app**                  | A custom Node HTTP server (no framework) on `:4173` with JSON APIs, serving Sandbox Bank's built pages at `/app`      | `server.js`, `bank/`, `web/` (built to `public/app`)                        | NONE                                                      |
 | **Self-healing framework engine** | Deterministic incident classification, recovery routing, validation, and patch proposal — all output to `.artifacts/` | `framework/agents/**`, `framework/pom/`, `framework/reporting/`             | NONE (engine writers target `.artifacts/`)                |
 | **Playwright tests**              | Sanity / functional / non-functional / contract / generated / scenario specs against the running app                  | `tests/e2e/**`, `framework/fixtures/baseTest.ts`                            | NONE, except **one** HARD test (see below)                |
 | **CI + Docker**                   | PR validation, post-merge canary, daily regression, runner publish, plus `Dockerfile*` and compose                    | `.github/workflows/*`, `Dockerfile`, `Dockerfile.e2e`, `docker-compose.yml` | NONE (canary), SOFT (one upload in `main-validation.yml`) |
@@ -123,7 +123,7 @@ Rule of thumb: **engine evidence is `.artifacts/` and is always safe; vault `Rep
 
 ## Intentional Demo Defects (Protected — Do Not Fix)
 
-These are **deliberate teaching defects**. They are what the diagnose -> report path exists to demonstrate, and per [[06 Agents Playground Guide]] and the project review rules they must **not** be "fixed" unless the user explicitly changes scope.
+These are **deliberate teaching defects**. They are what the diagnose -> report path exists to demonstrate, and per [[06 Agents-Sandbox Guide]] and the project review rules they must **not** be "fixed" unless the user explicitly changes scope.
 
 - **RBAC over-permission** — `server.js:587-616`: with `rbacBug='editor-delete'` armed, an Editor is wrongly allowed to `DELETE /api/users/:id` (the gate is bypassed at line 592-593), so the server returns `200` where it should return `403`.
 - **Broken product render state** — `server.js` (`GET /api/products/:id`): with the test flag `productRenderBroken` armed for a run key, the product has `price: "NaN"` and `layout.overlap: true`, and `/app/products/:id` draws the price over the buy area. This is the by-design defect the `PageValidationAgent` contract catches.
@@ -142,7 +142,7 @@ If a review flags any of these, the correct response is to **document and protec
 | CI workflows, canary contract, Jenkins scope      | [[09 Infrastructure and CI Map]]   |
 | Vault coupling: HARD / SOFT / NONE detail         | [[08 Vault Dependency Map]]        |
 | Agent ↔ Obsidian operating model                  | [[03 Agent and Obsidian Workflow]] |
-| Operator walkthrough of the demo                  | [[06 Agents Playground Guide]]     |
+| Operator walkthrough of the demo                  | [[06 Agents-Sandbox Guide]]        |
 | Vault entry point                                 | [[00 Home]]                        |
 
 > CI is **GitHub-first**; Jenkins is out of scope for the current pre-merge and canary phase. Current workflow policy is synchronized across [[02 Test Map]], [[04 Daily Regression Automation]], [[05 Enterprise Infrastructure Rules]], and [[09 Infrastructure and CI Map]]. Active task context: [[009 GitHub Pre-Merge Review and Canary]].
