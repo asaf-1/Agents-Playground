@@ -7,7 +7,7 @@
 ## Stack
 
 - Runtime: Node.js 20+ (`engines: >=20`); the app **Docker image runs `node:26`** and the GitHub host runners run on **Node 26** since 2026-11-06, PR validation included (kept by hand) — see [[09 Infrastructure and CI Map]]
-- App style: **one frontend on one Node server** — Playground Bank, a **Vite 8 + React 19 + TypeScript SPA at `/app`** (React Router 7, TanStack Query 5, React Hook Form 7 + Zod 4, Radix UI), built to `public/app`; `/` redirects there. The legacy static surface (vanilla HTML/JS in `public/`) was removed on 2026-11-20 and everything it showed moved into the bank
+- App style: **one frontend on one Node server** — Sandbox Bank, a **Vite 8 + React 19 + TypeScript SPA at `/app`** (React Router 7, TanStack Query 5, React Hook Form 7 + Zod 4, Radix UI), built to `public/app`; `/` redirects there. The legacy static surface (vanilla HTML/JS in `public/`) was removed on 2026-11-20 and everything it showed moved into the bank
 - API docs: **OpenAPI 3.1** (`bank/openapi.json`) served at `/api/openapi.json`, Swagger UI at `/api/docs`
 - Testing: Playwright E2E (self-healing, diagnosis, validation, real-agent, cookie auth + RBAC) + **axe** accessibility + **ajv** OpenAPI contract checks; **Vitest + Testing Library + MSW** component/unit tests under `web/src/`
 
@@ -103,7 +103,7 @@ Pipeline: planner -> generator -> run -> diagnostician -> (heal | report). Drift
 
 ## Current Product Flows
 
-All on Playground Bank's pages since 2026-11-20:
+All on Sandbox Bank's pages since 2026-11-20:
 
 - Load orders on `/app/orders` with stable, slow, and flaky modes; recover through Retry or the page's own retry
 - Heal the planted HEAL fault `ordersRefreshLabel` (Refresh renamed Reload)

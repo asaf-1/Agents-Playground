@@ -3,7 +3,7 @@
 // Strict mode for the whole file.
 "use strict";
 
-// Runs one k6 load-test stage against Playground Bank on this PC, and only on
+// Runs one k6 load-test stage against Sandbox Bank on this PC, and only on
 // this PC (Part 7 of the Codex review plan):
 //
 //   npm run k6:baseline | k6:load | k6:stress | k6:spike | k6:soak | k6:breakpoint
@@ -55,7 +55,7 @@ const BREAKPOINT = "breakpoint";
 const DEFAULT_ADDRESS = "http://127.0.0.1:4174";
 
 // The public demo Admin log-in (README), to read the Books check.
-const ADMIN = { email: "alex@playgroundbank.test", password: "demo1234" };
+const ADMIN = { email: "alex@sandboxbank.test", password: "demo1234" };
 
 // The pass/fail limits for each stage's response times, in milliseconds, set
 // from three runs of each stage on this PC on 2026-11-19 (never guessed): the

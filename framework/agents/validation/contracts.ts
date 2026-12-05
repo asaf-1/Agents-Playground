@@ -127,7 +127,7 @@ export const productPageContract: PageContract = {
 export const accountPageContract: PageContract = {
   name: "account-page",
   requiredTestIds: ["account-page", "account-bank", "account-backoffice"],
-  requiredHeadings: ["Playground Bank account", "Back-office session"],
+  requiredHeadings: ["Sandbox Bank account", "Back-office session"],
   requiredTextTokens: ["Back-office session"],
   forbiddenTextTokens: ["undefined", "NaN"],
 };

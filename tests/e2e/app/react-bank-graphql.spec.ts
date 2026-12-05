@@ -13,7 +13,7 @@ import { navLink } from "../../../framework/helpers/nav";
 // The GraphQL explorer at /app/graphql (phase 2d): write a query, run it, read
 // the answer, and browse the schema the server reports.
 
-test.describe("Playground Bank GraphQL explorer", () => {
+test.describe("Sandbox Bank GraphQL explorer", () => {
   // The explorer opens with an accounts query, and running it shows the
   // customer's account with no errors.
   test("runs the first example and shows the answer", async ({ page }) => {

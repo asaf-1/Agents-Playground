@@ -21,7 +21,7 @@ import {
   signUpCustomer,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank bill pay and loans (phase 2b-2): status codes, the money
+// Sandbox Bank bill pay and loans (phase 2b-2): status codes, the money
 // rules and the OpenAPI contract. Every test signs up its own customers; staff
 // actions use the demo Support and Admin in their own request contexts.
 
@@ -45,7 +45,7 @@ function expectSchema(schemaName: string, body: unknown) {
 }
 
 // Payees and bill payments.
-test.describe("Playground Bank bill pay API", () => {
+test.describe("Sandbox Bank bill pay API", () => {
   // A payee can be saved, listed and deleted, and bad payees are refused.
   test("save, list and delete payees", async ({ request }) => {
     expected(
@@ -292,7 +292,7 @@ test.describe("Playground Bank bill pay API", () => {
 });
 
 // Loan quotes, loan requests, and the staff who decide them.
-test.describe("Playground Bank loans API", () => {
+test.describe("Sandbox Bank loans API", () => {
   // A quote's monthly payments add up to the amount plus the interest, and
   // longer loans cost more per year.
   test("a quote's payments pay the loan off exactly", async ({ request }) => {

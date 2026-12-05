@@ -14,15 +14,13 @@ test.describe("React SPA shell (/app)", () => {
     page,
   }) => {
     expected(
-      "app-root visible with its heading; About link goes to /app/about",
+      "app-root visible with its heading 'Agents-Sandbox'; About link goes to /app/about",
     );
     await page.goto("/app");
 
     // The app and its heading are there.
     await expect(page.getByTestId("app-root")).toBeVisible();
-    await expect(page.getByTestId("app-heading")).toHaveText(
-      "Agents Playground",
-    );
+    await expect(page.getByTestId("app-heading")).toHaveText("Agents-Sandbox");
 
     // Click About: the URL and the page change without a reload.
     await page.getByTestId("nav-about").click();
@@ -34,13 +32,13 @@ test.describe("React SPA shell (/app)", () => {
   test("serves the SPA index on a deep client route (server fallback)", async ({
     page,
   }) => {
-    expected("app-about visible, heading 'About Playground Bank'");
+    expected("app-about visible, heading 'About Sandbox Bank'");
     await page.goto("/app/about");
 
     await expect(page.getByTestId("app-about")).toBeVisible();
     // Renamed from "About this surface" at Asaf's word (2026-11-16).
     await expect(page.getByTestId("app-heading")).toHaveText(
-      "About Playground Bank",
+      "About Sandbox Bank",
     );
   });
 });

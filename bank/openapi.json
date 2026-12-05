@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Agents Playground API",
+    "title": "Agents-Sandbox API",
     "version": "1.0.0",
-    "description": "Local-first demo API for the AI-native QA playground. Served by server.js; documented here for Swagger UI and schema contract tests."
+    "description": "Local-first demo API for the AI-native QA sandbox. Served by server.js; documented here for Swagger UI and schema contract tests."
   },
   "servers": [
     {
@@ -325,7 +325,7 @@
     },
     "/api/bank/status": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getBankStatus",
         "summary": "Which database the bank runs on",
         "responses": {
@@ -344,7 +344,7 @@
     },
     "/api/bank/health/live": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getBankLive",
         "summary": "The bank is running",
         "description": "No sign-in. Answered at once, even while the bank is starting, and never touches the database, so a slow database never makes a host restart the bank. Render and the cluster's liveness and start-up probes ask it.",
@@ -364,7 +364,7 @@
     },
     "/api/bank/health/ready": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getBankReady",
         "summary": "The bank can serve money",
         "description": "No sign-in. Its database answers a small question and every migration has run. The cluster's readiness probe and both canaries ask it.",
@@ -397,7 +397,7 @@
     },
     "/api/bank/register": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "registerBankAccount",
         "summary": "Create a customer account and sign in",
         "requestBody": {
@@ -476,7 +476,7 @@
     },
     "/api/bank/login": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "bankLogin",
         "summary": "Sign in",
         "requestBody": {
@@ -565,7 +565,7 @@
     },
     "/api/bank/logout": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "bankLogout",
         "summary": "Sign out",
         "responses": {
@@ -600,7 +600,7 @@
     },
     "/api/bank/sessions": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listBankSessions",
         "summary": "The signed-in customer's live sessions, the current one marked",
         "security": [
@@ -637,7 +637,7 @@
     },
     "/api/bank/sessions/end-others": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "endOtherBankSessions",
         "summary": "Log out everywhere else: end every session except this one",
         "security": [
@@ -695,7 +695,7 @@
     },
     "/api/bank/sessions/{id}": {
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "endBankSession",
         "summary": "End one of the customer's own sessions; ending the current one also clears the cookie",
         "security": [
@@ -753,7 +753,7 @@
     },
     "/api/bank/me": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getBankAccount",
         "summary": "The signed-in account, with profile and settings",
         "security": [
@@ -790,7 +790,7 @@
     },
     "/api/bank/me/profile": {
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "updateBankProfile",
         "summary": "Change your name or contact details",
         "security": [
@@ -867,7 +867,7 @@
     },
     "/api/bank/me/settings": {
       "put": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "updateBankSettings",
         "summary": "Replace your settings",
         "security": [
@@ -944,7 +944,7 @@
     },
     "/api/bank/admin/users": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listBankUsers",
         "summary": "Every account (Support and Admin)",
         "security": [
@@ -991,7 +991,7 @@
     },
     "/api/bank/admin/users/{id}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getBankUser",
         "summary": "One user's profile and accounts (Support and Admin)",
         "security": [
@@ -1057,7 +1057,7 @@
         }
       },
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "updateBankUser",
         "summary": "Change a user's role or lock them (Admin)",
         "security": [
@@ -1165,7 +1165,7 @@
     },
     "/api/bank/wallet": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getWallet",
         "summary": "Your address for every coin, and what you have sent and swapped",
         "security": [
@@ -1213,7 +1213,7 @@
     },
     "/api/bank/wallet/send/preview": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "previewSend",
         "summary": "What a send would cost, before committing to it",
         "security": [
@@ -1304,7 +1304,7 @@
     },
     "/api/bank/wallet/send": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "sendCoin",
         "summary": "Send coin to another customer's address",
         "description": "The address carries a checksum, so a mistyped one is refused before anything moves. The sender pays the amount plus a network fee, charged in the coin itself; the recipient receives the amount.",
@@ -1444,7 +1444,7 @@
     },
     "/api/bank/wallet/swap/preview": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "previewSwap",
         "summary": "What a swap would give, before committing to it",
         "security": [
@@ -1539,7 +1539,7 @@
     },
     "/api/bank/wallet/swap": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "swapCoin",
         "summary": "Swap one coin straight into another",
         "description": "Priced through both of the caller's own prices. No bank account is involved: this is coin for coin.",
@@ -1665,7 +1665,7 @@
     },
     "/api/bank/trades/quote": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "quoteTrade",
         "summary": "Price a buy or a sell; the price holds for 15 seconds",
         "description": "A quote belongs to one customer, is good once, and is priced on their own live market. The fee falls the more they have traded.",
@@ -1774,7 +1774,7 @@
     },
     "/api/bank/trades": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listTrades",
         "summary": "Your filled trades, newest first",
         "security": [
@@ -1820,7 +1820,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "makeTrade",
         "summary": "Act on a quote: money and coin both move",
         "description": "Money leaves (or enters) the named bank account and the holding changes, both inside one database transaction, and the move is written into that account's ordinary history.",
@@ -1951,7 +1951,7 @@
     },
     "/api/bank/portfolio": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getPortfolio",
         "summary": "What you hold, what it is worth now, and your profit or loss",
         "security": [
@@ -1999,7 +1999,7 @@
     },
     "/api/bank/market": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getMarket",
         "summary": "Your own market: every coin and your price for it",
         "description": "Prices are simulated and personal: they are computed for the caller, move on their own, and are never stored. Two callers see different prices for the same coin at the same instant. Open to visitors who are not signed in.",
@@ -2039,7 +2039,7 @@
     },
     "/api/bank/market/{symbol}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getCoin",
         "summary": "One coin on your own price line, with a chart",
         "parameters": [
@@ -2118,7 +2118,7 @@
     },
     "/api/bank/accounts": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listMoneyAccounts",
         "summary": "Your accounts and the total balance",
         "security": [
@@ -2164,7 +2164,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "openMoneyAccount",
         "summary": "Open a checking or savings account",
         "security": [
@@ -2262,7 +2262,7 @@
     },
     "/api/bank/accounts/{id}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getMoneyAccount",
         "summary": "One of your accounts",
         "security": [
@@ -2329,7 +2329,7 @@
     },
     "/api/bank/accounts/{id}/deposits": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "addFunds",
         "summary": "Add practice money, up to $1,000,000 at a time",
         "security": [
@@ -2466,7 +2466,7 @@
     },
     "/api/bank/accounts/{id}/transactions": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listTransactions",
         "summary": "An account's history, newest first, 20 to a page",
         "security": [
@@ -2611,7 +2611,7 @@
     },
     "/api/bank/accounts/{id}/statement.csv": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "downloadStatement",
         "summary": "A CSV statement, oldest first, with a total row",
         "description": "Columns: Date (UTC), Description, Memo, Type, Amount, Balance. Without dates it covers the last 30 days. Text that starts with = + - or @ is prefixed with an apostrophe, so a spreadsheet won't run it as a formula.",
@@ -2709,7 +2709,7 @@
     },
     "/api/bank/activity": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "recentActivity",
         "summary": "The latest 8 transactions across your accounts",
         "security": [
@@ -2757,7 +2757,7 @@
     },
     "/api/bank/transfers": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "makeTransfer",
         "summary": "Send money to another account by its number",
         "security": [
@@ -2895,7 +2895,7 @@
     },
     "/api/bank/payees": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listPayees",
         "summary": "Your saved payees",
         "security": [
@@ -2941,7 +2941,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "addPayee",
         "summary": "Save a payee (up to 20)",
         "security": [
@@ -3039,7 +3039,7 @@
     },
     "/api/bank/payees/{id}": {
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "deletePayee",
         "summary": "Delete one of your payees",
         "description": "Past payments to the payee stay in the history. Send an empty JSON body.",
@@ -3127,7 +3127,7 @@
     },
     "/api/bank/bill-payments": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listBillPayments",
         "summary": "Your latest 20 bill payments",
         "security": [
@@ -3173,7 +3173,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "payBill",
         "summary": "Pay a bill to one of your payees",
         "security": [
@@ -3311,7 +3311,7 @@
     },
     "/api/bank/clock": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getBankClock",
         "summary": "The customer's own today: the real date plus the days they moved it",
         "security": [
@@ -3348,7 +3348,7 @@
     },
     "/api/bank/clock/advance": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "advanceBankClock",
         "summary": "Move the customer's clock forward by whole days; due scheduled payments run",
         "security": [
@@ -3415,7 +3415,7 @@
     },
     "/api/bank/clock/reset": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "resetBankClock",
         "summary": "Put the customer's clock back to the real date",
         "security": [
@@ -3473,7 +3473,7 @@
     },
     "/api/bank/practice/progress": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getPracticeProgress",
         "summary": "The planted faults this customer has marked found on the Practice page",
         "description": "The ticks are the customer's own word: the site cannot tell that someone found a bug. Only accounts people sign up for save them; a shared demo account always reads none, with `saved` false.",
@@ -3509,7 +3509,7 @@
         }
       },
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "clearPracticeProgress",
         "summary": "Clear every mark, for Start over",
         "security": [
@@ -3567,7 +3567,7 @@
         }
       ],
       "put": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "markPracticeFound",
         "summary": "Mark one planted fault found; marking it again keeps the first time",
         "security": [
@@ -3622,7 +3622,7 @@
         }
       },
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "unmarkPracticeFound",
         "summary": "Take the mark off one planted fault; taking it off twice is harmless",
         "security": [
@@ -3679,7 +3679,7 @@
     },
     "/api/bank/scheduled-payments": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listScheduledPayments",
         "summary": "The customer's scheduled payments, active ones first",
         "security": [
@@ -3714,7 +3714,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "createScheduledPayment",
         "summary": "Schedule a bill for a date, once or on a weekly or monthly repeat",
         "security": [
@@ -3791,7 +3791,7 @@
     },
     "/api/bank/scheduled-payments/{id}": {
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "cancelScheduledPayment",
         "summary": "Cancel an active scheduled payment",
         "security": [
@@ -3859,7 +3859,7 @@
     },
     "/api/bank/cards": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listCards",
         "summary": "The customer's cards, one per account, with today's spending",
         "security": [
@@ -3894,7 +3894,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "createCard",
         "summary": "Issue a card for one of the customer's accounts",
         "security": [
@@ -3981,7 +3981,7 @@
     },
     "/api/bank/cards/{id}": {
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "updateCard",
         "summary": "Freeze or unfreeze the card, or change its daily limit",
         "security": [
@@ -4069,7 +4069,7 @@
     },
     "/api/bank/cards/{id}/details": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "cardDetails",
         "summary": "The full number, expiry and CVV, shown on request",
         "security": [
@@ -4127,7 +4127,7 @@
     },
     "/api/bank/cards/{id}/charges": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listCardCharges",
         "summary": "The card's purchases, approved and declined, newest first",
         "security": [
@@ -4183,7 +4183,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "chargeCard",
         "summary": "Pay a simulated merchant with the card; approved or declined with a reason",
         "security": [
@@ -4301,7 +4301,7 @@
     },
     "/api/bank/admin/cards/{id}": {
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "adminUpdateCard",
         "summary": "Admin only: freeze or unfreeze any customer's card; the customer is notified",
         "security": [
@@ -4389,7 +4389,7 @@
     },
     "/api/bank/orders": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listOrders",
         "summary": "The customer's limit orders, open ones first; checks them against the current price first",
         "security": [
@@ -4435,7 +4435,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "createOrder",
         "summary": "Place a limit order: buy at or below a price, or sell at or above it",
         "security": [
@@ -4522,7 +4522,7 @@
     },
     "/api/bank/orders/{id}": {
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "cancelOrder",
         "summary": "Cancel an open order",
         "security": [
@@ -4590,7 +4590,7 @@
     },
     "/api/bank/alerts": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listPriceAlerts",
         "summary": "The customer's price alerts, armed ones first",
         "security": [
@@ -4636,7 +4636,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "createPriceAlert",
         "summary": "Be told once when a coin goes above or below a price",
         "security": [
@@ -4713,7 +4713,7 @@
     },
     "/api/bank/alerts/{id}": {
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "cancelPriceAlert",
         "summary": "Cancel an armed alert",
         "security": [
@@ -4781,7 +4781,7 @@
     },
     "/api/bank/keys": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listApiKeys",
         "summary": "The customer's API keys, active ones first; never the tokens",
         "security": [
@@ -4823,7 +4823,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "createApiKey",
         "summary": "Make a key with a name and a scope; the token is in this answer and nowhere else",
         "security": [
@@ -4897,7 +4897,7 @@
     },
     "/api/bank/keys/{id}": {
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "revokeApiKey",
         "summary": "Revoke a key; requests made with it answer 401 from then on",
         "security": [
@@ -4962,7 +4962,7 @@
     },
     "/api/bank/loans/quote": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "loanQuote",
         "summary": "What a loan would cost, month by month",
         "security": [
@@ -5039,7 +5039,7 @@
     },
     "/api/bank/loans": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listLoans",
         "summary": "Your loans, newest first",
         "security": [
@@ -5085,7 +5085,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "requestLoan",
         "summary": "Ask for a loan ($1,000 to $1,000,000)",
         "security": [
@@ -5223,7 +5223,7 @@
     },
     "/api/bank/loans/{id}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getLoan",
         "summary": "One loan and its schedule (yours, or any for staff)",
         "security": [
@@ -5290,7 +5290,7 @@
     },
     "/api/bank/admin/loans": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listStaffLoans",
         "summary": "Every loan, waiting ones first (Support and Admin)",
         "security": [
@@ -5358,7 +5358,7 @@
     },
     "/api/bank/admin/loans/{id}": {
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "decideLoan",
         "summary": "Approve or reject a loan (Admin)",
         "description": "Approving pays the amount into the loan's account in the same step. Nobody decides their own loan.",
@@ -5467,7 +5467,7 @@
     },
     "/api/bank/notifications": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listNotifications",
         "summary": "Your latest 30 notifications and the unread count",
         "security": [
@@ -5515,7 +5515,7 @@
     },
     "/api/bank/notifications/{id}/read": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "markNotificationRead",
         "summary": "Mark one of your notifications read",
         "security": [
@@ -5603,7 +5603,7 @@
     },
     "/api/bank/notifications/read-all": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "markAllNotificationsRead",
         "summary": "Mark all your notifications read",
         "security": [
@@ -5680,7 +5680,7 @@
     },
     "/api/bank/requests": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listMoneyRequests",
         "summary": "Requests asked of you and requests you made",
         "security": [
@@ -5726,7 +5726,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "askForMoney",
         "summary": "Ask another customer for money",
         "security": [
@@ -5835,7 +5835,7 @@
     },
     "/api/bank/requests/{id}/pay": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "payMoneyRequest",
         "summary": "Pay a request asked of you (a real transfer)",
         "security": [
@@ -5971,7 +5971,7 @@
     },
     "/api/bank/requests/{id}/decline": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "declineMoneyRequest",
         "summary": "Decline a request asked of you",
         "security": [
@@ -6079,7 +6079,7 @@
     },
     "/api/bank/requests/{id}/cancel": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "cancelMoneyRequest",
         "summary": "Cancel a request you made, while it waits",
         "security": [
@@ -6187,7 +6187,7 @@
     },
     "/api/bank/graphql": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "bankGraphql",
         "summary": "The GraphQL API over the same accounts, money and rules",
         "description": "One address for the whole bank. A GraphQL answer is always HTTP 200: what went wrong is in `errors`, so read the body, not the status. The signed-in session comes from the same cookie as the REST API, demo accounts are read-only, and someone else's data answers as not found. Introspection is on, so the schema explorer at /app/graphql reads the schema from here. A query nested deeper than 8 levels is refused (QUERY_TOO_DEEP).",
@@ -6246,7 +6246,7 @@
     },
     "/api/bank/support": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listMyTickets",
         "summary": "Your support tickets",
         "security": [
@@ -6292,7 +6292,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "openTicket",
         "summary": "Write to support, optionally about one of your transactions",
         "security": [
@@ -6380,7 +6380,7 @@
     },
     "/api/bank/support/{id}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getTicket",
         "summary": "A ticket and its messages (yours, or any for staff)",
         "security": [
@@ -6445,7 +6445,7 @@
         }
       },
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "solveTicket",
         "summary": "Mark a ticket solved (Support and Admin)",
         "security": [
@@ -6562,7 +6562,7 @@
     },
     "/api/bank/support/{id}/messages": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "replyToTicket",
         "summary": "Reply in a ticket (its customer, or staff)",
         "security": [
@@ -6670,7 +6670,7 @@
     },
     "/api/bank/admin/support": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listSupportInbox",
         "summary": "Every ticket, open ones first (Support and Admin)",
         "security": [
@@ -6738,7 +6738,7 @@
     },
     "/api/bank/shop/products": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listShopProducts",
         "summary": "Every product in the gear shop, with its stock now, and the signed-in customer's loyalty tier",
         "responses": {
@@ -6757,7 +6757,7 @@
     },
     "/api/bank/shop/products/{id}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getShopProduct",
         "summary": "One product, with what the signed-in customer would pay and how many are in their cart",
         "parameters": [
@@ -6796,7 +6796,7 @@
     },
     "/api/bank/shop/cart": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getCart",
         "summary": "The cart, priced at the customer's loyalty tier",
         "security": [
@@ -6831,7 +6831,7 @@
         }
       },
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "addToCart",
         "summary": "Put a product in the cart, on top of any already there",
         "security": [
@@ -6929,7 +6929,7 @@
     },
     "/api/bank/shop/cart/{productId}": {
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "setCartQuantity",
         "summary": "Set how many of a product are in the cart; 0 takes it out",
         "security": [
@@ -7033,7 +7033,7 @@
         }
       },
       "delete": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "removeFromCart",
         "summary": "Take a product out of the cart",
         "security": [
@@ -7100,7 +7100,7 @@
     },
     "/api/bank/shop/checkout": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "checkout",
         "summary": "Pay for the cart from one of the customer's accounts, in one transaction: the money, the stock, the order, its history row and the receipt",
         "security": [
@@ -7228,7 +7228,7 @@
     },
     "/api/bank/shop/orders": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listMyShopOrders",
         "summary": "The customer's shop orders, newest first",
         "security": [
@@ -7265,7 +7265,7 @@
     },
     "/api/bank/shop/orders/{id}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getMyShopOrder",
         "summary": "One of the customer's orders, with its lines and every step",
         "security": [
@@ -7323,7 +7323,7 @@
     },
     "/api/bank/admin/shop/orders": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listStaffShopOrders",
         "summary": "Staff (Support or Admin): every customer's shop orders, newest first",
         "security": [
@@ -7388,7 +7388,7 @@
     },
     "/api/bank/admin/shop/orders/{id}": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "getStaffShopOrder",
         "summary": "Staff: one order in full",
         "security": [
@@ -7451,7 +7451,7 @@
         }
       },
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "moveShopOrder",
         "summary": "Admin: move an order to its next step (placed, packed, shipped, delivered); the customer is told",
         "security": [
@@ -7555,7 +7555,7 @@
     },
     "/api/bank/admin/shop/orders/{id}/refund": {
       "post": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "refundShopOrder",
         "summary": "Admin: refund an order before delivery; the total goes back with a history row and the stock goes back",
         "security": [
@@ -7659,7 +7659,7 @@
     },
     "/api/bank/admin/shop/products/{id}": {
       "patch": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "restockProduct",
         "summary": "Admin: set how many of a product are in stock",
         "security": [
@@ -7743,7 +7743,7 @@
     },
     "/api/bank/admin/audit": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "listAuditLog",
         "summary": "Admin: the audit log, newest first, a page after a cursor. Every staff action and every money action, through REST or GraphQL; append-only.",
         "security": [
@@ -7845,7 +7845,7 @@
     },
     "/api/bank/admin/audit.csv": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "downloadAuditLog",
         "summary": "Admin: the audit log as a CSV download, with the same filters",
         "security": [
@@ -7916,7 +7916,7 @@
     },
     "/api/bank/admin/books": {
       "get": {
-        "tags": ["Playground Bank"],
+        "tags": ["Sandbox Bank"],
         "operationId": "checkBooks",
         "summary": "Admin: every account's balance against the sum of its history rows",
         "security": [
@@ -7965,7 +7965,7 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "pb_session",
-        "description": "Playground Bank session. Set (httpOnly) by /api/bank/login and /api/bank/register."
+        "description": "Sandbox Bank session. Set (httpOnly) by /api/bank/login and /api/bank/register."
       },
       "bankApiKey": {
         "type": "http",

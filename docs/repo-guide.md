@@ -26,11 +26,11 @@ Pipeline: `senior leader → pod plan → planner/generator or diagnostician →
 
 ## What Is In The Repo
 
-- A zero-framework Node server (`server.js`) that serves Playground Bank and every API; `/` redirects to `/app`. The original demo site's pages (`/login`, `/dashboard`, `/user-manager` and the rest) were removed on 2026-11-20 and answer 404; everything they showed now lives in the bank
-- A Vite + React + TypeScript SPA at `/app` (Playground Bank, with the back office's Orders, Users, Products + detail, and Sign-in status) using React Router, TanStack Query, React Hook Form + Zod, and Radix UI — built to `public/app` and served by the same Node server with a client-side routing fallback
+- A zero-framework Node server (`server.js`) that serves Sandbox Bank and every API; `/` redirects to `/app`. The original demo site's pages (`/login`, `/dashboard`, `/user-manager` and the rest) were removed on 2026-11-20 and answer 404; everything they showed now lives in the bank
+- A Vite + React + TypeScript SPA at `/app` (Sandbox Bank, with the back office's Orders, Users, Products + detail, and Sign-in status) using React Router, TanStack Query, React Hook Form + Zod, and Radix UI — built to `public/app` and served by the same Node server with a client-side routing fallback
 - An OpenAPI 3.1 spec (`bank/openapi.json`) served at `/api/openapi.json` with Swagger UI at `/api/docs`
 - The bank's API under `/api/bank` with its own health checks (`/api/bank/health/live` and `/ready`), plus the back office's routes for orders loading (stable, slow, flaky), products, users with RBAC-gated changes (Delete is Admin-only), the back-office sign-in (`/api/login`, `/api/logout`, `/api/session`), and a per-runKey drift flag store (`/api/test/flags`)
-- A Playwright suite of `731` tests (729 run + 2 opt-in skips), 37 of them UI-only (`@ui-only`: everything through the page, never the API), covering sanity, functional positive/negative, non-functional quality, API contracts, OpenAPI schema contracts, self-healing, diagnosis, orchestration, policy/planning, QA/staging repair flows, authentication/session and RBAC scenarios, the React `/app` surface and its injected defects, OpenAI narrative-enrichment fallback paths, and a real-agent proof with an opt-in live OpenAI smoke — plus `18` Vitest component/unit tests (Testing Library + MSW), k6 load tests in six stages (`tests/k6/`), and a Python suite of `12` tests (pytest and Playwright for Python, `tests/python/`; see `docs/features/ui-only-and-python-tests.md`)
+- A Playwright suite of `734` tests (732 run + 2 opt-in skips), 37 of them UI-only (`@ui-only`: everything through the page, never the API), covering sanity, functional positive/negative, non-functional quality, API contracts, OpenAPI schema contracts, self-healing, diagnosis, orchestration, policy/planning, QA/staging repair flows, authentication/session and RBAC scenarios, the React `/app` surface and its injected defects, OpenAI narrative-enrichment fallback paths, and a real-agent proof with an opt-in live OpenAI smoke — plus `18` Vitest component/unit tests (Testing Library + MSW), k6 load tests in six stages (`tests/k6/`), and a Python suite of `12` tests (pytest and Playwright for Python, `tests/python/`; see `docs/features/ui-only-and-python-tests.md`)
 - Agent modules under `framework/agents/` grouped by `recovery/`, `diagnosis/`, `validation/`, `repair/`, `reporting/`, `llm/`, and `obsidian/`, with explicit scenario artifact output under `.artifacts/scenarios/`, patch-plan output under `.artifacts/patches/`, and local bug-report evidence under `.artifacts/bug-reports/`
 - Page-level self-healing through shared page objects, page profiles, page contracts, and fixture-backed UI actions under `framework/pom/`, `framework/agents/recovery/pageProfiles/`, `framework/agents/validation/contracts.ts`, and `framework/fixtures/baseTest.ts`
 - Multi-agent orchestration layer under `framework/orchestrator/` (`IncidentRouter`, `AgentRegistry`, `PolicyEngine`, `ExecutionPlanner`) with a local `framework/memory/IncidentMemoryStore`
@@ -41,7 +41,7 @@ Pipeline: `senior leader → pod plan → planner/generator or diagnostician →
 
 ## Runtime Surface
 
-The AI agents' demos and the sanity, functional, non-functional and contract tests run on Playground Bank's own pages (moved there from the original demo site on 2026-11-20):
+The AI agents' demos and the sanity, functional, non-functional and contract tests run on Sandbox Bank's own pages (moved there from the original demo site on 2026-11-20):
 
 - Home (`/app`): the hero, the four area cards, and the links into the back office; the generic healer's link heal
 - Orders (`/app/orders`): stable, slow (7 s) and flaky modes, Refresh, the loading line, and an error with Retry; the planted HEAL fault `ordersRefreshLabel` renames Refresh to Reload for the UI-change healing demo, and an outage longer than the page's own retry drives the network-recovery agent
@@ -262,7 +262,7 @@ This repo doubles as an **Obsidian vault** for shared agent memory, planning, an
 
 - `AGENT_MEMORY.md` — canonical phase / status / next, the known-issues table, and the append-only stop-point history
 - `00 Home.md` — vault index; plus `01 Project Map.md`, `02 Test Map.md`, `03 Agent and Obsidian Workflow.md`
-- `06 Agents Playground Guide.md` — the operator guide
+- `06 Agents-Sandbox Guide.md` — the operator guide
 - `Tasks/` — scoped task notes (latest: `008 Agents Playground Auth RBAC and Agent Roster.md`)
 - `Reports/` — incident, healing, workspace, and local bug-report artifacts (gitignored except `README.md`)
 - `Snapshots/` (cold-resume session state via the `/snapshot` skill), `Templates/`, and `Inbox/Agents/` (agent-to-agent handoffs)
@@ -280,7 +280,7 @@ npm run obsidian:closeout -- --title <title> --summary <summary>
 - Keep scoped implementation notes in `obsidian-vault/Tasks/`
 - Use `.agents/skills/senior-leader/SKILL.md` for Codex-side pod orchestration; use `.claude/agents/playwright-test-senior-leader.md` for Claude custom-agent orchestration
 - The current source-of-truth task note is `obsidian-vault/Tasks/010 CSS Polish.md` for the CSS-only visual polish slice; the GitHub automation note remains `obsidian-vault/Tasks/009 GitHub Pre-Merge Review and Canary.md`, and the latest product expansion note remains `obsidian-vault/Tasks/008 Agents Playground Auth RBAC and Agent Roster.md`
-- The main operator guide is `obsidian-vault/06 Agents Playground Guide.md`
+- The main operator guide is `obsidian-vault/06 Agents-Sandbox Guide.md`
 - The local/private bug-reporting reference note is `md/BUG_REPORTING_GUIDE.md` for bug lifecycle, severity, escalation, and future bug-reporting-agent workflow ideas
 - The reusable md-folder handoff for expanding page-level self-healing is `md/PAGE_LEVEL_SELF_HEALING_PATTERN.md`
 - Use the prompt pattern:
@@ -350,6 +350,6 @@ npm run obsidian:closeout -- --title <title> --summary <summary>
 - `tests/e2e/generated/`: home for official-agent (generator) output; run with `npm run test:generated`
 - `specs/`: planner output (test plans)
 - `md/PORTABLE_AGENT_ADOPTION_GUIDE.md`: workspace-agnostic guide for adopting these agents anywhere
-- `tests/e2e/`: category folders plus scenario and `app/` specs (`731` Playwright tests across the `default`/`authenticated`/`setup` projects, plus `18` Vitest component/unit tests under `web/src/`; the live OpenAI proof and the healer-demo fixme are skipped unless explicitly enabled)
+- `tests/e2e/`: category folders plus scenario and `app/` specs (`734` Playwright tests across the `default`/`authenticated`/`setup` projects, plus `18` Vitest component/unit tests under `web/src/`; the live OpenAI proof and the healer-demo fixme are skipped unless explicitly enabled)
 - `obsidian-vault/Snapshots/`: point-in-time session-state snapshots for cold resume across sessions or agent handoffs (write via the `/snapshot` skill)
 - `obsidian-vault/STATUS.md`: the latest session status, rewritten by `/docs` and read back by `/recall` at the start of the next session

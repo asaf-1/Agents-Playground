@@ -3,7 +3,7 @@
 [← Back to the README](../../README.md)
 
 A hunt for bugs nobody wrote a test for, two ways, with the same rules and the
-same score. Five walkers go through Playground Bank side by side, open every
+same score. Five walkers go through Sandbox Bank side by side, open every
 page they can reach, press the buttons on their own account, and write down
 everything that breaks. Or Claude explores it like a tester
 ([With Claude](#with-claude-bug-hunt)). Then, and only then, the hunt scores

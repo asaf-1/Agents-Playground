@@ -1,6 +1,6 @@
 # Jaeger's settings for `npm run trace:up` (docker-compose.yml, the "jaeger"
 # service). Started from Jaeger v2.23.0's own built-in all-in-one config
-# (cmd/jaeger/internal/all-in-one.yaml), cut down to what Playground Bank uses:
+# (cmd/jaeger/internal/all-in-one.yaml), cut down to what Sandbox Bank uses:
 # one way in (OTLP over HTTP, port 4318) and the viewer (port 16686).
 
 # What runs: the storage and the viewer, and one pipeline that takes traces in,

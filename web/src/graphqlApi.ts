@@ -1,4 +1,4 @@
-// Client for Playground Bank's GraphQL API at /api/bank/graphql. A GraphQL
+// Client for Sandbox Bank's GraphQL API at /api/bank/graphql. A GraphQL
 // answer is always HTTP 200: what went wrong is in `errors`, so this never
 // throws on a query that the server understood and refused.
 

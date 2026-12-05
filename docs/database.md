@@ -1,4 +1,4 @@
-# Playground Bank's database
+# Sandbox Bank's database
 
 Every table the bank keeps, drawn from what Postgres itself reports after
 all of `bank/migrations/` has run. The same reading writes

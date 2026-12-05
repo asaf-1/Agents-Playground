@@ -1,4 +1,4 @@
-// The website's one server: Playground Bank's pages at /app, its API at
+// The website's one server: Sandbox Bank's pages at /app, its API at
 // /api/bank, the back office's JSON API the /app pages use (orders, users,
 // products, the back-office session), the API docs, and the test hooks that
 // arm planted bugs per runKey. No framework: Node's http module. The original
@@ -17,7 +17,7 @@ const practice = require("./bank/practice");
 // for what each one does and why the three kinds of page get three policies.
 const security = require("./security-headers");
 
-// Playground Bank's API (/api/bank/*), with its own database. See bank/. Its
+// Sandbox Bank's API (/api/bank/*), with its own database. See bank/. Its
 // planted bugs read the same per-runKey flag store as the rest of the app.
 const bank = createBank({
   getFlags: (request, requestUrl) =>
@@ -50,7 +50,7 @@ const SWAGGER_UI_HTML = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Agents Playground API Docs</title>
+    <title>Agents-Sandbox API Docs</title>
     <link rel="stylesheet" href="/api/docs-assets/swagger-ui.css" />
   </head>
   <body>
@@ -202,7 +202,7 @@ const FLAG_DEFAULTS = {
   usersSearchStale: false,
   ordersRefreshLabel: "Refresh",
   productSchemaDrift: false,
-  // Playground Bank money (bank/, web/src/pages/Bank*). Same rule: off by
+  // Sandbox Bank money (bank/, web/src/pages/Bank*). Same rule: off by
   // default, armed per runKey.
   bankNegativeTransfer: false,
   bankDoubleSubmit: false,
@@ -215,7 +215,7 @@ const FLAG_DEFAULTS = {
   bankNotificationCount: false,
   bankRequestDoublePay: false,
   bankSupportStatus: false,
-  // Playground Bank GraphQL (bank/graphql.js, /app/graphql).
+  // Sandbox Bank GraphQL (bank/graphql.js, /app/graphql).
   bankGraphqlOwnerLeak: false,
   bankGraphqlErrorDetail: false,
   bankGraphqlDepth: false,
@@ -1148,7 +1148,7 @@ const server = http.createServer(async (request, response) => {
     // client-side routing fallback. Real built assets resolve through
     // getStaticAssetPath; unknown /app/* routes fall back to the SPA index.html
     // so client-side routes deep-link correctly.
-    // The root is Playground Bank. A visitor arriving at the bare domain --
+    // The root is Sandbox Bank. A visitor arriving at the bare domain --
     // from Render's dashboard, a bookmark, a shared link -- lands on the
     // practice site.
     if (pathname === "/" || pathname === "") {
@@ -1208,7 +1208,7 @@ bank
     });
   })
   .catch((error) => {
-    console.error(`Playground Bank database failed to start: ${error.message}`);
+    console.error(`Sandbox Bank database failed to start: ${error.message}`);
     process.exit(1);
   });
 

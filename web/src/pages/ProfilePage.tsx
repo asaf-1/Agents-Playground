@@ -44,7 +44,7 @@ export function ProfilePage() {
       <PageHeader
         eyebrow="You"
         title="Profile"
-        description={<p className="page-sub">Your Playground Bank account.</p>}
+        description={<p className="page-sub">Your Sandbox Bank account.</p>}
         actions={
           account && (
             <Link
@@ -79,7 +79,7 @@ export function ProfilePage() {
               className="callout callout-success"
               data-testid="profile-welcome"
             >
-              Welcome to Playground Bank, {account.user.fullName.split(" ")[0]}!
+              Welcome to Sandbox Bank, {account.user.fullName.split(" ")[0]}!
               Your account is ready.
             </p>
           )}

@@ -154,7 +154,7 @@ async function bankTour(page) {
   await page.goto(`${SITE}/app`);
   await page.getByTestId("app-home").waitFor();
   await story.frame(
-    "Playground Bank: a practice bank with a crypto exchange, and bugs planted on purpose",
+    "Sandbox Bank: a practice bank with a crypto exchange, and bugs planted on purpose",
     {
       key: "bank-home",
     },

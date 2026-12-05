@@ -1,5 +1,5 @@
 /*
- * Playground Bank: the look of the React surface (/app).
+ * Sandbox Bank: the look of the React surface (/app).
  *
  * Visual only. Nothing here changes text, data-testid hooks, roles or
  * behavior, so the Playwright suite reads the same pages it always did.
@@ -2948,7 +2948,7 @@ code.mono {
   }
 }
 
-/* ---------- Bank: money (Playground Bank phase 2b) ---------- */
+/* ---------- Bank: money (Sandbox Bank phase 2b) ---------- */
 
 /* Text only screen readers get, hidden from view. */
 .sr-only {
@@ -3391,7 +3391,7 @@ th.cell-num {
   font-size: var(--fs-14);
 }
 
-/* ---------- Connected flows (Playground Bank phase 2c) ---------- */
+/* ---------- Connected flows (Sandbox Bank phase 2c) ---------- */
 
 /* Big text boxes, with the same focus ring. */
 .field textarea {
@@ -3435,7 +3435,7 @@ th.cell-num {
   margin: 0 0 var(--sp-3);
 }
 
-/* ---------- GraphQL explorer (Playground Bank phase 2d) ---------- */
+/* ---------- GraphQL explorer (Sandbox Bank phase 2d) ---------- */
 
 /* The query editor is wider than an ordinary form and taller than a plain
    textarea, so it overrides both .form-card's width and .field textarea's

@@ -1,4 +1,4 @@
-// Who is signed in to Playground Bank, plus two helpers: put a fresh account
+// Who is signed in to Sandbox Bank, plus two helpers: put a fresh account
 // straight into the cache, and check a ?next= address.
 
 // The data cache, and the bank's "who am I" call.
@@ -8,7 +8,7 @@ import { getMe, type BankAccount } from "./bankApi";
 // The cache key for the signed-in account.
 export const BANK_ME_KEY = ["bank", "me"] as const;
 
-// Who is signed in to Playground Bank. One shared query, so the menu, the
+// Who is signed in to Sandbox Bank. One shared query, so the menu, the
 // sidebar and every page agree.
 export function useBankSession() {
   // Ask once and keep the answer for 30 seconds; no retry, because "nobody" is

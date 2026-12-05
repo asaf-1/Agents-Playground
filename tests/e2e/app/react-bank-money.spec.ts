@@ -22,11 +22,11 @@ import {
   usd,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank money in the React app (/app/bank...). Each test signs up its
+// Sandbox Bank money in the React app (/app/bank...). Each test signs up its
 // own customer through page.request, which shares the page's cookies, so the
 // browser is signed in as that customer and nothing is shared between tests.
 
-test.describe("Playground Bank money (/app/bank)", () => {
+test.describe("Sandbox Bank money (/app/bank)", () => {
   // The Bank page shows the customer's two accounts, their total, and the
   // opening deposit.
   test("the Bank page shows a new customer's accounts and total", async ({

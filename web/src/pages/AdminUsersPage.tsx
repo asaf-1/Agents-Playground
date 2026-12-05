@@ -349,8 +349,8 @@ export function AdminUsersPage() {
         title="Bank users"
         description={
           <p className="page-sub">
-            Every Playground Bank account. Support can look; Admin can change
-            roles and lock accounts.
+            Every Sandbox Bank account. Support can look; Admin can change roles
+            and lock accounts.
           </p>
         }
       />

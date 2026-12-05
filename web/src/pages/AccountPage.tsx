@@ -135,7 +135,7 @@ function BackOfficeSignIn({ runKey }: { runKey: string }) {
   );
 }
 
-// Two sessions: the Playground Bank account, and the back-office session that
+// Two sessions: the Sandbox Bank account, and the back-office session that
 // /app/users' role checks and the planted auth bug (authRequired) work on.
 export function AccountPage() {
   // The runKey, the bank user, and the cache.
@@ -167,7 +167,7 @@ export function AccountPage() {
         title="Sign-in status"
         description={
           <p className="page-sub">
-            Who you are signed in as: in Playground Bank, and in the back office
+            Who you are signed in as: in Sandbox Bank, and in the back office
             behind Orders and Users.
           </p>
         }
@@ -175,7 +175,7 @@ export function AccountPage() {
 
       {/* The bank account: who is signed in, or links to log in. */}
       <div className="card card-pad" data-testid="account-bank">
-        <h2 className="card-title">Playground Bank account</h2>
+        <h2 className="card-title">Sandbox Bank account</h2>
         {bankUser ? (
           <div className="account-row">
             <Avatar name={bankUser.fullName} seed={bankUser.id} />

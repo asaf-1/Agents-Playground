@@ -70,7 +70,7 @@ async function held(request: APIRequestContext, symbol: string) {
   return position ? position.quantityAtoms : 0;
 }
 
-test.describe("Playground Bank wallet API", () => {
+test.describe("Sandbox Bank wallet API", () => {
   // Each of the eight coins has an address in the right shape, and the
   // addresses don't change between reads.
   test("every coin gets an address, and it checks out", async ({ request }) => {

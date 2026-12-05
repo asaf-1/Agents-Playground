@@ -1,5 +1,5 @@
 // The bug hunt's five walks (npm run bug-hunt), side by side. Each walker
-// follows every link in Playground Bank and watches for what goes wrong
+// follows every link in Sandbox Bank and watches for what goes wrong
 // (framework/helpers/bugHunt/walk.ts); the two customers also press the
 // buttons on their own account. Each walk writes its findings to the run's
 // folder for the score at the end. A walk passes when it got round the site;

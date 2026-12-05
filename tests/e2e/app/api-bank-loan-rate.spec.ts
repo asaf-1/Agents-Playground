@@ -15,7 +15,7 @@ import {
 
 // How a loan is priced (phase 3b).
 //
-// Playground Bank publishes no rate card. An APR belongs to the customer
+// Sandbox Bank publishes no rate card. An APR belongs to the customer
 // asking, worked out from what the bank can see of them: what they hold, how
 // long they have banked here, how their earlier loans went, how much they use
 // the account, and how big this ask is next to their own money.
@@ -36,7 +36,7 @@ async function quote(
   return response.json();
 }
 
-test.describe("Playground Bank loan pricing", () => {
+test.describe("Sandbox Bank loan pricing", () => {
   // The quote lists its reasons, they add up to the APR, and they describe
   // this customer's real money.
   test("the offer explains itself, and the reasons add up to the rate", async ({

@@ -1,4 +1,4 @@
-// Playground Bank's tracing (bank/tracing.js), proved without Docker: the spec
+// Sandbox Bank's tracing (bank/tracing.js), proved without Docker: the spec
 // starts its own server.js with tracing on, sends its spans to a pretend trace
 // viewer inside the test, and checks what arrives. Four tests check the bank's
 // pure pieces directly, and the last four the tests' side: each test's trace
@@ -124,7 +124,7 @@ test.afterAll(async () => {
   await receiver?.close();
 });
 
-test.describe("Playground Bank tracing", () => {
+test.describe("Sandbox Bank tracing", () => {
   // A caller's traceparent: the bank's span joins that trace, as a child of
   // the caller's span, and carries the request id the answer carries.
   test("keeps the trace the caller sends", async ({ request }) => {
@@ -356,10 +356,10 @@ test.describe("Playground Bank tracing", () => {
     );
 
     await db.query("SELECT * FROM bank_users WHERE email = $1", [
-      "maya@playgroundbank.test",
+      "maya@sandboxbank.test",
     ]);
     await db.exec(
-      "INSERT INTO bank_users (email) VALUES ('lee@playgroundbank.test')",
+      "INSERT INTO bank_users (email) VALUES ('lee@sandboxbank.test')",
     );
     await db.transaction((tx: typeof db) =>
       tx.query(
@@ -387,8 +387,8 @@ test.describe("Playground Bank tracing", () => {
     expect(opened[1].attributes["db.query.text"]).toBeUndefined();
     expect(db.kind).toBe("pglite");
     const everything = JSON.stringify(opened);
-    expect(everything).not.toContain("maya@playgroundbank.test");
-    expect(everything).not.toContain("lee@playgroundbank.test");
+    expect(everything).not.toContain("maya@sandboxbank.test");
+    expect(everything).not.toContain("lee@sandboxbank.test");
     expect(everything).not.toContain("987654");
   });
 
@@ -399,12 +399,12 @@ test.describe("Playground Bank tracing", () => {
       "a Postgres error is labelled 23505, a TypeError TypeError; 503 marks the span, 404 doesn't",
     );
     const duplicate = Object.assign(
-      new Error("Key (email)=(maya@playgroundbank.test) already exists"),
+      new Error("Key (email)=(maya@sandboxbank.test) already exists"),
       { code: "23505" },
     );
     const labels = {
       postgres: errorLabel(duplicate),
-      typeError: errorLabel(new TypeError("cannot read maya@playgroundbank")),
+      typeError: errorLabel(new TypeError("cannot read maya@sandboxbank")),
     };
     // A pretend span handle that writes down what recordStatus does to it.
     const statusOf = (code: number) => {

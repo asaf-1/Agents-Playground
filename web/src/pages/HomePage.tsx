@@ -69,9 +69,9 @@ export function HomePage() {
       {/* The hero: title, a few lines, the buttons, and the picture. */}
       <div className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Playground Bank · QA practice</p>
+          <p className="eyebrow">Sandbox Bank · QA practice</p>
           <h1 data-testid="app-heading">
-            Agents <span className="grad-text">Playground</span>
+            Agents-<span className="grad-text">Sandbox</span>
           </h1>
           <p className="lead">
             A bank, a crypto exchange and a back office in one practice site.

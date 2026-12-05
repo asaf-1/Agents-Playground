@@ -22,7 +22,7 @@ import { useBankSession, useSetBankAccount } from "../useBankSession";
 // The avatar and the role badge.
 import { Avatar, Badge } from "./ui";
 
-// The account menu on the top-bar chip, for Playground Bank accounts. Guests
+// The account menu on the top-bar chip, for Sandbox Bank accounts. Guests
 // see Edit profile and Settings disabled until they log in.
 export function UserMenu() {
   // Who is signed in, and the way to change it.

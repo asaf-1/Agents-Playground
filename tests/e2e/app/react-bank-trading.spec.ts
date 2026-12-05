@@ -34,7 +34,7 @@ async function buy(
   await expect(page.getByTestId("trade-done")).toBeVisible();
 }
 
-test.describe("Playground Bank trading (/app/markets, /app/portfolio)", () => {
+test.describe("Sandbox Bank trading (/app/markets, /app/portfolio)", () => {
   // Signed out, the trade panel asks to sign in and has no amount field.
   test("a visitor who is not signed in is asked to log in", async ({
     page,

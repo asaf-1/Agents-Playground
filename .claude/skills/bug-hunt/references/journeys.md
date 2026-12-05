@@ -1,6 +1,6 @@
 # Where to look, and what to ask (bug-hunt)
 
-A tester's map of Playground Bank: the areas, and the questions worth asking on
+A tester's map of Sandbox Bank: the areas, and the questions worth asking on
 each kind of page. It names no planted fault; it is the checklist any tester
 would bring to a bank and a shop.
 

@@ -42,7 +42,7 @@ async function addressOf(page: Page, symbol: string): Promise<string> {
   ).address;
 }
 
-test.describe("Playground Bank wallet (/app/wallet)", () => {
+test.describe("Sandbox Bank wallet (/app/wallet)", () => {
   // Signed out, the wallet asks to sign in and has no send form.
   test("a signed-out visitor is asked to log in", async ({ page }) => {
     expected("the sign-in prompt, and no send form");

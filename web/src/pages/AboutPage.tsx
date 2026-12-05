@@ -104,7 +104,7 @@ export function AboutPage() {
     <section data-testid="app-about" className="page">
       <PageHeader
         eyebrow="About"
-        title="About Playground Bank"
+        title="About Sandbox Bank"
         description={
           <p className="page-sub">
             A real web app that breaks on purpose, and the AI agents that fix
@@ -139,7 +139,7 @@ export function AboutPage() {
             <p>
               Most practice sites are a login form and a to-do list. Real bugs
               hide in money that doesn&apos;t add up, a check that&apos;s
-              missing, or another customer&apos;s data. Playground Bank gives
+              missing, or another customer&apos;s data. Sandbox Bank gives
               testers exactly that: a realistic bank and crypto exchange with
               fake money and faults planted the way real ones hide. It&apos;s
               also the target my own AI QA agents train on.
@@ -205,7 +205,7 @@ export function AboutPage() {
 
       {/* What the site is: fake money, planted bugs, the stack. */}
       <div className="card card-pad">
-        <h2>Playground Bank is a practice site</h2>
+        <h2>Sandbox Bank is a practice site</h2>
         <ul className="check-list">
           <li>
             Fake money only. Nothing here is a real bank, and it never needs

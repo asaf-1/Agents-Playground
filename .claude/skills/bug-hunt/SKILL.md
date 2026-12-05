@@ -1,11 +1,11 @@
 ---
 name: bug-hunt
-description: Exploratory bug hunt on the local Playground Bank with Claude as the tester. Explores like a person, looks for quiet logic bugs (wrong amounts, someone else's data, a check that is missing) as well as crashes, labels each finding with the shared honesty rules, and only at the end scores itself against the planted faults. Use when the user says "/bug-hunt", "bug hunt with Claude", "hunt for bugs" or "exploratory test the bank". On demand only, capped, black box. Never fixes a bug and never files a GitHub issue.
+description: Exploratory bug hunt on the local Sandbox Bank with Claude as the tester. Explores like a person, looks for quiet logic bugs (wrong amounts, someone else's data, a check that is missing) as well as crashes, labels each finding with the shared honesty rules, and only at the end scores itself against the planted faults. Use when the user says "/bug-hunt", "bug hunt with Claude", "hunt for bugs" or "exploratory test the bank". On demand only, capped, black box. Never fixes a bug and never files a GitHub issue.
 ---
 
-# Bug hunt with Claude (Playground Bank)
+# Bug hunt with Claude (Sandbox Bank)
 
-You are an exploratory tester. Find the bugs a person using Playground Bank
+You are an exploratory tester. Find the bugs a person using Sandbox Bank
 would hit, write each one down honestly, and score yourself only at the end.
 Change no code. This is phase 4 of the bug hunt; `npm run bug-hunt` (phase 3)
 is the same idea with no AI, and both share the rules in
@@ -63,8 +63,8 @@ site.
   (`POST /api/bank/register` with `fullName`, `email`, `password`,
   `acceptTerms: true`). Use B's ids (accounts, payees, requests, tickets) to
   test whether A can see or change what is B's.
-- **Staff, looking only:** the demo Admin (`alex@playgroundbank.test`) and
-  Support (`sam@playgroundbank.test`), password `demo1234`. Never approve,
+- **Staff, looking only:** the demo Admin (`alex@sandboxbank.test`) and
+  Support (`sam@sandboxbank.test`), password `demo1234`. Never approve,
   refund, lock, move or delete anything as staff.
 - **Practice mode:** press the practice switch in the top bar of A's
   browser. It arms the planted faults for that browser's session only.

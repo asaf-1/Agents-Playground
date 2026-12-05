@@ -20,11 +20,11 @@ import {
   usd,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank bill pay and loans in the React app. Customers sign up
+// Sandbox Bank bill pay and loans in the React app. Customers sign up
 // through page.request (sharing the page's cookies) or the separate request
 // fixture; staff pages sign the browser in as the demo Support or Admin.
 
-test.describe("Playground Bank bill pay (/app/bank/bills)", () => {
+test.describe("Sandbox Bank bill pay (/app/bank/bills)", () => {
   // Save a payee on the page, then pay $120.50 through Review and Confirm,
   // and see the receipt and the history.
   test("save a payee, then pay a bill with a review and a receipt", async ({
@@ -137,7 +137,7 @@ test.describe("Playground Bank bill pay (/app/bank/bills)", () => {
   });
 });
 
-test.describe("Playground Bank loans (/app/bank/loans, /app/admin/loans)", () => {
+test.describe("Sandbox Bank loans (/app/bank/loans, /app/admin/loans)", () => {
   // The loan form shows a live quote that adds up, a 36-month schedule ending
   // at zero, refuses a too-small amount, and sends a pending request.
   test("ask for a loan with a live quote and its schedule", async ({

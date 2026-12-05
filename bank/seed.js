@@ -14,7 +14,7 @@ const DEMO_PASSWORD = "demo1234";
 // The four demo people.
 const DEMO_ACCOUNTS = [
   {
-    email: "maya@playgroundbank.test",
+    email: "maya@sandboxbank.test",
     fullName: "Maya Chen",
     role: "customer",
     status: "active",
@@ -27,19 +27,19 @@ const DEMO_ACCOUNTS = [
     },
   },
   {
-    email: "sam@playgroundbank.test",
+    email: "sam@sandboxbank.test",
     fullName: "Sam Rivera",
     role: "support",
     status: "active",
   },
   {
-    email: "alex@playgroundbank.test",
+    email: "alex@sandboxbank.test",
     fullName: "Alex Morgan",
     role: "admin",
     status: "active",
   },
   {
-    email: "lee@playgroundbank.test",
+    email: "lee@sandboxbank.test",
     fullName: "Lee Park",
     role: "customer",
     status: "locked",
@@ -75,9 +75,9 @@ async function seedDemoBillsAndLoans(db) {
     `SELECT u.id,
             (SELECT a.id FROM bank_money_accounts a
               WHERE a.user_id = u.id AND a.number = 'PB-1000-0001') AS checking,
-            (SELECT id FROM bank_users WHERE email = 'alex@playgroundbank.test') AS admin
+            (SELECT id FROM bank_users WHERE email = 'alex@sandboxbank.test') AS admin
        FROM bank_users u
-      WHERE u.email = 'maya@playgroundbank.test'`,
+      WHERE u.email = 'maya@sandboxbank.test'`,
   );
   const maya = rows[0];
   if (!maya || !maya.checking || !maya.admin) {
@@ -105,7 +105,7 @@ async function seedDemoConnected(db, mayaId) {
     await notify(db, {
       userId: mayaId,
       kind: "welcome",
-      title: "Welcome to Playground Bank",
+      title: "Welcome to Sandbox Bank",
       body: "Notifications appear here when someone sends you money, answers your request, or replies to your ticket.",
       link: "/bank",
     });
@@ -117,7 +117,7 @@ async function seedDemoConnected(db, mayaId) {
     [mayaId],
   );
   const sam = await db.query(
-    "SELECT id, role FROM bank_users WHERE email = 'sam@playgroundbank.test'",
+    "SELECT id, role FROM bank_users WHERE email = 'sam@sandboxbank.test'",
   );
   if (Number(tickets.rows[0].total) > 0 || !sam.rows[0]) {
     return;

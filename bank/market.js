@@ -1,4 +1,4 @@
-// Playground Bank's market. Every price here is made up, and it is made up
+// Sandbox Bank's market. Every price here is made up, and it is made up
 // *per customer*: two people looking at BTC at the same second see different
 // numbers, each on its own path. Nothing is a stored price list.
 //

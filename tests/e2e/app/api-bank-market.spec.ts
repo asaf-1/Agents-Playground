@@ -85,7 +85,7 @@ async function coin(
   return response.json();
 }
 
-test.describe("Playground Bank market API", () => {
+test.describe("Sandbox Bank market API", () => {
   // Anyone can see the market: all eight coins, each with a sane price and a
   // 24-point sparkline.
   test("the market lists every coin, open to a visitor who is not signed in", async ({

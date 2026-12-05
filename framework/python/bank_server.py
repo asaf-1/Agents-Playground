@@ -1,4 +1,4 @@
-"""A Playground Bank server of the Python suite's own (md/plans/ui-only-tests-plan.md, B3).
+"""A Sandbox Bank server of the Python suite's own (md/plans/ui-only-tests-plan.md, B3).
 
 The same idea as framework/helpers/bankServer.ts: server.js on a port the
 system hands out (never 4173, which the Playwright suite frees before it runs,

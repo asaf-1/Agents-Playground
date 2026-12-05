@@ -1,4 +1,4 @@
-# Agents Playground Guide
+# Agents-Sandbox Guide
 
 This is the operator guide for the current project, now named **Agents-Sandbox** (`package.json` name `agents-playground`; GitHub repo `asaf-1/Agents-Sandbox`, public; renamed from Agents-Playground on 2026-12-04). It explains the live app, the generic self-healing layer, the auth + RBAC playground, the addressable agent roster, the real-agent proof, the test coverage, and the exact commands to use in a demo or handoff.
 
@@ -8,7 +8,7 @@ This is the operator guide for the current project, now named **Agents-Sandbox**
 
 ### Pages
 
-The AI agents' demos run on Playground Bank's own pages. The original demo site (`/login`, `/dashboard`, `/user-manager` and the rest) was removed on 2026-11-20; `/` opens the bank.
+The AI agents' demos run on Sandbox Bank's own pages. The original demo site (`/login`, `/dashboard`, `/user-manager` and the rest) was removed on 2026-11-20; `/` opens the bank.
 
 - `/app`
   - the bank's home: the hero, the four area cards, and the links into the back office
@@ -209,11 +209,11 @@ The top-level report schema did not change:
 - `tests/e2e/contracts/`
 - `tests/e2e/scenarios/`
 
-The full suite currently contains `731` tests (37 of them UI-only, `npm run test:ui-only`; the 12-test Python suite runs apart, `npm run test:py`). Default local regression passes `729` and skips `2` (the live OpenAI smoke and the healer demo) unless explicitly enabled. The auth + RBAC scenarios live under `tests/e2e/scenarios/` (`auth-session.spec.ts`, `rbac.spec.ts`).
+The full suite currently contains `734` tests (37 of them UI-only, `npm run test:ui-only`; the 12-test Python suite runs apart, `npm run test:py`). Default local regression passes `729` and skips `2` (the live OpenAI smoke and the healer demo) unless explicitly enabled. The auth + RBAC scenarios live under `tests/e2e/scenarios/` (`auth-session.spec.ts`, `rbac.spec.ts`).
 
 ## What Each Scenario Does
 
-All of them run on Playground Bank's own pages since 2026-11-20.
+All of them run on Sandbox Bank's own pages since 2026-11-20.
 
 ### `ui-change-healing.spec.ts`
 
@@ -307,7 +307,7 @@ Browse to `http://127.0.0.1:4173` (it opens the bank at `/app`).
 npm.cmd run test:e2e
 ```
 
-Success looks like `729` passing and `2` skipped out of `731` tests.
+Success looks like `732` passing and `2` skipped out of `734` tests.
 
 ### Run category suites
 

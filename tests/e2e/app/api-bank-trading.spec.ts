@@ -106,7 +106,7 @@ async function portfolio(
   return response.json();
 }
 
-test.describe("Playground Bank trading API", () => {
+test.describe("Sandbox Bank trading API", () => {
   // A buy prices itself consistently, takes the money out of Checking, and
   // the coin shows in the portfolio.
   test("a buy takes money out of the account and gives back coin", async ({

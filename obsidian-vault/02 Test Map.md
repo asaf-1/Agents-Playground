@@ -105,7 +105,7 @@ These are asserted by tests; visual changes must preserve them (see [[Tasks/010 
 
 ### Scenario Demonstrations
 
-All of them run on Playground Bank's own pages since 2026-11-20 (before, on the original demo site):
+All of them run on Sandbox Bank's own pages since 2026-11-20 (before, on the original demo site):
 
 - `tests/e2e/scenarios/ui-change-healing.spec.ts`
   - proves the recovery router heals the planted HEAL fault `ordersRefreshLabel` (Refresh renamed Reload on `/app/orders`)

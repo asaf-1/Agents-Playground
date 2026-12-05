@@ -12,7 +12,7 @@ services:
       - qa_runner_node_modules:/workspace/node_modules
     command: sleep infinity
 
-  # Jaeger, the trace viewer for Playground Bank's tracing (bank/tracing.js).
+  # Jaeger, the trace viewer for Sandbox Bank's tracing (bank/tracing.js).
   # Only on his PC, only when asked: the "tracing" profile keeps it out of a
   # plain `docker compose up`, and `npm run trace:up` / `npm run trace:down`
   # start and stop it. Never in CI.

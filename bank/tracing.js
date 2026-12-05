@@ -1,4 +1,4 @@
-// Playground Bank's tracing: an OpenTelemetry span for each /api/bank request
+// Sandbox Bank's tracing: an OpenTelemetry span for each /api/bank request
 // and for each database query inside it, sent to a trace viewer (Jaeger, on
 // the PC: `npm run trace:up`). A span is one timed piece of work: a name, a
 // start, an end, ok or error. Spans that share a trace id make one timeline.

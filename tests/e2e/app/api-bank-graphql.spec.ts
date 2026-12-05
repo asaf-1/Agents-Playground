@@ -19,11 +19,11 @@ import {
   type MoneyAccount,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank's GraphQL API (phase 2d) at POST /api/bank/graphql. It runs on
+// Sandbox Bank's GraphQL API (phase 2d) at POST /api/bank/graphql. It runs on
 // the same modules, session and rules as REST, so these tests check both that it
 // answers correctly and that it agrees with the REST API.
 
-test.describe("Playground Bank GraphQL API", () => {
+test.describe("Sandbox Bank GraphQL API", () => {
   // Errors come back inside a 200 answer; signed out, the error says to sign in.
   test("a GraphQL answer is HTTP 200; signed out, the error says so", async ({
     request,

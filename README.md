@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white" alt="Playwright 1.65" />
   <img src="https://img.shields.io/badge/OpenAPI-3.1-6BA539?logo=openapiinitiative&logoColor=white" alt="OpenAPI 3.1" />
   <img src="https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white" alt="Vitest 4" />
-  <img src="https://img.shields.io/badge/tests-729%20passing-brightgreen" alt="729 tests passing" />
+  <img src="https://img.shields.io/badge/tests-732%20passing-brightgreen" alt="732 tests passing" />
   <img src="https://img.shields.io/badge/Python-pytest%20%2B%20Playwright-3776AB?logo=python&logoColor=white" alt="Python: pytest and Playwright" />
   <img src="https://img.shields.io/badge/CI-4x4%20sharded-1f6feb" alt="CI 4x4 sharded" />
 </p>
@@ -28,7 +28,7 @@ a React frontend, an OpenAPI-documented JSON API, and defects that can be armed
 deterministically — then points six Playwright agents at it to plan, generate,
 diagnose, heal, and report. No mocked UI, no fake failures.
 
-Its React frontend is **Playground Bank**: a practice bank with a crypto
+Its React frontend is **Sandbox Bank**: a practice bank with a crypto
 exchange, real accounts in Postgres, and planted bugs.
 **[Try it live](https://agents-playground-app.onrender.com/app)**.
 
@@ -39,10 +39,10 @@ pipeline access of their own.
 ## See it
 
 <p align="center">
-  <img src="docs/assets/see-it.gif" alt="Playground Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, the website's tests inside a Kubernetes cluster watched in k9s, and tracing in Jaeger, one picture after another" width="900" />
+  <img src="docs/assets/see-it.gif" alt="Sandbox Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, the website's tests inside a Kubernetes cluster watched in k9s, and tracing in Jaeger, one picture after another" width="900" />
 </p>
 <p align="center">
-  <sub>Playground Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, the website's tests running inside a Kubernetes cluster as k9s shows them, and tracing in Jaeger, one after another. The runner's runs are pretend (recorded with its stub mode); the load test and the cluster run are real runs on a PC; every screen is real.</sub>
+  <sub>Sandbox Bank, practice mode, cards, API keys, the test runner and its reports and triage, a k6 load test, the website's tests running inside a Kubernetes cluster as k9s shows them, and tracing in Jaeger, one after another. The runner's runs are pretend (recorded with its stub mode); the load test and the cluster run are real runs on a PC; every screen is real.</sub>
 </p>
 
 ## Quick start
@@ -54,11 +54,11 @@ npm run build        # builds the React surface at /app
 npm start
 ```
 
-| URL                              | What                             |
-| -------------------------------- | -------------------------------- |
-| `http://127.0.0.1:4173/`         | Playground Bank (the front door) |
-| `http://127.0.0.1:4173/app`      | React SPA: Playground Bank       |
-| `http://127.0.0.1:4173/api/docs` | Swagger UI (OpenAPI 3.1)         |
+| URL                              | What                          |
+| -------------------------------- | ----------------------------- |
+| `http://127.0.0.1:4173/`         | Sandbox Bank (the front door) |
+| `http://127.0.0.1:4173/app`      | React SPA: Sandbox Bank       |
+| `http://127.0.0.1:4173/api/docs` | Swagger UI (OpenAPI 3.1)      |
 
 ## Commands
 
@@ -67,7 +67,7 @@ npm start
 | `npm start`                                                                | Serve the app on `127.0.0.1:4173`                      |
 | `npm run build`                                                            | Build the React surface to `public/app`                |
 | `npm run dev:web`                                                          | Vite dev server for the React surface                  |
-| `npm test`                                                                 | Full Playwright suite — 731 tests                      |
+| `npm test`                                                                 | Full Playwright suite — 734 tests                      |
 | `npm run test:ui-only` (or `test:ui-only:headed`)                          | The 37 UI-only tests, hidden or in a visible Chrome    |
 | `npm run py:setup`, then `npm run test:py` (or `test:py:headed`)           | The Python suite: pytest and Playwright for Python     |
 | `npm run test:unit`                                                        | Vitest + Testing Library + MSW                         |
@@ -103,10 +103,10 @@ Agent scenarios, per-category runs, and the rest are in
 
 |                                |                                                                                                                                                                                                                                                                                             |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **One server**                 | Playground Bank's React pages at `/app` and every API, served by one zero-framework Node server; `/` opens the bank.                                                                                                                                                                        |
-| **Playground Bank**            | A practice bank with a crypto exchange: real accounts in Postgres, cards, loans, trading, a shop with a real checkout and back office, an audit log, a GraphQL API, a layout made for phones, and 44 faults planted on purpose, one at a time by level, with progress kept on your account. |
+| **One server**                 | Sandbox Bank's React pages at `/app` and every API, served by one zero-framework Node server; `/` opens the bank.                                                                                                                                                                           |
+| **Sandbox Bank**               | A practice bank with a crypto exchange: real accounts in Postgres, cards, loans, trading, a shop with a real checkout and back office, an audit log, a GraphQL API, a layout made for phones, and 44 faults planted on purpose, one at a time by level, with progress kept on your account. |
 | **Database**                   | Postgres: Neon on Render, PGlite in memory everywhere else, built from numbered migrations.                                                                                                                                                                                                 |
-| **Tracing**                    | Each Playground Bank request and every database query inside it, with the test's own steps, as one timeline in Jaeger on your PC. Free OpenTelemetry parts, and off unless you switch it on.                                                                                                |
+| **Tracing**                    | Each Sandbox Bank request and every database query inside it, with the test's own steps, as one timeline in Jaeger on your PC. Free OpenTelemetry parts, and off unless you switch it on.                                                                                                   |
 | **Bug hunt**                   | Five walkers with no AI, or Claude exploring like a tester (`/bug-hunt`), report what they find with honesty labels, then score themselves against the planted bugs. On demand only.                                                                                                        |
 | **Load tests**                 | k6 plays many people at once on a fresh bank, in six stages from light use to a spike, a ten-minute soak and a breakpoint, then checks the money still adds up. On your PC, or from the test runner on a GitHub machine; never Render.                                                      |
 | **JSON API + contract**        | The bank's API and health checks, and its back office's orders, products, users, sign-in and RBAC-gated changes. OpenAPI 3.1 spec with `ajv` tests validating live responses against it.                                                                                                    |
@@ -119,7 +119,7 @@ Agent scenarios, per-category runs, and the rest are in
 | **CI**                         | Branch-first PR flow, pre-push hook, AI review gate, post-merge canary, scheduled regression, and version updates that merge themselves: Dependabot's Terraform providers and a weekly tools bot, each after its gates and, when needed, a real cluster.                                    |
 | **Security scan**              | OWASP ZAP scans the website (`/` and `/app`) on PRs that change it: passive and report only, never the test runner. `security-scan.yml`.                                                                                                                                                    |
 
-## Playground Bank
+## Sandbox Bank
 
 A practice site for testers, like ParaBank with a crypto exchange's look: fake
 money, real accounts, and 44 bugs planted on purpose. The Practice guide says
@@ -130,7 +130,7 @@ calendar a day at a time so scheduled payments come due. Try it
 [live](https://agents-playground-app.onrender.com/app), or open `/app` after
 `npm start`.
 
-For more info, see the [Playground Bank documentation](docs/features/playground-bank.md)
+For more info, see the [Sandbox Bank documentation](docs/features/sandbox-bank.md)
 and the [database documentation](docs/database.md).
 
 ## Kubernetes, Terraform and the canary
@@ -152,7 +152,7 @@ senior leader → pod plan → planner / generator or diagnostician → healer |
 
 Drift — a renamed control, slow or flaky data, a 4xx/5xx, a 401/403 — gets
 **healed**. By-design defects get **reported**. The distinction is the point.
-Their demos run on Playground Bank's own pages: the planted Refresh-to-Reload
+Their demos run on Sandbox Bank's own pages: the planted Refresh-to-Reload
 rename, a broken product page, an orders outage, and a price that breaks its
 API schema.
 
@@ -165,7 +165,8 @@ Someone needs to run your tests, and giving them repository access is the wrong
 answer. They sign in to a separate app instead, pick a suite in plain words, and
 watch it run on GitHub Actions. Reports chart two weeks of runs, and Triage
 ranks what fails, with similar known problems found by a keyword search (RAG,
-retrieval only).
+retrieval only). It runs [live](https://agents-playground-test-runner.onrender.com)
+on Render; signing in needs an account from the repository's owner.
 
 For more info, see the [test runner documentation](docs/features/test-runner.md)
 and the [test runner setup guide](docs/remote-test-runner.md).
@@ -225,7 +226,7 @@ For more info, see the [UI-only and Python tests documentation](docs/features/ui
 | Document                                                                                 | For                                                                 |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | [`docs/repo-guide.md`](docs/repo-guide.md)                                               | Full repo reference: every surface, path, test command, and CI rule |
-| [`docs/features/playground-bank.md`](docs/features/playground-bank.md)                   | Playground Bank: everything it does, with pictures                  |
+| [`docs/features/sandbox-bank.md`](docs/features/sandbox-bank.md)                         | Sandbox Bank: everything it does, with pictures                     |
 | [`docs/features/test-runner.md`](docs/features/test-runner.md)                           | The test runner: what a colleague sees, with pictures               |
 | [`docs/features/kubernetes.md`](docs/features/kubernetes.md)                             | The cluster, the canary, the infra bots, GitHub as code             |
 | [`docs/features/tracing.md`](docs/features/tracing.md)                                   | Tracing: one timeline from a request to its queries, in Jaeger      |

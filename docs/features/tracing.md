@@ -2,14 +2,14 @@
 
 [← Back to the README](../../README.md)
 
-Playground Bank can record what it does with each request, step by step, and
+Sandbox Bank can record what it does with each request, step by step, and
 show it as one timeline: the request on top, and every database query it ran
 underneath, each with its own time. It runs on your PC only, built from free,
 open-source parts: OpenTelemetry to record, Jaeger to show. It is off unless
 you switch it on.
 
 <p align="center">
-  <img src="../assets/tracing.gif" alt="Jaeger's list of Playground Bank traces, one sign-in with its database queries, the same payee delete refused and then allowed, and a test's own trace with its steps and the bank's spans" width="900" />
+  <img src="../assets/tracing.gif" alt="Jaeger's list of Sandbox Bank traces, one sign-in with its database queries, the same payee delete refused and then allowed, and a test's own trace with its steps and the bank's spans" width="900" />
 </p>
 <p align="center">
   <sub>The trace list, one sign-in and its queries, then a planted bug: the same delete with practice mode off (404, the query checks the owner) and on (200, the check is gone). Last, the same bug from its own test: the test's steps (blue) and the bank's spans (orange) in one trace. Recorded by <code>npm run media:record -- tracing</code>.</sub>
@@ -17,7 +17,7 @@ you switch it on.
 
 ```mermaid
 flowchart LR
-  test["A test<br/>(npm run test:traced)<br/>its own trace id"] -- "traceparent header" --> bank["Playground Bank<br/>one span per request"]
+  test["A test<br/>(npm run test:traced)<br/>its own trace id"] -- "traceparent header" --> bank["Sandbox Bank<br/>one span per request"]
   bank --> queries["one span per<br/>database query"]
   test -- "its steps, by the reporter" --> jaeger["Jaeger on your PC<br/>127.0.0.1:16686"]
   bank -- "OTLP over HTTP" --> jaeger

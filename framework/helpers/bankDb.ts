@@ -1,6 +1,9 @@
+// Node's file and path tools, to read the migration files.
+import fs from "node:fs";
+import path from "node:path";
 // The bank's own database layer and its migrations.
 import { createDatabase } from "../../bank/db.js";
-import { runMigrations } from "../../bank/migrate.js";
+import { migrationFiles, runMigrations } from "../../bank/migrate.js";
 // A new user, and their two starter accounts.
 import { createUser } from "../../bank/accounts.js";
 import { listAccounts, openStarterAccounts } from "../../bank/money.js";
@@ -10,9 +13,11 @@ import { PASSWORD, uniqueEmail } from "./bank";
 import { fact } from "../fixtures/resultBlock";
 
 // For tests that drive the bank's own modules with no server: a fresh
-// Playground Bank database (PGlite, in memory, every migration applied), a
+// Sandbox Bank database (PGlite, in memory, every migration applied), a
 // customer in it, and a database whose "save the answer" step fails once.
-// Used by tests/e2e/app/bank-retry-safety.spec.ts (feedback-fixes plan, Part 1).
+// Used by tests/e2e/app/bank-retry-safety.spec.ts (feedback-fixes plan, Part 1),
+// and by tests/e2e/app/bank-sandbox-name.spec.ts for a bank from before a
+// migration (bankBefore).
 
 // The bank's small database interface (bank/db.js): query, exec, transaction.
 export type BankDb = {
@@ -29,6 +34,39 @@ export type BankDb = {
 export async function freshBank(): Promise<BankDb> {
   const db = (await createDatabase("")) as BankDb;
   await runMigrations(db);
+  return db;
+}
+
+// A bank as it stood before one migration: every file numbered below
+// `version` applied and recorded the way bank/migrate.js does it, the rest
+// not. A test adds the rows an older bank held, then calls runMigrations,
+// which runs only the newer files, the way the next deploy would.
+export async function bankBefore(version: number): Promise<BankDb> {
+  const db = (await createDatabase("")) as BankDb;
+  // The same record table runMigrations makes.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS bank_schema_migrations (
+      version integer PRIMARY KEY,
+      name text NOT NULL,
+      applied_at timestamptz NOT NULL DEFAULT now()
+    )
+  `);
+  const folder = path.join(__dirname, "..", "..", "bank", "migrations");
+  for (const file of migrationFiles() as string[]) {
+    const number = Number(file.slice(0, 3));
+    if (number >= version) {
+      break;
+    }
+    const sql = fs.readFileSync(path.join(folder, file), "utf8");
+    await db.transaction(async (tx) => {
+      await tx.exec(sql);
+      await tx.query(
+        "INSERT INTO bank_schema_migrations (version, name) VALUES ($1, $2)",
+        [number, file],
+      );
+    });
+  }
+  fact("bank", `migrations below ${version} applied`);
   return db;
 }
 

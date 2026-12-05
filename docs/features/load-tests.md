@@ -2,7 +2,7 @@
 
 [← Back to the README](../../README.md)
 
-How fast Playground Bank stays when many people use it at once, and whether
+How fast Sandbox Bank stays when many people use it at once, and whether
 its money still adds up afterwards. [k6](https://k6.io) (Grafana's free load
 tester, version 2.4.0) plays the people; a small Node script starts a fresh
 bank, runs one stage, and checks the money when it ends. Run it on your PC,

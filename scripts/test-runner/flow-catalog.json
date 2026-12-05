@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "discovery": "playwright",
   "totals": {
-    "flows": 274,
-    "specFiles": 135,
-    "e2eTests": 730,
+    "flows": 275,
+    "specFiles": 136,
+    "e2eTests": 733,
     "visualTests": 1,
     "unitTestFiles": 6,
     "pythonTests": 12
@@ -66,7 +66,7 @@
       "specs": [],
       "grep": null,
       "path": null,
-      "testCount": 730,
+      "testCount": 733,
       "maxShards": 8,
       "needsApp": true,
       "tags": [
@@ -107,11 +107,12 @@
       "specs": [
         "tests/e2e/app/api-",
         "tests/e2e/app/bank-retry-safety.spec.ts",
+        "tests/e2e/app/bank-sandbox-name.spec.ts",
         "tests/e2e/contracts"
       ],
       "grep": null,
       "path": null,
-      "testCount": 240,
+      "testCount": 243,
       "maxShards": 4,
       "needsApp": true,
       "tags": [
@@ -478,7 +479,7 @@
       "kind": "spec",
       "name": "app:api-bank-bills-loans",
       "description": "13 checks in tests/e2e/app/api-bank-bills-loans.spec.ts; under a minute",
-      "summary": "Playground Bank bill pay and loans: status codes, the money rules and the OpenAPI contract.",
+      "summary": "Sandbox Bank bill pay and loans: status codes, the money rules and the OpenAPI contract.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -538,7 +539,7 @@
       "kind": "spec",
       "name": "app:api-bank-connected",
       "description": "9 checks in tests/e2e/app/api-bank-connected.spec.ts; under a minute",
-      "summary": "Playground Bank connected flows: what one person does shows up for another.",
+      "summary": "Sandbox Bank connected flows: what one person does shows up for another.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -578,7 +579,7 @@
       "kind": "spec",
       "name": "app:api-bank-graphql",
       "description": "21 checks in tests/e2e/app/api-bank-graphql.spec.ts; 1-2 minutes",
-      "summary": "Playground Bank's GraphQL API at POST /api/bank/graphql.",
+      "summary": "Sandbox Bank's GraphQL API at POST /api/bank/graphql.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -678,7 +679,7 @@
       "kind": "spec",
       "name": "app:api-bank-money",
       "description": "16 checks in tests/e2e/app/api-bank-money.spec.ts; under a minute",
-      "summary": "Playground Bank money (/api/bank/accounts, /transfers, ...): status codes, the rules that keep money from being created or lost, and the OpenAPI contract.",
+      "summary": "Sandbox Bank money (/api/bank/accounts, /transfers, ...): status codes, the rules that keep money from being created or lost, and the OpenAPI contract.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -838,7 +839,7 @@
       "kind": "spec",
       "name": "app:api-bank",
       "description": "8 checks in tests/e2e/app/api-bank.spec.ts; under a minute",
-      "summary": "Playground Bank's API (/api/bank/*): status codes, role rules and the OpenAPI contract.",
+      "summary": "Sandbox Bank's API (/api/bank/*): status codes, role rules and the OpenAPI contract.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1038,7 +1039,7 @@
       "kind": "spec",
       "name": "app:bank-money-bugs",
       "description": "18 checks in tests/e2e/app/bank-money-bugs.spec.ts; under a minute",
-      "summary": "Playground Bank's planted money bugs (REPORT: by design, never \"fixed\").",
+      "summary": "Sandbox Bank's planted money bugs (REPORT: by design, never \"fixed\").",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1106,6 +1107,26 @@
       ],
       "grep": null,
       "path": "tests/e2e/app/bank-rules-bugs.spec.ts",
+      "testCount": 3,
+      "maxShards": 1,
+      "needsApp": true,
+      "tags": [
+        "app"
+      ]
+    },
+    {
+      "id": "spec-app-bank-sandbox-name",
+      "kind": "spec",
+      "name": "app:bank-sandbox-name",
+      "description": "3 checks in tests/e2e/app/bank-sandbox-name.spec.ts; seconds",
+      "summary": "Sandbox Bank's name everywhere: on the pages, in the demo emails (@sandboxbank.test) and on the house coin PLAY, named Sandbox.",
+      "area": "app",
+      "runner": "playwright",
+      "specs": [
+        "tests/e2e/app/bank-sandbox-name.spec.ts"
+      ],
+      "grep": null,
+      "path": "tests/e2e/app/bank-sandbox-name.spec.ts",
       "testCount": 3,
       "maxShards": 1,
       "needsApp": true,
@@ -1259,7 +1280,7 @@
       "kind": "spec",
       "name": "app:react-bank-accounts",
       "description": "13 checks in tests/e2e/app/react-bank-accounts.spec.ts; under a minute",
-      "summary": "Playground Bank, phase 2a: sign-up, log-in, profile, settings and the staff page, through the browser.",
+      "summary": "Sandbox Bank, phase 2a: sign-up, log-in, profile, settings and the staff page, through the browser.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1299,7 +1320,7 @@
       "kind": "spec",
       "name": "app:react-bank-bills-loans",
       "description": "10 checks in tests/e2e/app/react-bank-bills-loans.spec.ts; under a minute",
-      "summary": "Playground Bank bill pay and loans in the React app.",
+      "summary": "Sandbox Bank bill pay and loans in the React app.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1360,7 +1381,7 @@
       "kind": "spec",
       "name": "app:react-bank-connected",
       "description": "8 checks in tests/e2e/app/react-bank-connected.spec.ts; under a minute",
-      "summary": "Playground Bank connected flows in the React app: two people (or a customer and staff), each in their own browser, and what one does appears on the other's screens.",
+      "summary": "Sandbox Bank connected flows in the React app: two people (or a customer and staff), each in their own browser, and what one does appears on the other's screens.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1482,7 +1503,7 @@
       "kind": "spec",
       "name": "app:react-bank-locale",
       "description": "3 checks in tests/e2e/app/react-bank-locale.spec.ts; seconds",
-      "summary": "Playground Bank in the customer's own currency and number format (Settings: currency, and \"Language and date format\").",
+      "summary": "Sandbox Bank in the customer's own currency and number format (Settings: currency, and \"Language and date format\").",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1563,7 +1584,7 @@
       "kind": "spec",
       "name": "app:react-bank-mobile",
       "description": "8 checks in tests/e2e/app/react-bank-mobile.spec.ts; under a minute",
-      "summary": "Playground Bank on a phone: the ☰ menu and tables shown as cards, at an iPhone's 390 x 844.",
+      "summary": "Sandbox Bank on a phone: the ☰ menu and tables shown as cards, at an iPhone's 390 x 844.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1583,7 +1604,7 @@
       "kind": "spec",
       "name": "app:react-bank-money",
       "description": "16 checks in tests/e2e/app/react-bank-money.spec.ts; under a minute",
-      "summary": "Playground Bank money in the React app (/app/bank...).",
+      "summary": "Sandbox Bank money in the React app (/app/bank...).",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -1767,7 +1788,7 @@
       "kind": "spec",
       "name": "app:react-bank-shell",
       "description": "10 checks in tests/e2e/app/react-bank-shell.spec.ts; under a minute",
-      "summary": "Playground Bank, phase 1: the shared shell around every React page (sidebar, home hub, account menu), the gear shop and the About page.",
+      "summary": "Sandbox Bank, phase 1: the shared shell around every React page (sidebar, home hub, account menu), the gear shop and the About page.",
       "area": "app",
       "runner": "playwright",
       "specs": [
@@ -3190,17 +3211,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-bills-loans-playground-bank-bill-pay-api",
+      "id": "suite-app-api-bank-bills-loans-sandbox-bank-bill-pay-api",
       "kind": "suite",
-      "name": "app:api-bank-bills-loans > playground-bill",
-      "description": "6 checks in \"Playground Bank bill pay API\"; under a minute",
-      "title": "Playground Bank bill pay API",
+      "name": "app:api-bank-bills-loans > sandbox-bill",
+      "description": "6 checks in \"Sandbox Bank bill pay API\"; under a minute",
+      "title": "Sandbox Bank bill pay API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-bills-loans.spec.ts"
       ],
-      "grep": "Playground Bank bill pay API",
+      "grep": "Sandbox Bank bill pay API",
       "path": "tests/e2e/app/api-bank-bills-loans.spec.ts",
       "testCount": 6,
       "maxShards": 1,
@@ -3210,17 +3231,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-bills-loans-playground-bank-loans-api",
+      "id": "suite-app-api-bank-bills-loans-sandbox-bank-loans-api",
       "kind": "suite",
-      "name": "app:api-bank-bills-loans > playground",
-      "description": "7 checks in \"Playground Bank loans API\"; under a minute",
-      "title": "Playground Bank loans API",
+      "name": "app:api-bank-bills-loans > sandbox",
+      "description": "7 checks in \"Sandbox Bank loans API\"; under a minute",
+      "title": "Sandbox Bank loans API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-bills-loans.spec.ts"
       ],
-      "grep": "Playground Bank loans API",
+      "grep": "Sandbox Bank loans API",
       "path": "tests/e2e/app/api-bank-bills-loans.spec.ts",
       "testCount": 7,
       "maxShards": 1,
@@ -3250,17 +3271,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-connected-playground-bank-notifications-api",
+      "id": "suite-app-api-bank-connected-sandbox-bank-notifications-api",
       "kind": "suite",
-      "name": "app:api-bank > playground-notifications",
-      "description": "3 checks in \"Playground Bank notifications API\"; seconds",
-      "title": "Playground Bank notifications API",
+      "name": "app:api-bank > sandbox-notifications",
+      "description": "3 checks in \"Sandbox Bank notifications API\"; seconds",
+      "title": "Sandbox Bank notifications API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-connected.spec.ts"
       ],
-      "grep": "Playground Bank notifications API",
+      "grep": "Sandbox Bank notifications API",
       "path": "tests/e2e/app/api-bank-connected.spec.ts",
       "testCount": 3,
       "maxShards": 1,
@@ -3270,17 +3291,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-connected-playground-bank-money-requests-api",
+      "id": "suite-app-api-bank-connected-sandbox-bank-money-requests-api",
       "kind": "suite",
-      "name": "app:api-bank-connected > playground-money",
-      "description": "3 checks in \"Playground Bank money requests API\"; seconds",
-      "title": "Playground Bank money requests API",
+      "name": "app:api-bank-connected > sandbox-money",
+      "description": "3 checks in \"Sandbox Bank money requests API\"; seconds",
+      "title": "Sandbox Bank money requests API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-connected.spec.ts"
       ],
-      "grep": "Playground Bank money requests API",
+      "grep": "Sandbox Bank money requests API",
       "path": "tests/e2e/app/api-bank-connected.spec.ts",
       "testCount": 3,
       "maxShards": 1,
@@ -3290,17 +3311,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-connected-playground-bank-support-api",
+      "id": "suite-app-api-bank-connected-sandbox-bank-support-api",
       "kind": "suite",
-      "name": "app:api-bank-connected > playground-support",
-      "description": "3 checks in \"Playground Bank support API\"; seconds",
-      "title": "Playground Bank support API",
+      "name": "app:api-bank-connected > sandbox-support",
+      "description": "3 checks in \"Sandbox Bank support API\"; seconds",
+      "title": "Sandbox Bank support API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-connected.spec.ts"
       ],
-      "grep": "Playground Bank support API",
+      "grep": "Sandbox Bank support API",
       "path": "tests/e2e/app/api-bank-connected.spec.ts",
       "testCount": 3,
       "maxShards": 1,
@@ -3310,17 +3331,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-graphql-more-playground-bank-graphql-cards-orders-alerts-keys-pages",
+      "id": "suite-app-api-bank-graphql-more-sandbox-bank-graphql-cards-orders-alerts-keys-pages",
       "kind": "suite",
-      "name": "app:api-bank-graphql-more > playground-graph",
-      "description": "9 checks in \"Playground Bank GraphQL: cards, orders, alerts, keys, pages\"; under a minute",
-      "title": "Playground Bank GraphQL: cards, orders, alerts, keys, pages",
+      "name": "app:api-bank-graphql-more > sandbox-graph",
+      "description": "9 checks in \"Sandbox Bank GraphQL: cards, orders, alerts, keys, pages\"; under a minute",
+      "title": "Sandbox Bank GraphQL: cards, orders, alerts, keys, pages",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-graphql-more.spec.ts"
       ],
-      "grep": "Playground Bank GraphQL: cards, orders, alerts, keys, pages",
+      "grep": "Sandbox Bank GraphQL: cards, orders, alerts, keys, pages",
       "path": "tests/e2e/app/api-bank-graphql-more.spec.ts",
       "testCount": 9,
       "maxShards": 1,
@@ -3330,17 +3351,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-graphql-playground-bank-graphql-api",
+      "id": "suite-app-api-bank-graphql-sandbox-bank-graphql-api",
       "kind": "suite",
-      "name": "app:api-bank-graphql > playground-graph",
-      "description": "21 checks in \"Playground Bank GraphQL API\"; 1-2 minutes",
-      "title": "Playground Bank GraphQL API",
+      "name": "app:api-bank-graphql > sandbox-graph",
+      "description": "21 checks in \"Sandbox Bank GraphQL API\"; 1-2 minutes",
+      "title": "Sandbox Bank GraphQL API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-graphql.spec.ts"
       ],
-      "grep": "Playground Bank GraphQL API",
+      "grep": "Sandbox Bank GraphQL API",
       "path": "tests/e2e/app/api-bank-graphql.spec.ts",
       "testCount": 21,
       "maxShards": 1,
@@ -3390,17 +3411,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-loan-rate-playground-bank-loan-pricing",
+      "id": "suite-app-api-bank-loan-rate-sandbox-bank-loan-pricing",
       "kind": "suite",
-      "name": "app:api-bank-loan-rate > playground-pricing",
-      "description": "7 checks in \"Playground Bank loan pricing\"; under a minute",
-      "title": "Playground Bank loan pricing",
+      "name": "app:api-bank-loan-rate > sandbox-pricing",
+      "description": "7 checks in \"Sandbox Bank loan pricing\"; under a minute",
+      "title": "Sandbox Bank loan pricing",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-loan-rate.spec.ts"
       ],
-      "grep": "Playground Bank loan pricing",
+      "grep": "Sandbox Bank loan pricing",
       "path": "tests/e2e/app/api-bank-loan-rate.spec.ts",
       "testCount": 7,
       "maxShards": 1,
@@ -3410,17 +3431,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-market-playground-bank-market-api",
+      "id": "suite-app-api-bank-market-sandbox-bank-market-api",
       "kind": "suite",
-      "name": "app:api-bank-market > playground",
-      "description": "12 checks in \"Playground Bank market API\"; under a minute",
-      "title": "Playground Bank market API",
+      "name": "app:api-bank-market > sandbox",
+      "description": "12 checks in \"Sandbox Bank market API\"; under a minute",
+      "title": "Sandbox Bank market API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-market.spec.ts"
       ],
-      "grep": "Playground Bank market API",
+      "grep": "Sandbox Bank market API",
       "path": "tests/e2e/app/api-bank-market.spec.ts",
       "testCount": 12,
       "maxShards": 1,
@@ -3430,17 +3451,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-money-playground-bank-money-api",
+      "id": "suite-app-api-bank-money-sandbox-bank-money-api",
       "kind": "suite",
-      "name": "app:api-bank-money > playground",
-      "description": "16 checks in \"Playground Bank money API\"; under a minute",
-      "title": "Playground Bank money API",
+      "name": "app:api-bank-money > sandbox",
+      "description": "16 checks in \"Sandbox Bank money API\"; under a minute",
+      "title": "Sandbox Bank money API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-money.spec.ts"
       ],
-      "grep": "Playground Bank money API",
+      "grep": "Sandbox Bank money API",
       "path": "tests/e2e/app/api-bank-money.spec.ts",
       "testCount": 16,
       "maxShards": 1,
@@ -3610,17 +3631,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-trading-playground-bank-trading-api",
+      "id": "suite-app-api-bank-trading-sandbox-bank-trading-api",
       "kind": "suite",
-      "name": "app:api-bank-trading > playground",
-      "description": "13 checks in \"Playground Bank trading API\"; under a minute",
-      "title": "Playground Bank trading API",
+      "name": "app:api-bank-trading > sandbox",
+      "description": "13 checks in \"Sandbox Bank trading API\"; under a minute",
+      "title": "Sandbox Bank trading API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-trading.spec.ts"
       ],
-      "grep": "Playground Bank trading API",
+      "grep": "Sandbox Bank trading API",
       "path": "tests/e2e/app/api-bank-trading.spec.ts",
       "testCount": 13,
       "maxShards": 1,
@@ -3630,17 +3651,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-wallet-playground-bank-wallet-api",
+      "id": "suite-app-api-bank-wallet-sandbox-bank-wallet-api",
       "kind": "suite",
-      "name": "app:api-bank-wallet > playground",
-      "description": "14 checks in \"Playground Bank wallet API\"; under a minute",
-      "title": "Playground Bank wallet API",
+      "name": "app:api-bank-wallet > sandbox",
+      "description": "14 checks in \"Sandbox Bank wallet API\"; under a minute",
+      "title": "Sandbox Bank wallet API",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank-wallet.spec.ts"
       ],
-      "grep": "Playground Bank wallet API",
+      "grep": "Sandbox Bank wallet API",
       "path": "tests/e2e/app/api-bank-wallet.spec.ts",
       "testCount": 14,
       "maxShards": 1,
@@ -3650,17 +3671,17 @@
       ]
     },
     {
-      "id": "suite-app-api-bank-playground-bank-api-api-bank",
+      "id": "suite-app-api-bank-sandbox-bank-api-api-bank",
       "kind": "suite",
-      "name": "app:api-bank > playground",
-      "description": "8 checks in \"Playground Bank API (/api/bank)\"; under a minute",
-      "title": "Playground Bank API (/api/bank)",
+      "name": "app:api-bank > sandbox",
+      "description": "8 checks in \"Sandbox Bank API (/api/bank)\"; under a minute",
+      "title": "Sandbox Bank API (/api/bank)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/api-bank.spec.ts"
       ],
-      "grep": "Playground Bank API \\(/api/bank\\)",
+      "grep": "Sandbox Bank API \\(/api/bank\\)",
       "path": "tests/e2e/app/api-bank.spec.ts",
       "testCount": 8,
       "maxShards": 1,
@@ -3830,17 +3851,17 @@
       ]
     },
     {
-      "id": "suite-app-bank-money-bugs-playground-bank-planted-money-bugs",
+      "id": "suite-app-bank-money-bugs-sandbox-bank-planted-money-bugs",
       "kind": "suite",
-      "name": "app:bank-money-bugs > playground-planted",
-      "description": "18 checks in \"Playground Bank planted money bugs\"; under a minute",
-      "title": "Playground Bank planted money bugs",
+      "name": "app:bank-money-bugs > sandbox-planted",
+      "description": "18 checks in \"Sandbox Bank planted money bugs\"; under a minute",
+      "title": "Sandbox Bank planted money bugs",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/bank-money-bugs.spec.ts"
       ],
-      "grep": "Playground Bank planted money bugs",
+      "grep": "Sandbox Bank planted money bugs",
       "path": "tests/e2e/app/bank-money-bugs.spec.ts",
       "testCount": 18,
       "maxShards": 1,
@@ -3971,17 +3992,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-accounts-playground-bank-accounts-app",
+      "id": "suite-app-react-bank-accounts-sandbox-bank-accounts-app",
       "kind": "suite",
-      "name": "app:react-bank-accounts > playground",
-      "description": "13 checks in \"Playground Bank accounts (/app)\"; under a minute",
-      "title": "Playground Bank accounts (/app)",
+      "name": "app:react-bank-accounts > sandbox",
+      "description": "13 checks in \"Sandbox Bank accounts (/app)\"; under a minute",
+      "title": "Sandbox Bank accounts (/app)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-accounts.spec.ts"
       ],
-      "grep": "Playground Bank accounts \\(/app\\)",
+      "grep": "Sandbox Bank accounts \\(/app\\)",
       "path": "tests/e2e/app/react-bank-accounts.spec.ts",
       "testCount": 13,
       "maxShards": 1,
@@ -4011,17 +4032,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-bills-loans-playground-bank-bill-pay-app-bank-bills",
+      "id": "suite-app-react-bank-bills-loans-sandbox-bank-bill-pay-app-bank-bills",
       "kind": "suite",
-      "name": "app:react-bank-bills-loans > playground-bill",
-      "description": "4 checks in \"Playground Bank bill pay (/app/bank/bills)\"; under a minute",
-      "title": "Playground Bank bill pay (/app/bank/bills)",
+      "name": "app:react-bank-bills-loans > sandbox-bill",
+      "description": "4 checks in \"Sandbox Bank bill pay (/app/bank/bills)\"; under a minute",
+      "title": "Sandbox Bank bill pay (/app/bank/bills)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-bills-loans.spec.ts"
       ],
-      "grep": "Playground Bank bill pay \\(/app/bank/bills\\)",
+      "grep": "Sandbox Bank bill pay \\(/app/bank/bills\\)",
       "path": "tests/e2e/app/react-bank-bills-loans.spec.ts",
       "testCount": 4,
       "maxShards": 1,
@@ -4031,17 +4052,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-bills-loans-playground-bank-loans-app-bank-loans-app-admin-loans",
+      "id": "suite-app-react-bank-bills-loans-sandbox-bank-loans-app-bank-loans-app-admin-loans",
       "kind": "suite",
-      "name": "app:react-bank-bills > playground-admin",
-      "description": "6 checks in \"Playground Bank loans (/app/bank/loans, /app/admin/loans)\"; under a minute",
-      "title": "Playground Bank loans (/app/bank/loans, /app/admin/loans)",
+      "name": "app:react-bank-bills-loans > sandbox-admin",
+      "description": "6 checks in \"Sandbox Bank loans (/app/bank/loans, /app/admin/loans)\"; under a minute",
+      "title": "Sandbox Bank loans (/app/bank/loans, /app/admin/loans)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-bills-loans.spec.ts"
       ],
-      "grep": "Playground Bank loans \\(/app/bank/loans, /app/admin/loans\\)",
+      "grep": "Sandbox Bank loans \\(/app/bank/loans, /app/admin/loans\\)",
       "path": "tests/e2e/app/react-bank-bills-loans.spec.ts",
       "testCount": 6,
       "maxShards": 1,
@@ -4092,17 +4113,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-connected-playground-bank-connected-flows-app",
+      "id": "suite-app-react-bank-connected-sandbox-bank-connected-flows-app",
       "kind": "suite",
-      "name": "app:react-bank-connected > playground-flows",
-      "description": "8 checks in \"Playground Bank connected flows (/app)\"; under a minute",
-      "title": "Playground Bank connected flows (/app)",
+      "name": "app:react-bank-connected > sandbox-flows",
+      "description": "8 checks in \"Sandbox Bank connected flows (/app)\"; under a minute",
+      "title": "Sandbox Bank connected flows (/app)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-connected.spec.ts"
       ],
-      "grep": "Playground Bank connected flows \\(/app\\)",
+      "grep": "Sandbox Bank connected flows \\(/app\\)",
       "path": "tests/e2e/app/react-bank-connected.spec.ts",
       "testCount": 8,
       "maxShards": 1,
@@ -4173,17 +4194,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-graphql-playground-bank-graphql-explorer",
+      "id": "suite-app-react-bank-graphql-sandbox-bank-graphql-explorer",
       "kind": "suite",
-      "name": "app:react-bank-graphql > playground-graph",
-      "description": "8 checks in \"Playground Bank GraphQL explorer\"; under a minute",
-      "title": "Playground Bank GraphQL explorer",
+      "name": "app:react-bank-graphql > sandbox-graph",
+      "description": "8 checks in \"Sandbox Bank GraphQL explorer\"; under a minute",
+      "title": "Sandbox Bank GraphQL explorer",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-graphql.spec.ts"
       ],
-      "grep": "Playground Bank GraphQL explorer",
+      "grep": "Sandbox Bank GraphQL explorer",
       "path": "tests/e2e/app/react-bank-graphql.spec.ts",
       "testCount": 8,
       "maxShards": 1,
@@ -4234,17 +4255,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-locale-playground-bank-in-the-customer-s-own-format",
+      "id": "suite-app-react-bank-locale-sandbox-bank-in-the-customer-s-own-format",
       "kind": "suite",
-      "name": "app:react-bank-locale > playground-customer",
-      "description": "3 checks in \"Playground Bank in the customer's own format\"; seconds",
-      "title": "Playground Bank in the customer's own format",
+      "name": "app:react-bank-locale > sandbox-customer",
+      "description": "3 checks in \"Sandbox Bank in the customer's own format\"; seconds",
+      "title": "Sandbox Bank in the customer's own format",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-locale.spec.ts"
       ],
-      "grep": "Playground Bank in the customer's own format",
+      "grep": "Sandbox Bank in the customer's own format",
       "path": "tests/e2e/app/react-bank-locale.spec.ts",
       "testCount": 3,
       "maxShards": 1,
@@ -4274,17 +4295,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-market-playground-bank-markets",
+      "id": "suite-app-react-bank-market-sandbox-bank-markets",
       "kind": "suite",
-      "name": "app:react-bank-market > playground-markets",
-      "description": "8 checks in \"Playground Bank markets\"; under a minute",
-      "title": "Playground Bank markets",
+      "name": "app:react-bank-market > sandbox-markets",
+      "description": "8 checks in \"Sandbox Bank markets\"; under a minute",
+      "title": "Sandbox Bank markets",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-market.spec.ts"
       ],
-      "grep": "Playground Bank markets",
+      "grep": "Sandbox Bank markets",
       "path": "tests/e2e/app/react-bank-market.spec.ts",
       "testCount": 8,
       "maxShards": 1,
@@ -4315,17 +4336,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-mobile-playground-bank-on-a-phone-390-px",
+      "id": "suite-app-react-bank-mobile-sandbox-bank-on-a-phone-390-px",
       "kind": "suite",
-      "name": "app:react-bank-mobile > playground-on",
-      "description": "7 checks in \"Playground Bank on a phone (390 px)\"; under a minute",
-      "title": "Playground Bank on a phone (390 px)",
+      "name": "app:react-bank-mobile > sandbox-on",
+      "description": "7 checks in \"Sandbox Bank on a phone (390 px)\"; under a minute",
+      "title": "Sandbox Bank on a phone (390 px)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-mobile.spec.ts"
       ],
-      "grep": "Playground Bank on a phone \\(390 px\\)",
+      "grep": "Sandbox Bank on a phone \\(390 px\\)",
       "path": "tests/e2e/app/react-bank-mobile.spec.ts",
       "testCount": 7,
       "maxShards": 1,
@@ -4335,17 +4356,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-mobile-playground-bank-on-a-wide-screen",
+      "id": "suite-app-react-bank-mobile-sandbox-bank-on-a-wide-screen",
       "kind": "suite",
-      "name": "app:react-bank-mobile > playground-on-wide",
-      "description": "1 check in \"Playground Bank on a wide screen\"; seconds",
-      "title": "Playground Bank on a wide screen",
+      "name": "app:react-bank-mobile > sandbox-on-wide",
+      "description": "1 check in \"Sandbox Bank on a wide screen\"; seconds",
+      "title": "Sandbox Bank on a wide screen",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-mobile.spec.ts"
       ],
-      "grep": "Playground Bank on a wide screen",
+      "grep": "Sandbox Bank on a wide screen",
       "path": "tests/e2e/app/react-bank-mobile.spec.ts",
       "testCount": 1,
       "maxShards": 1,
@@ -4355,17 +4376,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-money-playground-bank-money-app-bank",
+      "id": "suite-app-react-bank-money-sandbox-bank-money-app-bank",
       "kind": "suite",
-      "name": "app:react-bank-money > playground",
-      "description": "16 checks in \"Playground Bank money (/app/bank)\"; under a minute",
-      "title": "Playground Bank money (/app/bank)",
+      "name": "app:react-bank-money > sandbox",
+      "description": "16 checks in \"Sandbox Bank money (/app/bank)\"; under a minute",
+      "title": "Sandbox Bank money (/app/bank)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-money.spec.ts"
       ],
-      "grep": "Playground Bank money \\(/app/bank\\)",
+      "grep": "Sandbox Bank money \\(/app/bank\\)",
       "path": "tests/e2e/app/react-bank-money.spec.ts",
       "testCount": 16,
       "maxShards": 1,
@@ -4539,17 +4560,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-shell-playground-bank-shell-app",
+      "id": "suite-app-react-bank-shell-sandbox-bank-shell-app",
       "kind": "suite",
-      "name": "app:react-bank-shell > playground",
-      "description": "10 checks in \"Playground Bank shell (/app)\"; under a minute",
-      "title": "Playground Bank shell (/app)",
+      "name": "app:react-bank-shell > sandbox",
+      "description": "10 checks in \"Sandbox Bank shell (/app)\"; under a minute",
+      "title": "Sandbox Bank shell (/app)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-shell.spec.ts"
       ],
-      "grep": "Playground Bank shell \\(/app\\)",
+      "grep": "Sandbox Bank shell \\(/app\\)",
       "path": "tests/e2e/app/react-bank-shell.spec.ts",
       "testCount": 10,
       "maxShards": 1,
@@ -4684,17 +4705,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-trading-playground-bank-trading-app-markets-app-portfolio",
+      "id": "suite-app-react-bank-trading-sandbox-bank-trading-app-markets-app-portfolio",
       "kind": "suite",
-      "name": "app:react-bank-trading > playground-markets",
-      "description": "8 checks in \"Playground Bank trading (/app/markets, /app/portfolio)\"; under a minute",
-      "title": "Playground Bank trading (/app/markets, /app/portfolio)",
+      "name": "app:react-bank-trading > sandbox-markets",
+      "description": "8 checks in \"Sandbox Bank trading (/app/markets, /app/portfolio)\"; under a minute",
+      "title": "Sandbox Bank trading (/app/markets, /app/portfolio)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-trading.spec.ts"
       ],
-      "grep": "Playground Bank trading \\(/app/markets, /app/portfolio\\)",
+      "grep": "Sandbox Bank trading \\(/app/markets, /app/portfolio\\)",
       "path": "tests/e2e/app/react-bank-trading.spec.ts",
       "testCount": 8,
       "maxShards": 1,
@@ -4725,17 +4746,17 @@
       ]
     },
     {
-      "id": "suite-app-react-bank-wallet-playground-bank-wallet-app-wallet",
+      "id": "suite-app-react-bank-wallet-sandbox-bank-wallet-app-wallet",
       "kind": "suite",
-      "name": "app:react-bank-wallet > playground",
-      "description": "10 checks in \"Playground Bank wallet (/app/wallet)\"; under a minute",
-      "title": "Playground Bank wallet (/app/wallet)",
+      "name": "app:react-bank-wallet > sandbox",
+      "description": "10 checks in \"Sandbox Bank wallet (/app/wallet)\"; under a minute",
+      "title": "Sandbox Bank wallet (/app/wallet)",
       "area": "app",
       "runner": "playwright",
       "specs": [
         "tests/e2e/app/react-bank-wallet.spec.ts"
       ],
-      "grep": "Playground Bank wallet \\(/app/wallet\\)",
+      "grep": "Sandbox Bank wallet \\(/app/wallet\\)",
       "path": "tests/e2e/app/react-bank-wallet.spec.ts",
       "testCount": 10,
       "maxShards": 1,

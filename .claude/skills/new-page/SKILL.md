@@ -6,7 +6,7 @@ allowed-tools: Read Write Edit Bash Glob
 
 The user wants to scaffold a new self-healing page. Page name: $ARGUMENTS
 
-The page is one of Playground Bank's pages under `web/src/pages/` (served at
+The page is one of Sandbox Bank's pages under `web/src/pages/` (served at
 `/app/...`). The original demo site's pages were removed on 2026-11-20.
 
 Before writing anything, read these files to understand the exact pattern:

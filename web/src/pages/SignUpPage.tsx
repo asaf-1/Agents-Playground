@@ -1,4 +1,4 @@
-// The Sign up page: a new Playground Bank account, checked here first, then by
+// The Sign up page: a new Sandbox Bank account, checked here first, then by
 // the server.
 
 // The form and its rules (Zod), the data cache, and the router.
@@ -158,7 +158,7 @@ export function SignUpPage() {
         description={
           <>
             <p className="page-sub">
-              A Playground Bank account takes a few seconds. Fake money only.
+              A Sandbox Bank account takes a few seconds. Fake money only.
             </p>
             {/* The limit, in the server's numbers; past it the form's error
                 says how long to wait. */}
@@ -215,8 +215,8 @@ export function SignUpPage() {
             {...register("acceptTerms")}
           />
           <span>
-            I understand Playground Bank is a practice site: the money is fake
-            and some bugs are planted on purpose.
+            I understand Sandbox Bank is a practice site: the money is fake and
+            some bugs are planted on purpose.
           </span>
         </label>
         {errors.acceptTerms && (

@@ -172,7 +172,7 @@ export function CategoryIcon({
   return <Category {...props} />;
 }
 
-// The Playground Bank mark: a token-shaped hexagon in the brand gradient.
+// The Sandbox Bank mark: a token-shaped hexagon in the brand gradient.
 export function LogoMark(props: IconProps) {
   // A unique id for the gradient.
   const gradient = useSvgId("logo");

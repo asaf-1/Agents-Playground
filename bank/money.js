@@ -594,11 +594,11 @@ async function recentActivity(db, userId, limit) {
 
 // The demo customers' accounts, with fixed numbers.
 const DEMO_MONEY = {
-  "maya@playgroundbank.test": [
+  "maya@sandboxbank.test": [
     { kind: "checking", name: "Checking", number: "PB-1000-0001" },
     { kind: "savings", name: "Savings", number: "PB-1000-0002" },
   ],
-  "lee@playgroundbank.test": [
+  "lee@sandboxbank.test": [
     { kind: "checking", name: "Checking", number: "PB-1000-0003" },
     { kind: "savings", name: "Savings", number: "PB-1000-0004" },
   ],

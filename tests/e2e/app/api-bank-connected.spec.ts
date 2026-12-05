@@ -23,7 +23,7 @@ import {
   signUpCustomer,
 } from "../../../framework/helpers/bank";
 
-// Playground Bank connected flows (phase 2c): what one person does shows up for
+// Sandbox Bank connected flows (phase 2c): what one person does shows up for
 // another. Each test signs up its own customers in separate request contexts;
 // staff actions use the demo Support or Admin.
 
@@ -54,7 +54,7 @@ async function notes(request: APIRequestContext) {
 }
 
 // Notifications: who gets told, and marking them read.
-test.describe("Playground Bank notifications API", () => {
+test.describe("Sandbox Bank notifications API", () => {
   // Money from another customer makes a notification; moving your own money doesn't.
   test("money from someone else notifies the recipient; your own moves don't", async ({
     request,
@@ -193,7 +193,7 @@ test.describe("Playground Bank notifications API", () => {
 });
 
 // Asking another customer for money, and how they answer.
-test.describe("Playground Bank money requests API", () => {
+test.describe("Sandbox Bank money requests API", () => {
   // Two new customers: the one asking (this test's `request`) and the payer
   // (their own context), each with their first account.
   async function pair(
@@ -433,7 +433,7 @@ test.describe("Playground Bank money requests API", () => {
 });
 
 // Support tickets between customers and staff.
-test.describe("Playground Bank support API", () => {
+test.describe("Sandbox Bank support API", () => {
   // A ticket about a transaction reaches the staff inbox, staff answer, the
   // customer replies, and only staff can mark it solved.
   test("a customer's ticket goes to the inbox, staff answer, it gets solved", async ({

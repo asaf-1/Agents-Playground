@@ -50,7 +50,7 @@ flowchart LR
   namespace, `:q` quits. It never prints the kubeconfig (it holds the
   cluster's admin key).
 - **The website's tests inside the cluster.** `npm run k8s:test:jobs` runs
-  the website's Playwright tests (649 of them; the repo's own checks in
+  the website's Playwright tests (652 of them; the repo's own checks in
   `tests/e2e/infra/` are left out) inside the cluster, next to the app, as
   seven Kubernetes Jobs named like the test runner's headings:
   `tests-bank-screens`, `tests-bank-api`, `tests-planted-faults`,

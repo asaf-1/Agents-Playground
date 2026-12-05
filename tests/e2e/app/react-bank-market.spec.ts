@@ -20,7 +20,7 @@ const MONEY = /^\$[\d,]+\.\d{2,6}$/;
 // A change as the page prints it, like +1.23% (the minus is a real minus sign).
 const PERCENT = /^[+−]?\d+\.\d{2}%$/;
 
-test.describe("Playground Bank markets", () => {
+test.describe("Sandbox Bank markets", () => {
   // The market lists all eight coins, each with a price, a change and a sparkline.
   test("lists every coin with a price, a change and a sparkline", async ({
     page,

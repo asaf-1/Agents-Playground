@@ -112,7 +112,7 @@ spec:
             failureThreshold: 3
 
           # The memory limit covers start-up, not the steady state. This
-          # Deployment sets no DATABASE_URL, so Playground Bank runs PGlite
+          # Deployment sets no DATABASE_URL, so Sandbox Bank runs PGlite
           # (Postgres compiled to WebAssembly) inside the process, and starting
           # it peaks at about 1 GB before settling near 400 MB. At 512Mi the
           # container was OOMKilled (exit 137) on every start and never became

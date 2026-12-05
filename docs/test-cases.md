@@ -6,7 +6,7 @@ Every test in the Playwright suite (`npm test`), in plain words: what it
 checks, and the result it expects. Then the bugs planted on purpose: where
 each one is, what goes wrong, and which tests catch it.
 
-**731 tests in 135 files · 44 planted bugs.**
+**734 tests in 136 files · 44 planted bugs.**
 
 Written by `npm run docs:tests` from the tests themselves: the note above
 each test, and its `expected(...)` line, which is what its [RESULT] block
@@ -15,14 +15,14 @@ a test.
 
 ## If someone asks
 
-- **"What do your tests cover?"** 731 tests over Playground Bank at `/app` and its APIs (accounts, money, cards, loans, trading, the shop, the back office, GraphQL), plus the API contracts, the AI agents' demos on the bank's pages, the infrastructure and the test framework itself. The areas are listed below with their counts.
+- **"What do your tests cover?"** 734 tests over Sandbox Bank at `/app` and its APIs (accounts, money, cards, loans, trading, the shop, the back office, GraphQL), plus the API contracts, the AI agents' demos on the bank's pages, the infrastructure and the test framework itself. The areas are listed below with their counts.
 - **"How do you know a test checks the right thing?"** Each test says in one line what it expects, and after it runs it prints a [RESULT] block with that line, every API call and its status, and the ids and amounts it used. The expected results on this page are those lines.
 - **"What is a planted bug?"** A bug put in on purpose, 44 of them, switched on for one session at a time (practice mode, or a test's own run key) and off for everyone else. Every one is named by at least one test; the list at the end shows which.
 - **"Why plant bugs?"** To prove the tests and the tools can find real problems: a test that never fails proves nothing.
 
 ## Contents
 
-- [app](#app): 584 tests
+- [app](#app): 587 tests
   - [`tests/e2e/app/api-bank-backoffice.spec.ts`](#file-testse2eappapi-bank-backofficespects): 7 tests
   - [`tests/e2e/app/api-bank-bills-loans.spec.ts`](#file-testse2eappapi-bank-bills-loansspects): 13 tests
   - [`tests/e2e/app/api-bank-cards.spec.ts`](#file-testse2eappapi-bank-cardsspects): 7 tests
@@ -56,6 +56,7 @@ a test.
   - [`tests/e2e/app/bank-order-bugs.spec.ts`](#file-testse2eappbank-order-bugsspects): 1 test
   - [`tests/e2e/app/bank-retry-safety.spec.ts`](#file-testse2eappbank-retry-safetyspects): 3 tests
   - [`tests/e2e/app/bank-rules-bugs.spec.ts`](#file-testse2eappbank-rules-bugsspects): 3 tests
+  - [`tests/e2e/app/bank-sandbox-name.spec.ts`](#file-testse2eappbank-sandbox-namespects): 3 tests
   - [`tests/e2e/app/bank-schedule-bugs.spec.ts`](#file-testse2eappbank-schedule-bugsspects): 1 test
   - [`tests/e2e/app/bank-security-bugs.spec.ts`](#file-testse2eappbank-security-bugsspects): 1 test
   - [`tests/e2e/app/bank-shop-bugs.spec.ts`](#file-testse2eappbank-shop-bugsspects): 4 tests
@@ -171,7 +172,7 @@ a test.
 
 ## app
 
-584 tests in 93 files.
+587 tests in 94 files.
 
 ### File: `tests/e2e/app/api-bank-backoffice.spec.ts`
 
@@ -1464,6 +1465,22 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
   - Checks: A refund with no history row: the books catch it.
   - Expected: with bankRefundNoEntry armed: the refund puts the money back but writes no shop_refund row; the books list the account, out by the order's total
 
+### File: `tests/e2e/app/bank-sandbox-name.spec.ts`
+
+3 tests in this file.
+
+What the file is about: Node's file, path and id tools.
+
+- **a bank from before the rename takes the new names, and the seed adds no second set of demo accounts**
+  - File: `tests/e2e/app/bank-sandbox-name.spec.ts`
+  - Expected: the four demo emails end @sandboxbank.test with the same ids; a visitor's account is untouched; the welcome, the role message, the shop line and the PLAY coin say Sandbox; seeding again adds no account
+- **a fresh bank starts as Sandbox Bank**
+  - File: `tests/e2e/app/bank-sandbox-name.spec.ts`
+  - Expected: after the start-up seed: the demo emails end @sandboxbank.test, Maya's welcome says Sandbox Bank, PLAY is named Sandbox, and no row names Playground
+- **the website and the test runner never say Playground**
+  - File: `tests/e2e/app/bank-sandbox-name.spec.ts`
+  - Expected: no 'Playground' and no 'playgroundbank' in the bank's pages, its server and API, or the test runner's pages
+
 ### File: `tests/e2e/app/bank-schedule-bugs.spec.ts`
 
 1 test in this file.
@@ -1779,7 +1796,7 @@ What the file is about: axe-core's Playwright runner, which checks a page for ac
 - **the demo customer reads a solved ticket and a welcome note**
   - File: `tests/e2e/app/react-bank-connected.spec.ts`
   - Checks: The demo customer has a welcome notification and one solved, read-only ticket.
-  - Expected: 'Welcome to Playground Bank' in notifications; the support demo note, no form; the first ticket Solved with 3 messages, read-only
+  - Expected: 'Welcome to Sandbox Bank' in notifications; the support demo note, no form; the first ticket Solved with 3 messages, read-only
 - **customers can't open the Support inbox**
   - File: `tests/e2e/app/react-bank-connected.spec.ts`
   - Checks: A customer is refused the staff Support inbox, and only has the Support link.
@@ -1900,7 +1917,7 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
 
 3 tests in this file.
 
-What the file is about: Playground Bank in the customer's own currency and number format (Settings: currency, and "Language and date format"). Found by the bug hunt with Claude on 2026-11-14, and not planted (both still happened with practice mode off): with EUR and de-DE the transfer form wrote money as "17.771,30 €" but refused "250,00", and the price ticker and the product list showed dollars while the rest of the site showed euros.
+What the file is about: Sandbox Bank in the customer's own currency and number format (Settings: currency, and "Language and date format"). Found by the bug hunt with Claude on 2026-11-14, and not planted (both still happened with practice mode off): with EUR and de-DE the transfer form wrote money as "17.771,30 €" but refused "250,00", and the price ticker and the product list showed dollars while the rest of the site showed euros.
 
 - **a German amount (250,00) goes through the transfer form**
   - File: `tests/e2e/app/react-bank-locale.spec.ts`
@@ -3006,11 +3023,11 @@ What the file is about: Playwright's test tools, with the [RESULT] block printed
 - **renders the React home surface and navigates client-side**
   - File: `tests/e2e/app/react-shell.spec.ts`
   - Checks: The home page renders, and the About link moves to /app/about in the browser.
-  - Expected: app-root visible with its heading; About link goes to /app/about
+  - Expected: app-root visible with its heading 'Agents-Sandbox'; About link goes to /app/about
 - **serves the SPA index on a deep client route (server fallback)**
   - File: `tests/e2e/app/react-shell.spec.ts`
   - Checks: Opening /app/about directly still works: the server sends the app's page.
-  - Expected: app-about visible, heading 'About Playground Bank'
+  - Expected: app-about visible, heading 'About Sandbox Bank'
 
 ### File: `tests/e2e/app/react-users-delete.spec.ts`
 
@@ -3971,7 +3988,7 @@ What the file is about: Playwright's test tools as `setup`, with the [RESULT] bl
 
 1 test in this file.
 
-What the file is about: tests/e2e/seed.spec.ts Seed for the official Playwright agents (planner / generator / healer). Its ONLY job: leave the app on a known, warm page so that when the MCP runs this file (planner_setup_page / generator_setup_page) with pauseAtEnd, the agent drives a deterministic live page: Playground Bank's home at /app. It captures NO credentials and needs NO storageState: determinism comes from the bank's own seed data and from each test's own runKey and customer. Keep this side-effect-only: NO business assertions (they belong in tests). (Until 2026-11-20 it warmed the original demo site, removed that day.)
+What the file is about: tests/e2e/seed.spec.ts Seed for the official Playwright agents (planner / generator / healer). Its ONLY job: leave the app on a known, warm page so that when the MCP runs this file (planner_setup_page / generator_setup_page) with pauseAtEnd, the agent drives a deterministic live page: Sandbox Bank's home at /app. It captures NO credentials and needs NO storageState: determinism comes from the bank's own seed data and from each test's own runKey and customer. Keep this side-effect-only: NO business assertions (they belong in tests). (Until 2026-11-20 it warmed the original demo site, removed that day.)
 
 - **seed**
   - File: `tests/e2e/seed.spec.ts`
