@@ -226,20 +226,22 @@ function filesUnder(dir: string): string[] {
 
 test("the website and the test runner never say Playground", async () => {
   expected(
-    "no 'Playground' and no 'playgroundbank' in the bank's pages, its server and API, or the test runner's pages",
+    "no 'Playground', 'playgroundbank' or 'playground-bank' in the bank's pages, its server and API, its tracing scripts, or the test runner's pages",
   );
-  // What a visitor's browser or the API docs can show. The old migration files
-  // are history and are not read; lower-case `agents-playground` (the Render
-  // addresses and the cluster's names) does not match.
-  // Text files only: the runner's folder also holds its fonts.
+  // What a visitor's browser, the API docs or Jaeger can show: the tracing
+  // service name was `playground-bank` until 2026-12-05 and showed on every
+  // trace. The old migration files are history and are not read; lower-case
+  // `agents-playground` (the Render addresses and the cluster's names) does
+  // not match. Text files only: the runner's folder also holds its fonts.
   const files = [
     "web/index.html",
     "server.js",
     "test-runner/server.js",
     ...filesUnder("web/src"),
     ...filesUnder("test-runner/public"),
+    ...filesUnder("scripts/tracing"),
     ...fs.readdirSync(path.join(ROOT, "bank")).map((name) => `bank/${name}`),
-  ].filter((rel) => /\.(html|css|js|ts|tsx|json)$/.test(rel));
+  ].filter((rel) => /\.(html|css|js|ts|tsx|json|yaml)$/.test(rel));
   fact("files read", files.length);
 
   const found = files.flatMap((rel) =>
@@ -247,7 +249,7 @@ test("the website and the test runner never say Playground", async () => {
       .readFileSync(path.join(ROOT, rel), "utf8")
       .split("\n")
       .flatMap((line, index) =>
-        /Playground|playgroundbank/.test(line)
+        /Playground|playgroundbank|playground-bank/.test(line)
           ? [`${rel}:${index + 1}: ${line.trim()}`]
           : [],
       ),

@@ -9,7 +9,9 @@ import {
 // The sidebar's groups that fold away (web/src/components/Layout.tsx): Money,
 // Exchange, Shop, Back office, You and Developers start shut, except the one
 // holding the page you are on; a heading opens and shuts its group; what you
-// open is remembered in this browser.
+// open stays open while you move around, and the next visit starts shut again
+// (nothing is kept in the browser since 2026-12-05: groups that opened by
+// themselves on a first look were "not good").
 //
 // Safe in the fully parallel suite: nothing here signs in or changes data,
 // and each test's browser has its own storage.
@@ -96,29 +98,45 @@ test.describe("Sidebar groups (/app)", () => {
     await expect(page.getByTestId("nav-link-markets")).toBeHidden();
   });
 
-  // What you open is remembered in this browser.
-  test("an opened group stays open after a reload and on other pages", async ({
+  // What you open stays open while you move around; a new visit starts shut.
+  test("an opened group stays open while you move around, and the next visit starts shut", async ({
     page,
   }) => {
     expected(
-      "Developers opened on /app: still open after a reload, and on /app/bank (with Money, the page's own)",
+      "Developers opened on /app stays open after clicking through to Transfer (Money, the page's own, open too); after a reload only Money is open and nothing is saved in the browser",
     );
-    await page.goto("/app");
-    await page.getByTestId("nav-group-developers").click();
-    await expect(page.getByTestId("nav-link-graphql")).toBeVisible();
+    await test.step("open Developers on Home", async () => {
+      await page.goto("/app");
+      await page.getByTestId("nav-group-developers").click();
+      await expect(page.getByTestId("nav-link-graphql")).toBeVisible();
+    });
 
-    await page.reload();
-    await expect(page.getByTestId("nav-group-developers")).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
-    await page.goto("/app/bank");
-    await expect(page.getByTestId("nav-link-graphql")).toBeVisible();
-    await expect(page.getByTestId("nav-link-transfer")).toBeVisible();
-    fact(
-      "remembered",
-      await page.evaluate(() => window.localStorage.getItem("pb.nav.open")),
-    );
+    await test.step("click through to Transfer: Developers stays open", async () => {
+      await page.getByTestId("nav-group-money").click();
+      await page.getByTestId("nav-link-transfer").click();
+      await expect(page).toHaveURL(/\/app\/bank\/transfer$/);
+      await expect(
+        page.getByTestId("nav-group-developers"),
+        "the group opened earlier in this visit",
+      ).toHaveAttribute("aria-expanded", "true");
+      await expect(page.getByTestId("nav-link-graphql")).toBeVisible();
+    });
+
+    await test.step("a reload is a new visit: only the page's own group is open", async () => {
+      await page.reload();
+      for (const id of GROUPS) {
+        await expect(page.getByTestId(`nav-group-${id}`), id).toHaveAttribute(
+          "aria-expanded",
+          id === "money" ? "true" : "false",
+        );
+      }
+      await expect(page.getByTestId("nav-link-graphql")).toBeHidden();
+      const saved = await page.evaluate(() => Object.keys(window.localStorage));
+      fact("browser storage keys", saved);
+      expect(saved, "the menu keeps nothing in the browser").not.toContain(
+        "pb.nav.open",
+      );
+    });
   });
 
   // The page's own group can be shut while you are on it; a new visit opens

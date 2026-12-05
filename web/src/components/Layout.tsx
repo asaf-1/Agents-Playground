@@ -85,10 +85,6 @@ const NAV_GROUPS = {
 } as const;
 type NavGroupId = keyof typeof NAV_GROUPS;
 
-// Where this browser remembers the groups its visitor opened. Only this
-// browser: it is a convenience, and the menu works the same without it.
-const NAV_OPEN_KEY = "pb.nav.open";
-
 // The group an address belongs to, or null (Practice, Home, Log in…).
 function groupOf(pathname: string): NavGroupId | null {
   for (const [id, prefixes] of Object.entries(NAV_GROUPS)) {
@@ -97,34 +93,6 @@ function groupOf(pathname: string): NavGroupId | null {
     }
   }
   return null;
-}
-
-// The groups this browser's visitor opened, or none when storage is empty,
-// refused or holds something else.
-function readOpenGroups(): Set<NavGroupId> {
-  try {
-    const saved: unknown = JSON.parse(
-      window.localStorage.getItem(NAV_OPEN_KEY) ?? "[]",
-    );
-    if (!Array.isArray(saved)) return new Set();
-    return new Set(
-      saved.filter(
-        (id): id is NavGroupId => typeof id === "string" && id in NAV_GROUPS,
-      ),
-    );
-  } catch {
-    return new Set();
-  }
-}
-
-// Remembers the groups the visitor opened; a browser that refuses storage
-// just forgets them.
-function writeOpenGroups(ids: Set<NavGroupId>): void {
-  try {
-    window.localStorage.setItem(NAV_OPEN_KEY, JSON.stringify([...ids]));
-  } catch {
-    // Nothing to do: the menu works without it.
-  }
 }
 
 // A group's title with its own icon in front, for the groups that fold away
@@ -189,11 +157,12 @@ function Sidebar() {
   const admin = user?.role === "admin";
 
   // Which groups are open: the one holding the page you are on (unless you
-  // shut it while here), and the ones you opened, remembered in this
-  // browser. Everything else starts shut.
+  // shut it while here), and the ones you opened during this visit. Every
+  // visit starts with the rest shut (Asaf, 2026-12-05: a group that opened by
+  // itself on a first look was "not good"); nothing is kept for the next one.
   const { pathname } = useLocation();
   const current = groupOf(pathname);
-  const [opened, setOpened] = useState<Set<NavGroupId>>(readOpenGroups);
+  const [opened, setOpened] = useState<Set<NavGroupId>>(() => new Set());
   const [shutHere, setShutHere] = useState(false);
   // A new page gives its own group a fresh start: open.
   useEffect(() => {
@@ -202,14 +171,13 @@ function Sidebar() {
   // Whether a group shows its links.
   const isOpen = (id: NavGroupId) =>
     id === current ? !shutHere : opened.has(id);
-  // Open or shut one group, and remember the choice.
+  // Open or shut one group, for the rest of this visit.
   const toggleGroup = (id: NavGroupId) => {
     const willOpen = !isOpen(id);
     const next = new Set(opened);
     if (willOpen) next.add(id);
     else next.delete(id);
     setOpened(next);
-    writeOpenGroups(next);
     if (id === current) setShutHere(!willOpen);
   };
   // The props one group needs.

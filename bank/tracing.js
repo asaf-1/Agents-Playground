@@ -61,7 +61,7 @@ function start() {
     // The name the viewer lists the spans under.
     resource: resourceFromAttributes({
       "service.name":
-        String(process.env.OTEL_SERVICE_NAME || "").trim() || "playground-bank",
+        String(process.env.OTEL_SERVICE_NAME || "").trim() || "sandbox-bank",
     }),
     spanProcessors: [
       new BatchSpanProcessor({
@@ -82,7 +82,7 @@ function start() {
   );
   api.propagation.setGlobalPropagator(new W3CTraceContextPropagator());
 
-  tracer = makeTracer(api, provider.getTracer("playground-bank"));
+  tracer = makeTracer(api, provider.getTracer("sandbox-bank"));
   return true;
 }
 
